@@ -349,34 +349,26 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
 
     <label for="signupName"><span id="signupNameLabel">환자 이름</span> *<input id="signupName" type="text" maxlength="30" placeholder="예: 홍길동" required></label>
 
-    <label for="signupPhone">휴대폰 번호 *</label>
-    <div class="inline-input-row">
-      <input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required>
-      <button id="signupSendOtpBtn" type="button" class="btn secondary">인증번호 받기</button>
+    <label for="signupPhone">로그인 휴대폰 번호 *<input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required></label>
+
+    <label for="signupRecoveryEmail">비밀번호 복구용 이메일 *<input id="signupRecoveryEmail" type="email" autocomplete="email" placeholder="example@email.com" required></label>
+    <p class="password-hint">비밀번호를 잊어버렸을 때 인증번호를 받을 본인 이메일을 입력해 주세요.</p>
+
+    <div id="signupGuardianCodeWrap" class="hidden" style="margin-top:8px;padding-top:10px;border-top:1px solid #e2e8f0">
+      <label for="signupPatientCode">환자 연결 코드 (8자리) *<input id="signupPatientCode" type="text" maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:800" placeholder="예: A7K9P2M4"></label>
+      <p class="password-hint">환자 앱의 <b>내 정보 → 보호자 연결</b>에 표시된 8자리 고유 코드를 입력해 주세요. 환자가 승인해야 로그인할 수 있습니다.</p>
     </div>
 
-    <div id="signupOtpBox" class="hidden">
-      <label for="signupOtpCode">인증번호 6자리 *</label>
-      <div class="inline-input-row">
-        <input id="signupOtpCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6자리 숫자 입력">
-        <button id="signupVerifyOtpBtn" type="button" class="btn primary">인증 확인</button>
-      </div>
-    </div>
-
-    <div id="signupPasswordStep" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0">
-      <div id="signupGuardianCodeWrap" class="hidden" style="margin-bottom:8px">
-        <label for="signupPatientCode">환자 연결 코드 (8자리) *<input id="signupPatientCode" type="text" maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:800" placeholder="예: A7K9P2M4"></label>
-        <p class="password-hint">환자 앱의 <b>내 정보 → 보호자 연결</b>에 표시된 8자리 고유 코드를 입력해 주세요. 환자가 승인해야 로그인할 수 있습니다.</p>
-      </div>
-      <label for="signupPassword">비밀번호 설정 *<input id="signupPassword" type="password" autocomplete="new-password" placeholder="8자 이상 입력"></label>
-      <label for="signupConfirmPassword">비밀번호 확인 *<input id="signupConfirmPassword" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력"></label>
-      <p class="password-hint">가입 완료 후 로그인 화면으로 이동합니다.</p>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0">
+      <label for="signupPassword">비밀번호 설정 *<input id="signupPassword" type="password" autocomplete="new-password" placeholder="8자 이상 입력" required></label>
+      <label for="signupConfirmPassword">비밀번호 확인 *<input id="signupConfirmPassword" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력" required></label>
+      <p class="password-hint">가입 완료 후 휴대폰 번호와 비밀번호로 바로 로그인할 수 있습니다.</p>
     </div>
 
     <div id="signupMessage" class="muted" role="alert" aria-live="polite" style="min-height:22px;margin-top:8px"></div>
     <div class="actions">
       <button id="signupCancel" type="button" class="btn secondary">취소</button>
-      <button id="signupSubmit" type="submit" class="btn primary" disabled>가입 완료</button>
+      <button id="signupSubmit" type="submit" class="btn primary">가입 완료</button>
     </div>
   </form>
 </section>
@@ -410,17 +402,17 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
 <section id="forgotModal" class="authgate hidden" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle" style="z-index:110">
   <form id="forgotForm" class="authcard">
     <div class="between"><h1 id="forgotModalTitle">비밀번호 재설정</h1><button id="forgotModalClose" type="button" class="icon-btn" aria-label="닫기">×</button></div>
-    <p class="muted" style="margin-top:8px">가입한 휴대폰 번호로 인증번호를 받아 새 비밀번호를 설정합니다.</p>
-    <label for="forgotPhone">휴대폰 번호</label>
+    <p class="muted" style="margin-top:8px">가입 시 등록한 <b>복구용 이메일</b>로 인증번호를 받아 새 비밀번호를 설정합니다.</p>
+    <label for="forgotEmail">복구용 이메일 주소</label>
     <div class="inline-input-row">
-      <input id="forgotPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required>
-      <button id="forgotSendBtn" type="button" class="btn secondary">인증번호 받기</button>
+      <input id="forgotEmail" type="email" autocomplete="email" placeholder="example@email.com" required>
+      <button id="forgotSendBtn" type="button" class="btn secondary">인증코드 받기</button>
     </div>
     <div id="forgotVerifyStep" class="hidden" style="margin-top:10px;padding-top:12px;border-top:1px solid #e2e8f0">
-      <label for="forgotCode">문자 인증번호 6자리<input id="forgotCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6자리 숫자 입력"></label>
+      <label for="forgotCode">이메일 인증코드 (6자리 이상)<input id="forgotCode" type="text" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="이메일로 받은 인증코드 입력"></label>
       <label for="forgotNewPassword">새 비밀번호<input id="forgotNewPassword" type="password" autocomplete="new-password" placeholder="8자 이상 입력"></label>
       <label for="forgotConfirmPassword">새 비밀번호 확인<input id="forgotConfirmPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력"></label>
-      <p class="password-hint">8자 이상을 권장합니다. 재설정이 완료되면 새 비밀번호로 로그인해 주세요.</p>
+      <p class="password-hint">재설정이 완료되면 휴대폰 번호와 새 비밀번호로 로그인해 주세요.</p>
     </div>
     <div id="forgotMessage" class="muted" role="alert" aria-live="polite" style="min-height:22px;margin-top:8px"></div>
     <div class="actions"><button id="forgotCancel" type="button" class="btn secondary">취소</button><button id="forgotSubmit" type="submit" class="btn primary" disabled>비밀번호 재설정</button></div>
@@ -429,8 +421,8 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
 
 <div class="app"><header><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="head"><div class="head-title-row"><b>회복온</b><span id="store" class="store">확인 중</span></div><small id="headerRecoveryInfo"></small></div><div class="header-actions"><button id="syncNow" class="icon-btn" aria-label="클라우드 다시 동기화" title="동기화"><span class="button-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span></button></div></header><main id="main"><div id="cloudStrip" class="cloud-strip"><div><small id="lastSync" class="muted">클라우드 동기화 대기 중</small></div><button id="cloudRetry" class="mini-btn hidden" type="button">다시 시도</button></div><section id="today" class="page active"><div id="todayRecovery"></div><div class="card"><div class="between"><h2>오늘의 체크리스트</h2><span class="badge" id="taskCount">0/4</span></div><div id="taskList"></div></div><div id="painCard" class="card pain-card"><div class="pain-header"><div><h2>통증 자가 평가 (NRS)</h2><small class="muted">숫자 탭 또는 슬라이더로 현재 통증 강도를 선택하세요</small></div><div class="pain-score-badge"><b id="painValue">3</b><span>/ 10</span></div></div><div class="pain-status-banner"><span class="pain-status-dot"></span><div class="pain-status-text"><strong id="painLevelTitle">경미한 통증</strong><small id="painLevelDesc">일상적인 움직임과 가벼운 보행이 가능한 수준입니다.</small></div></div><div id="painScaleGrid" class="pain-scale-grid" role="group" aria-label="통증 점수 0~10 선택"></div><div class="pain-slider-wrap"><input id="pain" class="pain-range" type="range" min="0" max="10" step="1" value="3"><div class="pain-scale-labels"><span>0 통증 없음</span><span>5 중등도</span><span>10 극심함</span></div></div><div class="chip-section"><div class="chip-label"><span>통증 양상 <span class="muted">(복수 선택)</span></span></div><div id="painQualityChips" class="chip-group"></div></div><div class="chip-section" style="border-top:0;padding-top:8px;margin-top:4px"><div class="chip-label"><span>발생 상황 <span class="muted">(복수 선택)</span></span></div><div id="painTriggerChips" class="chip-group"></div></div><label class="pain-med-check"><input id="painMedRelieved" type="checkbox"><span>진통제 복용 후 통증이 완화되었어요</span></label><button type="button" id="togglePainMemo" class="pain-memo-toggle">+ 추가 메모 입력하기 (선택)</button><div id="painMemoBox" class="pain-memo-box hidden"><textarea id="painNote" maxlength="500" placeholder="예: 계단 내려갈 때 무릎 안쪽이 시큰거림, 냉찜질 후 호전됨"></textarea><div id="painNoteCount" class="muted char-count">0/500</div></div><button id="painSave" class="btn primary" style="width:100%;margin-top:12px">통증 평가 기록 저장</button><div id="clinicalRedFlagAlert" class="red-flag-alert" role="alert"><div class="red-flag-title">🚨 급성 통증 위험 신호(Red Flag) 감지 — 재활 일시 보류</div><div class="red-flag-desc">입력하신 <strong>NRS 통증 점수가 7점 이상(중증 통증)</strong>으로 확인되었습니다.<br>본 앱은 의학적 진단이나 처방을 대신하지 않습니다. 안전을 위해 <strong>오늘의 재활 운동 진행을 즉시 중단</strong>하고, 기록된 통증·상처 리포트를 지참하여 담당 주치의와 상담하세요.</div><button type="button" id="ackRedFlagBtn" class="red-flag-btn">주의사항 확인 및 오늘 운동 보류하기</button></div><div class="clinical-protocol-badge"><span class="badge-tag">임상 근거</span><div><strong>표준 재활 프로토콜 기반 자가 관리 보조 시스템</strong><br>본 일정은 대한정형외과학회(KOA)·미국정형외과학회(AAOS)의 단계별 재활 가이드라인을 기반으로 구성되었으며, <strong>담당 주치의의 외래 처방 및 제한 지시가 최우선</strong>으로 적용됩니다.</div></div></div><div id="appVersion" class="app-version app-version-footer" aria-label="앱 버전">버전 v2.5.0 · 전화번호 인증 가입/로그인 · 고유 환자 코드 보호자 승인제 적용</div></section><section id="meds" class="page"><div class="card"><h1>오늘의 약 복용</h1><div id="medList"></div></div></section><section id="rehab" class="page"><div class="hero"><small>오늘의 재활 일정</small><h1>오늘의 재활</h1><div class="between"><span>진행 달성률</span><b id="rehabPct"></b></div></div><div id="rehabList"></div><div class="clinical-protocol-badge"><span class="badge-tag">임상 근거</span><div><strong>슬관절 전치환술(TKR) 표준 재활 가이드라인 (KOA·AAOS)</strong><br>① <b>발목 펌핑·Q-setting</b>: 심부정맥혈전증(DVT) 예방 및 수술 직후 대퇴사두근 억제(AMI) 극복<br>② <b>관절 가동범위(ROM) 운동</b>: 관절낭 유착·강직 예방 및 정상 보행 각도(굴곡 90~120°·완전 신전 0°) 확보<br>③ <b>SLR·체중 부하 보행</b>: 인공관절 지지 근력 강화 및 조기 보행 자립. 구체적 각도와 부하 시점은 <strong>담당 주치의 처방</strong>을 최우선으로 따릅니다.</div></div></section><section id="records" class="page"><div class="card"><h1>회복 기록</h1><div class="grid"><button class="menu" data-detail="wound"><span>상처 기록 달력</span><small id="woundCount">0건</small></button><button class="menu" data-detail="timeline"><span>상처 사진 타임라인</span><small id="timelineCount">사진 0건</small></button><button class="menu" data-detail="trend"><span>회복 추이 분석</span><small id="trendSummaryBadge">7일 · 30일</small></button><button class="menu" data-detail="weekly"><span>주간 회복 리포트</span><small>진료용 요약 · PDF</small></button><button class="menu" id="openCaregiverFromRecords"><span>보호자 요약 공유</span><small>동의 항목 선택 · 전송</small></button><button class="menu" data-detail="pain"><span>통증 평가 이력</span><small id="painHistoryBadge">상세 기록 보기</small></button><button class="menu" data-detail="summary"><span>진료 요약 카드</span><small>한눈에 보기</small></button><button class="menu" data-detail="symptom"><span>증상 기록</span><small>불편 증상 내역</small></button></div></div></section><section id="profile" class="page"><div id="profileContent"></div></section><textarea id="rehabNote" class="hidden" aria-hidden="true"></textarea></main><nav><button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>오늘</span></button><button data-page="meds"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg><span>복약</span></button><button data-page="rehab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg><span>재활</span></button><button data-page="records"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>기록</span></button><button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg><span>내 정보</span></button></nav><button id="toast" class="toast hidden"></button><section id="detail" class="detail hidden"><div class="detailhead"><button id="back" class="btn secondary" style="min-height:36px;padding:6px 11px">← 뒤로</button><b id="detailTitle">상세</b></div><div id="detailBody" class="detailbody"></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
-const APP_VERSION='v2.5.0';
-const APP_VERSION_LABEL='전화번호 인증 가입/로그인 · 고유 환자 코드 보호자 승인제 적용';
+const APP_VERSION='v2.5.1';
+const APP_VERSION_LABEL='전화번호 가입/로그인 · 복구용 이메일 비밀번호 재설정 적용';
 const KEY='recoveryon-calendar-v3';
 const CLOUD_CACHE_KEY='recoveryon-cloud-record-cache-v1';
 const LOCAL_BACKUP_KEY='recoveryon-local-backup-v1';
@@ -800,8 +792,6 @@ async function initCloud(){
 }
 
 let signupRole='patient';
-let signupVerifiedPhone='';
-let signupCooldownTimer=null;
 
 function setSignupMessage(text,tone='muted'){
   const el=$('#signupMessage');
@@ -824,96 +814,15 @@ function setSignupRole(role){
   $('#signupGuardianCodeWrap').classList.toggle('hidden',signupRole!=='guardian');
 }
 function openSignupModal(){
-  clearInterval(signupCooldownTimer);signupCooldownTimer=null;
-  signupVerifiedPhone='';
   $('#signupForm').reset();
   setSignupRole('patient');
-  $('#signupPhone').readOnly=false;
-  $('#signupOtpBox').classList.add('hidden');
-  $('#signupPasswordStep').classList.add('hidden');
-  $('#signupSubmit').disabled=true;
-  resetButton($('#signupSendOtpBtn'),'인증번호 받기');
-  resetButton($('#signupVerifyOtpBtn'),'인증 확인');
   resetButton($('#signupSubmit'),'가입 완료');
   setSignupMessage('');
   $('#signupModal').classList.remove('hidden');
   setTimeout(()=>$('#signupName')?.focus(),0);
 }
 function closeSignupModal(){
-  clearInterval(signupCooldownTimer);signupCooldownTimer=null;
-  signupVerifiedPhone='';
   $('#signupModal').classList.add('hidden');
-}
-function startSignupOtpCooldown(sec=60){
-  clearInterval(signupCooldownTimer);
-  const btn=$('#signupSendOtpBtn');if(!btn)return;
-  let rem=sec;
-  btn.disabled=true;
-  btn.textContent=`${rem}초 후 재전송`;
-  signupCooldownTimer=setInterval(()=>{
-    rem--;
-    if(rem<=0){
-      clearInterval(signupCooldownTimer);signupCooldownTimer=null;
-      btn.disabled=false;btn.textContent='재전송';
-    }else{
-      btn.textContent=`${rem}초 후 재전송`;
-    }
-  },1000);
-}
-async function sendSignupOtp(){
-  const btn=$('#signupSendOtpBtn');
-  if(btn.disabled)return;
-  const e164Phone=normalizeKoreanPhone($('#signupPhone').value.trim());
-  if(!e164Phone){
-    setSignupMessage('올바른 휴대폰 번호(010-XXXX-XXXX)를 입력해 주세요.','field-error');
-    $('#signupPhone')?.focus();
-    return;
-  }
-  setSignupMessage('인증번호를 발송하고 있습니다...','muted');
-  flashButton(btn,'loading','발송 중');
-  try{
-    const {error}=await withTimeout(supabaseClient.auth.signInWithOtp({phone:e164Phone}),12000);
-    if(error)throw error;
-    signupVerifiedPhone='';
-    $('#signupOtpBox').classList.remove('hidden');
-    setSignupMessage('문자로 발송된 6자리 인증번호를 입력해 주세요.','ok');
-    resetButton(btn,'인증번호 받기');
-    startSignupOtpCooldown(60);
-    setTimeout(()=>$('#signupOtpCode')?.focus(),40);
-  }catch(err){
-    console.error('sendSignupOtp',err);
-    setSignupMessage(`인증번호 발송 실패: ${err?.message||'다시 시도해 주세요.'}`,'field-error');
-    flashButton(btn,'error','다시 시도',1200);
-  }
-}
-async function verifySignupOtp(){
-  const btn=$('#signupVerifyOtpBtn');
-  if(btn.disabled)return;
-  const e164Phone=normalizeKoreanPhone($('#signupPhone').value.trim());
-  const token=$('#signupOtpCode').value.trim().replace(/\s+/g,'');
-  if(!e164Phone){setSignupMessage('휴대폰 번호를 확인해 주세요.','field-error');return}
-  if(!/^\d{6}$/.test(token)){setSignupMessage('6자리 숫자 인증번호를 입력해 주세요.','field-error');$('#signupOtpCode')?.focus();return}
-  setSignupMessage('인증번호를 확인하고 있습니다...','muted');
-  flashButton(btn,'loading','확인 중');
-  try{
-    const {data,error}=await withTimeout(supabaseClient.auth.verifyOtp({phone:e164Phone,token,type:'sms'}),12000);
-    if(error)throw error;
-    if(data?.session)cloudSession=data.session;
-    signupVerifiedPhone=e164Phone;
-    clearInterval(signupCooldownTimer);signupCooldownTimer=null;
-    $('#signupPhone').readOnly=true;
-    $('#signupSendOtpBtn').disabled=true;
-    $('#signupSendOtpBtn').textContent='인증 완료';
-    $('#signupOtpBox').classList.add('hidden');
-    $('#signupPasswordStep').classList.remove('hidden');
-    $('#signupSubmit').disabled=false;
-    setSignupMessage('휴대폰 본인인증이 완료되었습니다. 비밀번호를 설정해 주세요.','ok');
-    setTimeout(()=>{(signupRole==='guardian'?$('#signupPatientCode'):$('#signupPassword'))?.focus()},40);
-  }catch(err){
-    console.error('verifySignupOtp',err);
-    setSignupMessage(`인증 실패: ${err?.message||'인증번호가 올바르지 않거나 만료되었습니다.'}`,'field-error');
-    flashButton(btn,'error','다시 시도',1200);
-  }
 }
 async function lookupPatientByCode(code){
   const clean=String(code||'').trim().toUpperCase();
@@ -931,12 +840,15 @@ async function submitSignupForm(event){
   const btn=$('#signupSubmit');
   if(btn.disabled)return;
   const name=$('#signupName').value.trim();
+  const e164Phone=normalizeKoreanPhone($('#signupPhone').value.trim());
+  const recoveryEmail=$('#signupRecoveryEmail').value.trim().toLowerCase();
   const password=$('#signupPassword').value;
   const confirmVal=$('#signupConfirmPassword').value;
   const rawCode=$('#signupPatientCode').value.trim().toUpperCase();
 
   if(!name){setSignupMessage('이름을 입력해 주세요.','field-error');$('#signupName')?.focus();return}
-  if(!signupVerifiedPhone){setSignupMessage('휴대폰 본인인증을 먼저 완료해 주세요.','field-error');return}
+  if(!e164Phone){setSignupMessage('올바른 휴대폰 번호(010-XXXX-XXXX)를 입력해 주세요.','field-error');$('#signupPhone')?.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recoveryEmail)){setSignupMessage('올바른 복구용 이메일 주소를 입력해 주세요.','field-error');$('#signupRecoveryEmail')?.focus();return}
   if(signupRole==='guardian'&&!/^[A-Z0-9]{8}$/.test(rawCode)){
     setSignupMessage('환자 고유 코드 8자리를 정확히 입력해 주세요.','field-error');
     $('#signupPatientCode')?.focus();
@@ -954,13 +866,20 @@ async function submitSignupForm(event){
       if(!targetPatient)throw new Error('일치하는 환자 고유 코드가 없습니다. 환자분께 코드를 다시 확인해 주세요.');
     }
 
-    const {data:updData,error:updErr}=await withTimeout(supabaseClient.auth.updateUser({
+    const {data:signData,error:signErr}=await withTimeout(supabaseClient.auth.signUp({
+      phone:e164Phone,
       password,
-      data:{role:signupRole,name,phone:signupVerifiedPhone}
+      options:{data:{role:signupRole,name,phone:e164Phone,recovery_email:recoveryEmail}}
     }),12000);
-    if(updErr)throw updErr;
-    const uid=updData?.user?.id||cloudSession?.user?.id;
-    if(!uid)throw new Error('인증 세션을 확인할 수 없습니다.');
+    if(signErr)throw signErr;
+    const uid=signData?.user?.id;
+    if(!uid)throw new Error('회원가입 응답에서 사용자 정보를 확인할 수 없습니다.');
+
+    if(signData?.session){
+      cloudSession=signData.session;
+      const {error:emailErr}=await withTimeout(supabaseClient.auth.updateUser({email:recoveryEmail}),10000);
+      if(emailErr)console.warn('recovery email attach warning:',emailErr.message);
+    }
 
     if(signupRole==='patient'){
       const patientCode=await createUniquePatientCode();
@@ -968,7 +887,7 @@ async function submitSignupForm(event){
       const {error:profErr}=await supabaseClient.from('profiles').upsert({
         id:uid,
         role:'patient',
-        phone:signupVerifiedPhone,
+        phone:e164Phone,
         name,
         patient_code:patientCode,
         recovery_state:compact(nextState)
@@ -978,7 +897,7 @@ async function submitSignupForm(event){
       const {error:profErr}=await supabaseClient.from('profiles').upsert({
         id:uid,
         role:'guardian',
-        phone:signupVerifiedPhone,
+        phone:e164Phone,
         name,
         patient_code:null
       },{onConflict:'id'});
@@ -989,13 +908,13 @@ async function submitSignupForm(event){
         patient_name:targetPatient.name||'환자',
         guardian_id:uid,
         guardian_name:name,
-        guardian_phone:signupVerifiedPhone,
+        guardian_phone:e164Phone,
         status:'pending'
       });
       if(linkErr)throw linkErr;
     }
 
-    const displayLoginPhone=formatDisplayPhone(signupVerifiedPhone);
+    const displayLoginPhone=formatDisplayPhone(e164Phone);
     const createdRole=signupRole;
     await supabaseClient.auth.signOut();
     cloudSession=null;
@@ -1010,7 +929,11 @@ async function submitSignupForm(event){
     toast('회원가입이 완료되었습니다. 로그인해 주세요.');
   }catch(err){
     console.error('submitSignupForm',err);
-    setSignupMessage(err?.message||'회원가입 처리 중 오류가 발생했습니다.','field-error');
+    const msg=String(err?.message||'');
+    const friendly=msg.includes('already registered')||msg.includes('already exists')
+      ?'이미 가입된 휴대폰 번호입니다. 로그인하거나 비밀번호 재설정을 이용해 주세요.'
+      :(msg||'회원가입 처리 중 오류가 발생했습니다.');
+    setSignupMessage(friendly,'field-error');
     flashButton(btn,'error','다시 시도',1200);
   }
 }
@@ -1288,8 +1211,9 @@ function renderProfile(){
       <div class="section-title"><h2>계정 및 보안</h2><span class="badge">${isGuardianMode()?'보호자 계정':'환자 계정'}</span></div>
       <div class="settings-row"><div><strong>이름</strong><small>${esc(userProfile?.name||state.patient?.name||'사용자')}</small></div></div>
       <div class="settings-row"><div><strong>로그인 휴대폰 번호</strong><small class="account-email">${esc(phoneDisplay)}</small></div><button id="changePhone" class="btn secondary">변경</button></div>
+      <div class="settings-row"><div><strong>비밀번호 복구용 이메일</strong><small class="account-email">${esc(cloudSession?.user?.email||cloudSession?.user?.user_metadata?.recovery_email||'미등록')}</small></div><button id="changeEmail" class="btn secondary">변경</button></div>
       <div class="settings-row"><div><strong>비밀번호 변경</strong><small>현재 비밀번호 확인 후 새 비밀번호로 변경합니다.</small></div><button id="changePassword" class="btn secondary">변경</button></div>
-      <div class="settings-row"><div><strong>비밀번호를 잊으셨나요?</strong><small>휴대폰 인증번호로 비밀번호를 재설정합니다.</small></div><button id="resetPassword" class="btn secondary">번호 재설정</button></div>
+      <div class="settings-row"><div><strong>비밀번호를 잊으셨나요?</strong><small>등록된 복구용 이메일 인증으로 비밀번호를 재설정합니다.</small></div><button id="resetPassword" class="btn secondary">이메일 재설정</button></div>
       <button id="profileLogout" class="btn danger" style="width:100%;margin-top:10px">로그아웃</button>
     </div>
     <div class="card">
@@ -1332,6 +1256,7 @@ function bindProfile(){
   $$('[data-history-edit]').forEach(b=>b.onclick=()=>editHistory(b.dataset.historyEdit));
   $$('[data-history-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('이전 수술 기록을 삭제할까요?'))return;const button=b;button.disabled=true;button.textContent='삭제 중...';try{await cloudDeleteHistory(b.dataset.historyDelete);renderProfile();toast('이전 수술 기록을 삭제했습니다.')}catch(error){console.error('history delete',error);button.disabled=false;button.textContent='삭제';toast('수술 기록 삭제에 실패했습니다.')}});
   $('#changePhone')?.addEventListener('click',()=>openAccountModal('phone'));
+  $('#changeEmail')?.addEventListener('click',()=>openAccountModal('email'));
   $('#changePassword')?.addEventListener('click',()=>openAccountModal('password'));
   $('#resetPassword')?.addEventListener('click',resetPassword);
   $('#profileLogout')?.addEventListener('click',()=>logoutUser(false));
@@ -1382,6 +1307,14 @@ function openAccountModal(mode){
         message.textContent='새 휴대폰 번호로 인증번호를 발송했습니다.';
       });
     },0);
+  }else if(mode==='email'){
+    title.textContent='비밀번호 복구용 이메일 변경';
+    fields.innerHTML=`
+      ${accountField('currentPassword','현재 비밀번호','password','current-password','현재 비밀번호')}
+      ${accountField('newRecoveryEmail','새 복구용 이메일','email','email','example@email.com')}
+      <p class="password-hint">비밀번호 분실 시 인증코드를 받을 이메일 주소입니다.</p>
+    `;
+    submit.textContent='이메일 저장';
   }else{
     title.textContent='비밀번호 변경';
     fields.innerHTML=`${accountField('currentPassword','현재 비밀번호','password','current-password','현재 비밀번호')}${accountField('newPassword','새 비밀번호','password','new-password','8자 이상')}${accountField('confirmPassword','새 비밀번호 확인','password','new-password','새 비밀번호 다시 입력')}<p class="password-hint">8자 이상을 권장합니다. 현재 비밀번호와 다른 값을 사용하세요.</p>`;
@@ -1419,6 +1352,18 @@ async function submitAccountChange(event){
       message.textContent='로그인 휴대폰 번호가 변경되었습니다.';
       flashButton(button,'success','변경 완료',1000);
       setTimeout(()=>{closeAccountModal();renderProfile()},1200);
+    }else if(accountMode==='email'){
+      const nextEmail=($('#newRecoveryEmail')?.value||'').trim().toLowerCase();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail))throw new Error('올바른 이메일 주소를 입력해 주세요.');
+      const {data,error}=await supabaseClient.auth.updateUser({
+        email:nextEmail,
+        data:{...(cloudSession?.user?.user_metadata||{}),recovery_email:nextEmail}
+      });
+      if(error)throw error;
+      if(data?.user)cloudSession={...cloudSession,user:data.user};
+      message.textContent='복구용 이메일이 저장되었습니다. 새 이메일의 확인 메일을 확인해 주세요.';
+      flashButton(button,'success','저장 완료',1000);
+      setTimeout(()=>{closeAccountModal();renderProfile()},1300);
     }else{
       const next=$('#newPassword').value,confirmValue=$('#confirmPassword').value;
       if(next.length<8)throw new Error('새 비밀번호는 8자 이상 입력해 주세요.');
@@ -1440,20 +1385,20 @@ async function submitAccountChange(event){
 let forgotCooldownTimer=null;
 function setForgotMessage(text,tone='muted'){const el=$('#forgotMessage');if(!el)return;el.className=tone;el.textContent=text}
 function startForgotCooldown(sec=60){clearInterval(forgotCooldownTimer);const btn=$('#forgotSendBtn');if(!btn)return;let rem=sec;btn.disabled=true;btn.textContent=`${rem}초 후 재전송`;forgotCooldownTimer=setInterval(()=>{rem--;if(rem<=0){clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;btn.disabled=false;btn.textContent='재전송'}else{btn.textContent=`${rem}초 후 재전송`}},1000)}
-function openForgotModal(prefillPhone=''){
+function openForgotModal(prefillEmail=''){
   clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;
-  const initialPhone=(prefillPhone||$('#authPhone')?.value.trim()||formatDisplayPhone(userProfile?.phone||'')).trim();
-  $('#forgotPhone').value=initialPhone==='미등록'?'':initialPhone;
+  const initialEmail=(prefillEmail||cloudSession?.user?.email||cloudSession?.user?.user_metadata?.recovery_email||'').trim();
+  $('#forgotEmail').value=initialEmail;
   $('#forgotCode').value='';
   $('#forgotNewPassword').value='';
   $('#forgotConfirmPassword').value='';
   $('#forgotVerifyStep').classList.add('hidden');
   $('#forgotSubmit').disabled=true;
-  resetButton($('#forgotSendBtn'),'인증번호 받기');
+  resetButton($('#forgotSendBtn'),'인증코드 받기');
   resetButton($('#forgotSubmit'),'비밀번호 재설정');
   setForgotMessage('');
   $('#forgotModal').classList.remove('hidden');
-  setTimeout(()=>{(initialPhone?$('#forgotSendBtn'):$('#forgotPhone'))?.focus()},0);
+  setTimeout(()=>{(initialEmail?$('#forgotSendBtn'):$('#forgotEmail'))?.focus()},0);
 }
 function closeForgotModal(){
   clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;
@@ -1465,54 +1410,55 @@ function closeForgotModal(){
 }
 async function sendForgotCode(){
   const btn=$('#forgotSendBtn');if(btn.disabled)return;
-  const e164=normalizeKoreanPhone($('#forgotPhone').value.trim());
-  if(!e164){setForgotMessage('올바른 휴대폰 번호를 입력해 주세요.','field-error');$('#forgotPhone')?.focus();return}
-  setForgotMessage('인증번호를 발송하고 있습니다...','muted');
+  const email=$('#forgotEmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setForgotMessage('올바른 복구용 이메일 주소를 입력해 주세요.','field-error');$('#forgotEmail')?.focus();return}
+  setForgotMessage('복구용 이메일로 인증코드를 발송하고 있습니다...','muted');
   flashButton(btn,'loading','발송 중');
   try{
-    const {error}=await withTimeout(supabaseClient.auth.signInWithOtp({phone:e164}),12000);
+    const {error}=await withTimeout(supabaseClient.auth.resetPasswordForEmail(email),12000);
     if(error)throw error;
     $('#forgotVerifyStep').classList.remove('hidden');
     $('#forgotSubmit').disabled=false;
-    setForgotMessage('문자로 받은 6자리 인증번호와 새 비밀번호를 입력해 주세요.','ok');
-    resetButton(btn,'인증번호 받기');
+    setForgotMessage('이메일로 발송된 인증코드와 새 비밀번호를 입력해 주세요. (스팸함도 확인해 주세요)','ok');
+    resetButton(btn,'인증코드 받기');
     startForgotCooldown(60);
     setTimeout(()=>$('#forgotCode')?.focus(),40);
   }catch(error){
     console.error('sendForgotCode',error);
-    setForgotMessage(`인증번호 발송 실패: ${error?.message||'다시 시도해 주세요.'}`,'field-error');
+    setForgotMessage(`인증코드 발송 실패: ${error?.message||'다시 시도해 주세요.'}`,'field-error');
     flashButton(btn,'error','다시 시도',1200);
   }
 }
 async function submitForgotReset(event){
   event.preventDefault();
   const btn=$('#forgotSubmit');if(btn.disabled)return;
-  const e164=normalizeKoreanPhone($('#forgotPhone').value.trim());
+  const email=$('#forgotEmail').value.trim().toLowerCase();
   const code=$('#forgotCode').value.trim().replace(/\s+/g,'');
   const next=$('#forgotNewPassword').value;
   const confirmVal=$('#forgotConfirmPassword').value;
-  if(!e164){setForgotMessage('휴대폰 번호를 확인해 주세요.','field-error');return}
-  if(!/^\d{6}$/.test(code)){setForgotMessage('문자 인증번호 6자리를 입력해 주세요.','field-error');$('#forgotCode')?.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setForgotMessage('이메일 주소를 확인해 주세요.','field-error');return}
+  if(!/^\d{6,10}$/.test(code)){setForgotMessage('이메일로 받은 숫자 인증코드를 입력해 주세요.','field-error');$('#forgotCode')?.focus();return}
   if(next.length<8){setForgotMessage('새 비밀번호는 8자 이상 입력해 주세요.','field-error');$('#forgotNewPassword')?.focus();return}
   if(next!==confirmVal){setForgotMessage('새 비밀번호 확인이 일치하지 않습니다.','field-error');$('#forgotConfirmPassword')?.focus();return}
 
-  setForgotMessage('인증을 확인하고 비밀번호를 재설정 중입니다...','muted');
+  setForgotMessage('인증코드를 확인하고 비밀번호를 재설정 중입니다...','muted');
   flashButton(btn,'loading','재설정 중');
   try{
-    const {data:vData,error:vErr}=await withTimeout(supabaseClient.auth.verifyOtp({phone:e164,token:code,type:'sms'}),12000);
-    if(vErr)throw new Error('인증번호가 올바르지 않거나 만료되었습니다.');
+    const {data:vData,error:vErr}=await withTimeout(supabaseClient.auth.verifyOtp({email,token:code,type:'recovery'}),12000);
+    if(vErr)throw new Error('인증코드가 올바르지 않거나 만료되었습니다.');
     if(vData?.session)cloudSession=vData.session;
-    const {error:uErr}=await withTimeout(supabaseClient.auth.updateUser({password:next}),12000);
+    const {data:uData,error:uErr}=await withTimeout(supabaseClient.auth.updateUser({password:next}),12000);
     if(uErr)throw uErr;
-    const displayPhone=formatDisplayPhone(e164);
+    const savedPhone=uData?.user?.phone||vData?.user?.phone||userProfile?.phone||'';
+    const displayPhone=savedPhone?formatDisplayPhone(savedPhone):$('#authPhone').value;
     await supabaseClient.auth.signOut();
     cloudSession=null;
     userProfile=null;
     closeForgotModal();
-    $('#authPhone').value=displayPhone;
+    if(displayPhone&&displayPhone!=='미등록')$('#authPhone').value=displayPhone;
     $('#authPassword').value='';
     $('#authGate').classList.remove('hidden');
-    $('#authMessage').textContent='비밀번호가 재설정되었습니다. 새 비밀번호로 로그인해 주세요.';
+    $('#authMessage').textContent='비밀번호가 재설정되었습니다. 휴대폰 번호와 새 비밀번호로 로그인해 주세요.';
     toast('비밀번호가 재설정되었습니다.');
   }catch(error){
     console.error('submitForgotReset',error);
@@ -1520,7 +1466,7 @@ async function submitForgotReset(event){
     flashButton(btn,'error','다시 시도',1200);
   }
 }
-function resetPassword(){openForgotModal(formatDisplayPhone(userProfile?.phone||''))}
+function resetPassword(){openForgotModal(cloudSession?.user?.email||cloudSession?.user?.user_metadata?.recovery_email||'')}
 
 async function logoutUser(skipConfirm=false){
   if(!skipConfirm&&!confirm('로그아웃할까요?'))return;
@@ -1680,8 +1626,6 @@ $('#signupModalClose').onclick=closeSignupModal;
 $('#signupCancel').onclick=closeSignupModal;
 $('#signupModal').addEventListener('click',event=>{if(event.target.id==='signupModal')closeSignupModal()});
 $$('[data-signup-role]').forEach(btn=>btn.onclick=()=>setSignupRole(btn.dataset.signupRole));
-$('#signupSendOtpBtn').onclick=sendSignupOtp;
-$('#signupVerifyOtpBtn').onclick=verifySignupOtp;
 $('#signupForm').onsubmit=submitSignupForm;
 
 $('#pendingLogoutBtn').onclick=()=>logoutUser(true);
@@ -1720,7 +1664,7 @@ $('#reRequestLinkBtn').onclick=async()=>{
   }
 };
 
-$('#openForgotModal').onclick=()=>openForgotModal($('#authPhone').value.trim());
+$('#openForgotModal').onclick=()=>openForgotModal('');
 $('#forgotSendBtn').onclick=sendForgotCode;
 $('#forgotForm').onsubmit=submitForgotReset;
 $('#forgotCancel').onclick=closeForgotModal;
