@@ -400,8 +400,7 @@ $('#painSave').onclick=()=>{
   if(qualities.length)tagParts.push('양상: '+qualities.join(', '));
   if(triggers.length)tagParts.push('상황: '+triggers.join(', '));
   if(medRelieved)tagParts.push('진통제 복용 후 완화');
-  const combinedNote=[tagParts.length?`[${tagParts.join(' / ')}]`:'',rawNote].filter(Boolean).join('
-');
+  const combinedNote=[tagParts.length?`[${tagParts.join(' / ')}]`:'',rawNote].filter(Boolean).join('\n');
   flashButton(button,'loading','저장 중');
   try{
     const ok=commit(()=>state.pain.push({id:Date.now(),value:val,qualities,triggers,medRelieved,note:combinedNote,at:new Date().toISOString()}),'통증 평가 기록을 저장했습니다.');
