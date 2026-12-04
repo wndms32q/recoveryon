@@ -371,10 +371,14 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
   <div class="authcard">
     <div class="logo" style="margin:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
     <h1>회복온 로그인</h1>
-    <p class="muted" style="text-align:center">환자와 보호자 모두 가입한 휴대폰 번호와 비밀번호로 로그인합니다.</p>
+    <div class="role-tabs" role="tablist" aria-label="로그인 역할 선택">
+      <button type="button" class="role-tab active" data-login-role="patient" aria-selected="true">환자 로그인</button>
+      <button type="button" class="role-tab" data-login-role="guardian" aria-selected="false">보호자 로그인</button>
+    </div>
+    <p id="authRoleDesc" class="muted" style="text-align:center;margin-top:4px">환자 계정으로 가입한 휴대폰 번호와 비밀번호로 로그인합니다.</p>
     <label for="authPhone">휴대폰 번호<input id="authPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678"></label>
     <label for="authPassword">비밀번호<input id="authPassword" type="password" autocomplete="current-password" placeholder="비밀번호"></label>
-    <button id="authLogin" type="button" class="btn primary" style="width:100%;margin-top:16px">로그인</button>
+    <button id="authLogin" type="button" class="btn primary" style="width:100%;margin-top:16px">환자 로그인</button>
     <button id="openSignupModal" type="button" class="btn secondary" style="width:100%;margin-top:8px">회원가입 (환자 · 보호자)</button>
     <div style="text-align:center;margin-top:6px"><button id="openForgotModal" type="button" class="link-btn">비밀번호를 잊으셨나요?</button></div>
     <div id="authMessage" class="muted" role="alert" style="min-height:20px;margin-top:6px;text-align:center"></div>
@@ -398,7 +402,7 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
     <label for="signupPhone">로그인 휴대폰 번호 *<input id="signupPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" required></label>
 
     <label for="signupRecoveryEmail">비밀번호 복구용 이메일 *<input id="signupRecoveryEmail" type="email" autocomplete="email" placeholder="example@email.com" required></label>
-    <p class="password-hint">비밀번호를 잊어버렸을 때 인증번호를 받을 본인 이메일을 입력해 주세요.</p>
+    <p id="signupEmailHint" class="password-hint">비밀번호를 잊어버렸을 때 인증번호를 받을 본인 이메일을 입력해 주세요.</p>
 
     <div id="signupGuardianCodeWrap" class="hidden" style="margin-top:8px;padding-top:10px;border-top:1px solid #e2e8f0">
       <label for="signupPatientCode">환자 연결 코드 (8자리) *<input id="signupPatientCode" type="text" maxlength="8" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.12em;font-weight:800" placeholder="예: A7K9P2M4"></label>
@@ -467,10 +471,10 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
   </form>
 </section>
 
-<div class="app"><header><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="head"><div class="head-title-row"><b>회복온</b><span id="store" class="store">확인 중</span></div><small id="headerRecoveryInfo"></small></div><div class="header-actions"><button id="syncNow" class="icon-btn" aria-label="클라우드 다시 동기화" title="동기화"><span class="button-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span></button></div></header><main id="main"><div id="cloudStrip" class="cloud-strip hidden"><div><small id="lastSync" class="muted">클라우드 동기화 대기 중</small></div><button id="cloudRetry" class="mini-btn hidden" type="button">다시 시도</button></div><section id="today" class="page active"><div id="todayRecovery"></div><div class="card"><div class="between"><h2>오늘의 체크리스트</h2><span class="badge" id="taskCount">0/4</span></div><div id="taskList"></div></div><div id="painCard" class="card pain-card"><div class="pain-header" style="align-items:center"><div style="display:flex;align-items:center;gap:7px"><h2>통증 자가 평가 (NRS)</h2><button type="button" id="openPainCriteriaBtn" class="info-pill-btn" aria-label="통증 척도 기준 보기">ⓘ 기준</button></div><div class="pain-score-badge"><b id="painValue">3</b><span>/ 10</span></div></div><div class="pain-status-banner"><span class="pain-status-dot"></span><div class="pain-status-text"><strong id="painLevelTitle">경미한 통증 (1~3점)</strong></div></div><div id="painScaleGrid" class="pain-scale-grid" role="group" aria-label="통증 점수 0~10 선택"></div><div class="pain-slider-wrap"><input id="pain" class="pain-range" type="range" min="0" max="10" step="1" value="3"><div class="pain-scale-labels"><span>0 통증 없음</span><span>5 중등도</span><span>10 극심함</span></div></div><button type="button" id="togglePainChipsBtn" class="accordion-toggle" aria-expanded="false"><span id="togglePainChipsLabel">+ 통증 양상·상황 선택</span><span class="chev" id="togglePainChipsChev">▾</span></button><div id="painChipsWrap" class="hidden"><div class="chip-section"><div class="chip-label"><span>통증 양상 <span class="muted">(복수 선택)</span></span></div><div id="painQualityChips" class="chip-group"></div></div><div class="chip-section" style="border-top:0;padding-top:8px;margin-top:4px"><div class="chip-label"><span>발생 상황 <span class="muted">(복수 선택)</span></span></div><div id="painTriggerChips" class="chip-group"></div></div></div><label class="pain-med-check"><input id="painMedRelieved" type="checkbox"><span>진통제 복용 후 통증이 완화되었어요</span></label><button type="button" id="togglePainMemo" class="pain-memo-toggle">+ 추가 메모 입력하기 (선택)</button><div id="painMemoBox" class="pain-memo-box hidden"><textarea id="painNote" maxlength="500" placeholder="예: 계단 내려갈 때 무릎 안쪽이 시큰거림, 냉찜질 후 호전됨"></textarea><div id="painNoteCount" class="muted char-count">0/500</div></div><button id="painSave" class="btn primary" style="width:100%;margin-top:12px">통증 평가 기록 저장</button><div id="clinicalRedFlagAlert" class="red-flag-alert" role="alert"><div class="red-flag-title">🚨 급성 통증 위험 신호(Red Flag) 감지 — 재활 일시 보류</div><div class="red-flag-desc">입력하신 <strong>NRS 통증 점수가 7점 이상(중증 통증)</strong>으로 확인되었습니다.<br>본 앱은 의학적 진단이나 처방을 대신하지 않습니다. 안전을 위해 <strong>오늘의 재활 운동 진행을 즉시 중단</strong>하고, 기록된 통증·상처 리포트를 지참하여 담당 주치의와 상담하세요.</div><button type="button" id="ackRedFlagBtn" class="red-flag-btn">주의사항 확인 및 오늘 운동 보류하기</button></div></div><div id="appVersion" class="app-version app-version-footer" aria-label="앱 버전">회복온 v2.8.1</div></section><section id="meds" class="page"><div class="card"><h1>오늘의 약 복용</h1><div id="medList"></div></div></section><section id="rehab" class="page"><div class="section-tabs" role="tablist" aria-label="재활 화면 전환"><button type="button" class="section-tab active" data-rehab-tab="plan" aria-selected="true">오늘의 재활</button><button type="button" class="section-tab" data-rehab-tab="evidence" aria-selected="false">의학·통계 근거</button></div><div id="rehabPlanPane"><div class="hero"><small>오늘의 재활 일정</small><h1>오늘의 재활</h1><div class="between"><span>진행 달성률</span><b id="rehabPct"></b></div></div><div id="rehabList"></div></div><div id="rehabEvidencePane" class="hidden"><div class="card"><h2>재활 프로토콜 의학·통계 근거</h2><div class="help-step"><b>1. 대한정형외과학회(KOA) · 미국정형외과학회(AAOS) TKR 재활 지침</b><p class="muted">① <b>발목 펌핑·Q-setting</b>: 심부정맥혈전증(DVT) 예방 및 수술 직후 대퇴사두근 억제(AMI) 극복<br>② <b>관절 가동범위(ROM) 운동</b>: 관절낭 유착·강직 예방 및 보행·계단 기능 각도(굴곡 90~120°·완전 신전 0°) 확보<br>③ <b>SLR·보조기 체중 부하 보행</b>: 인공관절 지지 근력 강화 및 조기 보행 자립</p></div><div class="help-step"><b>2. 다빈도 수술 수요 및 퇴원 후 재활 통계 (건보공단 · 심평원)</b><p class="muted">국민건강보험공단 『주요수술통계연보』에 따르면 슬관절 치환술은 연간 약 8~9만 건 시행되는 대표 다빈도 수술이며, 건강보험심사평가원 『진료비통계지표』상 평균 재원일수 단축으로 퇴원 후 가정 내 단계별 재활 관리가 핵심입니다.</p></div><div class="help-step"><b>3. 급성 통증(NRS 7점 이상) 자동 보류 안전 기준 (IASP)</b><p class="muted">국제통증연구학회(IASP) NRS 척도상 7점 이상 중증 통증 발생 시 과부하에 의한 관절 손상을 막기 위해 당일 재활을 자동 보류하고 주치의 상담을 권고합니다.</p></div><p class="warn">본 재활 일정과 근거는 자가 관리를 돕는 참고 정보이며, 구체적 각도와 부하 시점은 <strong>담당 주치의 처방</strong>을 최우선으로 따릅니다.</p></div></div></section><section id="records" class="page"><div class="card"><h1>회복 기록</h1><div class="grid"><button class="menu" data-detail="wound"><span>상처 기록 달력</span><small id="woundCount">0건</small></button><button class="menu" data-detail="timeline"><span>상처 사진 타임라인</span><small id="timelineCount">사진 0장</small></button><button class="menu" data-detail="trend"><span>회복 추이 분석</span><small id="trendSummaryBadge">최근 7·30일</small></button><button class="menu" data-detail="weekly"><span>주간 회복 리포트</span><small>진료용 PDF</small></button><button class="menu" id="openCaregiverFromRecords"><span>보호자 요약 공유</span><small>항목 선택 공유</small></button><button class="menu" data-detail="pain"><span>통증 평가 이력</span><small id="painHistoryBadge">0건</small></button><button class="menu" data-detail="summary"><span>진료 요약 카드</span><small>핵심 요약</small></button><button class="menu" data-detail="symptom"><span>증상 기록</span><small id="symptomCountBadge">0건</small></button></div></div></section><section id="profile" class="page"><div id="profileContent"></div></section><textarea id="rehabNote" class="hidden" aria-hidden="true"></textarea></main><nav><button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>오늘</span></button><button data-page="meds"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg><span>복약</span></button><button data-page="rehab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg><span>재활</span></button><button data-page="records"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>기록</span></button><button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg><span>내 정보</span></button></nav><button id="toast" class="toast hidden"></button><section id="detail" class="detail hidden"><div class="detailhead"><button id="back" class="btn secondary" style="min-height:36px;padding:6px 11px">← 뒤로</button><b id="detailTitle">상세</b></div><div id="detailBody" class="detailbody"></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div class="app"><header><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="head"><div class="head-title-row"><b>회복온</b><span id="store" class="store">확인 중</span></div><small id="headerRecoveryInfo"></small></div><div class="header-actions"><button id="syncNow" class="icon-btn" aria-label="클라우드 다시 동기화" title="동기화"><span class="button-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span></button></div></header><main id="main"><div id="cloudStrip" class="cloud-strip hidden"><div><small id="lastSync" class="muted">클라우드 동기화 대기 중</small></div><button id="cloudRetry" class="mini-btn hidden" type="button">다시 시도</button></div><section id="today" class="page active"><div id="todayRecovery"></div><div class="card"><div class="between"><h2>오늘의 체크리스트</h2><span class="badge" id="taskCount">0/4</span></div><div id="taskList"></div></div><div id="painCard" class="card pain-card"><div class="pain-header" style="align-items:center"><div style="display:flex;align-items:center;gap:7px"><h2>통증 자가 평가 (NRS)</h2><button type="button" id="openPainCriteriaBtn" class="info-pill-btn" aria-label="통증 척도 기준 보기">ⓘ 기준</button></div><div class="pain-score-badge"><b id="painValue">3</b><span>/ 10</span></div></div><div class="pain-status-banner"><span class="pain-status-dot"></span><div class="pain-status-text"><strong id="painLevelTitle">경미한 통증 (1~3점)</strong></div></div><div id="painScaleGrid" class="pain-scale-grid" role="group" aria-label="통증 점수 0~10 선택"></div><div class="pain-slider-wrap"><input id="pain" class="pain-range" type="range" min="0" max="10" step="1" value="3"><div class="pain-scale-labels"><span>0 통증 없음</span><span>5 중등도</span><span>10 극심함</span></div></div><button type="button" id="togglePainChipsBtn" class="accordion-toggle" aria-expanded="false"><span id="togglePainChipsLabel">+ 통증 양상·상황 선택</span><span class="chev" id="togglePainChipsChev">▾</span></button><div id="painChipsWrap" class="hidden"><div class="chip-section"><div class="chip-label"><span>통증 양상 <span class="muted">(복수 선택)</span></span></div><div id="painQualityChips" class="chip-group"></div></div><div class="chip-section" style="border-top:0;padding-top:8px;margin-top:4px"><div class="chip-label"><span>발생 상황 <span class="muted">(복수 선택)</span></span></div><div id="painTriggerChips" class="chip-group"></div></div></div><label class="pain-med-check"><input id="painMedRelieved" type="checkbox"><span>진통제 복용 후 통증이 완화되었어요</span></label><button type="button" id="togglePainMemo" class="pain-memo-toggle">+ 추가 메모 입력하기 (선택)</button><div id="painMemoBox" class="pain-memo-box hidden"><textarea id="painNote" maxlength="500" placeholder="예: 계단 내려갈 때 무릎 안쪽이 시큰거림, 냉찜질 후 호전됨"></textarea><div id="painNoteCount" class="muted char-count">0/500</div></div><button id="painSave" class="btn primary" style="width:100%;margin-top:12px">통증 평가 기록 저장</button><div id="clinicalRedFlagAlert" class="red-flag-alert" role="alert"><div class="red-flag-title">🚨 급성 통증 위험 신호(Red Flag) 감지 — 재활 일시 보류</div><div class="red-flag-desc">입력하신 <strong>NRS 통증 점수가 7점 이상(중증 통증)</strong>으로 확인되었습니다.<br>본 앱은 의학적 진단이나 처방을 대신하지 않습니다. 안전을 위해 <strong>오늘의 재활 운동 진행을 즉시 중단</strong>하고, 기록된 통증·상처 리포트를 지참하여 담당 주치의와 상담하세요.</div><button type="button" id="ackRedFlagBtn" class="red-flag-btn">주의사항 확인 및 오늘 운동 보류하기</button></div></div><div id="appVersion" class="app-version app-version-footer" aria-label="앱 버전">회복온 v2.8.2</div></section><section id="meds" class="page"><div class="card"><h1>오늘의 약 복용</h1><div id="medList"></div></div></section><section id="rehab" class="page"><div class="section-tabs" role="tablist" aria-label="재활 화면 전환"><button type="button" class="section-tab active" data-rehab-tab="plan" aria-selected="true">오늘의 재활</button><button type="button" class="section-tab" data-rehab-tab="evidence" aria-selected="false">의학·통계 근거</button></div><div id="rehabPlanPane"><div class="hero"><small>오늘의 재활 일정</small><h1>오늘의 재활</h1><div class="between"><span>진행 달성률</span><b id="rehabPct"></b></div></div><div id="rehabList"></div></div><div id="rehabEvidencePane" class="hidden"><div class="card"><h2>재활 프로토콜 의학·통계 근거</h2><div class="help-step"><b>1. 대한정형외과학회(KOA) · 미국정형외과학회(AAOS) TKR 재활 지침</b><p class="muted">① <b>발목 펌핑·Q-setting</b>: 심부정맥혈전증(DVT) 예방 및 수술 직후 대퇴사두근 억제(AMI) 극복<br>② <b>관절 가동범위(ROM) 운동</b>: 관절낭 유착·강직 예방 및 보행·계단 기능 각도(굴곡 90~120°·완전 신전 0°) 확보<br>③ <b>SLR·보조기 체중 부하 보행</b>: 인공관절 지지 근력 강화 및 조기 보행 자립</p></div><div class="help-step"><b>2. 다빈도 수술 수요 및 퇴원 후 재활 통계 (건보공단 · 심평원)</b><p class="muted">국민건강보험공단 『주요수술통계연보』에 따르면 슬관절 치환술은 연간 약 8~9만 건 시행되는 대표 다빈도 수술이며, 건강보험심사평가원 『진료비통계지표』상 평균 재원일수 단축으로 퇴원 후 가정 내 단계별 재활 관리가 핵심입니다.</p></div><div class="help-step"><b>3. 급성 통증(NRS 7점 이상) 자동 보류 안전 기준 (IASP)</b><p class="muted">국제통증연구학회(IASP) NRS 척도상 7점 이상 중증 통증 발생 시 과부하에 의한 관절 손상을 막기 위해 당일 재활을 자동 보류하고 주치의 상담을 권고합니다.</p></div><p class="warn">본 재활 일정과 근거는 자가 관리를 돕는 참고 정보이며, 구체적 각도와 부하 시점은 <strong>담당 주치의 처방</strong>을 최우선으로 따릅니다.</p></div></div></section><section id="records" class="page"><div class="card"><h1>회복 기록</h1><div class="grid"><button class="menu" data-detail="wound"><span>상처 기록 달력</span><small id="woundCount">0건</small></button><button class="menu" data-detail="timeline"><span>상처 사진 타임라인</span><small id="timelineCount">사진 0장</small></button><button class="menu" data-detail="trend"><span>회복 추이 분석</span><small id="trendSummaryBadge">최근 7·30일</small></button><button class="menu" data-detail="weekly"><span>주간 회복 리포트</span><small>진료용 PDF</small></button><button class="menu" id="openCaregiverFromRecords"><span>보호자 요약 공유</span><small>항목 선택 공유</small></button><button class="menu" data-detail="pain"><span>통증 평가 이력</span><small id="painHistoryBadge">0건</small></button><button class="menu" data-detail="summary"><span>진료 요약 카드</span><small>핵심 요약</small></button><button class="menu" data-detail="symptom"><span>증상 기록</span><small id="symptomCountBadge">0건</small></button></div></div></section><section id="profile" class="page"><div id="profileContent"></div></section><textarea id="rehabNote" class="hidden" aria-hidden="true"></textarea></main><nav><button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>오늘</span></button><button data-page="meds"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg><span>복약</span></button><button data-page="rehab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg><span>재활</span></button><button data-page="records"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>기록</span></button><button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg><span>내 정보</span></button></nav><button id="toast" class="toast hidden"></button><section id="detail" class="detail hidden"><div class="detailhead"><button id="back" class="btn secondary" style="min-height:36px;padding:6px 11px">← 뒤로</button><b id="detailTitle">상세</b></div><div id="detailBody" class="detailbody"></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
-const APP_VERSION='v2.8.1';
-const APP_VERSION_LABEL='앱 정보 메뉴 정리 · 맥락별 의학·통계 근거 탭 적용';
+const APP_VERSION='v2.8.2';
+const APP_VERSION_LABEL='로그인 역할 선택 탭 · 동일 번호 환자·보호자 병행 로그인';
 const KEY='recoveryon-calendar-v3';
 const CLOUD_CACHE_KEY='recoveryon-cloud-record-cache-v1';
 const LOCAL_BACKUP_KEY='recoveryon-local-backup-v1';
@@ -854,14 +858,39 @@ function formatAuthError(error){
   return msg?`로그인 오류: ${msg}`:'로그인에 실패했습니다. 휴대폰 번호와 비밀번호를 확인해 주세요.';
 }
 
-async function resolveLoginEmailByPhone(e164Phone){
+let loginRole='patient';
+function setLoginRole(role){
+  loginRole=role==='guardian'?'guardian':'patient';
+  $$('[data-login-role]').forEach(btn=>{
+    const active=btn.dataset.loginRole===loginRole;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-selected',String(active));
+  });
+  const desc=$('#authRoleDesc');
+  if(desc){
+    desc.textContent=loginRole==='guardian'
+      ?'보호자 계정으로 가입한 휴대폰 번호와 비밀번호로 로그인합니다. (기존 환자 번호와 동일 번호 사용 가능)'
+      :'환자 계정으로 가입한 휴대폰 번호와 비밀번호로 로그인합니다.';
+  }
+  const btn=$('#authLogin');
+  if(btn&&!btn.disabled)btn.textContent=loginRole==='guardian'?'보호자 로그인':'환자 로그인';
+  const msg=$('#authMessage');
+  if(msg)msg.textContent='';
+}
+
+async function resolveLoginEmailByPhone(e164Phone,targetRole='patient'){
+  try{
+    const rpcRoleRes=await withTimeout(supabaseClient.rpc('lookup_login_email_by_phone_role',{p_phone:e164Phone,p_role:targetRole}),8000);
+    if(!rpcRoleRes.error&&typeof rpcRoleRes.data==='string'&&rpcRoleRes.data.includes('@'))return rpcRoleRes.data.trim().toLowerCase();
+  }catch(_){}
+  try{
+    const {data}=await withTimeout(supabaseClient.from('profiles').select('recovery_email,role').eq('phone',e164Phone).eq('role',targetRole).order('updated_at',{ascending:false}).limit(1),8000);
+    const row=Array.isArray(data)?data[0]:data;
+    if(row?.recovery_email&&row.recovery_email.includes('@'))return row.recovery_email.trim().toLowerCase();
+  }catch(_){}
   try{
     const rpcRes=await withTimeout(supabaseClient.rpc('lookup_login_email_by_phone',{p_phone:e164Phone}),8000);
     if(!rpcRes.error&&typeof rpcRes.data==='string'&&rpcRes.data.includes('@'))return rpcRes.data.trim().toLowerCase();
-  }catch(_){}
-  try{
-    const {data}=await withTimeout(supabaseClient.from('profiles').select('recovery_email').eq('phone',e164Phone).maybeSingle(),8000);
-    if(data?.recovery_email&&data.recovery_email.includes('@'))return data.recovery_email.trim().toLowerCase();
   }catch(_){}
   return '';
 }
@@ -875,21 +904,24 @@ async function login(){
     $('#authMessage').textContent='올바른 휴대폰 번호(010-XXXX-XXXX)와 비밀번호를 입력해 주세요.';
     return;
   }
-  $('#authLogin').disabled=true;
-  $('#authMessage').textContent='로그인 중...';
+  const loginBtn=$('#authLogin');
+  loginBtn.disabled=true;
+  loginBtn.textContent='로그인 중...';
+  $('#authMessage').textContent=loginRole==='guardian'?'보호자 계정으로 로그인 중...':'환자 계정으로 로그인 중...';
   try{
     let authRes=null;
     if(isDirectEmail){
       authRes=await withTimeout(supabaseClient.auth.signInWithPassword({email:rawInput.toLowerCase(),password}),12000);
     }else{
-      const linkedEmail=await resolveLoginEmailByPhone(e164Phone);
+      const linkedEmail=await resolveLoginEmailByPhone(e164Phone,loginRole);
       if(linkedEmail){
         authRes=await withTimeout(supabaseClient.auth.signInWithPassword({email:linkedEmail,password}),12000);
       }else{
         authRes=await withTimeout(supabaseClient.auth.signInWithPassword({phone:e164Phone,password}),12000);
       }
     }
-    $('#authLogin').disabled=false;
+    loginBtn.disabled=false;
+    loginBtn.textContent=loginRole==='guardian'?'보호자 로그인':'환자 로그인';
     if(authRes.error){
       console.error('login error:',authRes.error);
       $('#authMessage').textContent=formatAuthError(authRes.error);
@@ -901,7 +933,8 @@ async function login(){
     await handleAuthenticatedSession(true);
   }catch(err){
     console.error('login exception:',err);
-    $('#authLogin').disabled=false;
+    loginBtn.disabled=false;
+    loginBtn.textContent=loginRole==='guardian'?'보호자 로그인':'환자 로그인';
     $('#authMessage').textContent=err?.message==='TIMEOUT'?'서버 응답 시간이 초과되었습니다. 네트워크를 확인 후 다시 시도해 주세요.':formatAuthError(err);
   }
 }
@@ -909,6 +942,22 @@ async function login(){
 async function handleAuthenticatedSession(fromManualLogin=false){
   try{
     const prof=await loadUserProfileAndLinks();
+    if(fromManualLogin&&prof?.role&&prof.role!==loginRole){
+      await supabaseClient.auth.signOut();
+      cloudSession=null;
+      userProfile=null;
+      linkedPatientProfile=null;
+      guardianLinks=[];
+      $('#authGate').classList.remove('hidden');
+      setCloudStatus('offline','로그인 필요');
+      $('#authMessage').textContent=loginRole==='guardian'
+        ?'해당 번호로 등록된 보호자 계정이 없습니다. 같은 번호로 보호자 화면을 보려면 먼저 [회원가입 → 보호자 회원가입]에서 보호자 계정을 등록해 주세요.'
+        :'해당 번호는 보호자 계정으로만 등록되어 있습니다. [보호자 로그인] 탭으로 전환하거나 환자 회원가입을 진행해 주세요.';
+      return;
+    }
+    if(!fromManualLogin&&prof?.role){
+      setLoginRole(prof.role);
+    }
     if(prof?.role==='guardian'){
       const approved=guardianLinks.find(l=>l.status==='approved');
       if(!approved){
@@ -990,12 +1039,22 @@ function setSignupRole(role){
   $('#signupName').placeholder=signupRole==='patient'?'예: 홍길동':'예: 김영희 (어머니)';
   $('#signupRoleDesc').textContent=signupRole==='patient'
     ?'가입 완료 시 보호자 연동용 8자리 고유 환자 코드가 자동 발급됩니다.'
-    :'환자의 8자리 고유 코드를 입력해 연결을 신청합니다. 환자 승인 후 로그인할 수 있습니다.';
+    :'기존 환자 계정과 동일한 휴대폰 번호로도 보호자 계정을 추가 생성할 수 있습니다. 환자 승인 후 [보호자 로그인] 탭으로 로그인합니다.';
+  const emailHint=$('#signupEmailHint');
+  if(emailHint){
+    emailHint.textContent=signupRole==='guardian'
+      ?'동일 휴대폰 번호를 사용하는 경우, 환자 계정에 쓰지 않은 다른 이메일(예: Gmail의 경우 아이디+guardian@gmail.com)을 입력해 주세요.'
+      :'비밀번호를 잊어버렸을 때 인증번호를 받을 본인 이메일을 입력해 주세요.';
+  }
   $('#signupGuardianCodeWrap').classList.toggle('hidden',signupRole!=='guardian');
 }
 function openSignupModal(){
   $('#signupForm').reset();
-  setSignupRole('patient');
+  setSignupRole(loginRole);
+  const curPhone=$('#authPhone')?.value.trim()||'';
+  if(curPhone&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(curPhone)){
+    $('#signupPhone').value=curPhone;
+  }
   resetButton($('#signupSubmit'),'가입 완료');
   setSignupMessage('');
   $('#signupModal').classList.remove('hidden');
@@ -1040,6 +1099,12 @@ async function submitSignupForm(event){
   flashButton(btn,'loading','가입 처리 중');
   setSignupMessage('계정을 생성하고 있습니다...','muted');
   try{
+    const {data:existingRoleRows}=await supabaseClient.from('profiles').select('id,role').eq('phone',e164Phone).eq('role',signupRole).limit(1);
+    if(Array.isArray(existingRoleRows)&&existingRoleRows.length>0){
+      throw new Error(signupRole==='guardian'
+        ?'이미 해당 휴대폰 번호로 가입된 보호자 계정이 있습니다. 로그인 화면에서 [보호자 로그인] 탭으로 로그인해 주세요.'
+        :'이미 해당 휴대폰 번호로 가입된 환자 계정이 있습니다. 로그인 화면에서 [환자 로그인] 탭으로 로그인해 주세요.');
+    }
     let targetPatient=null;
     if(signupRole==='guardian'){
       targetPatient=await lookupPatientByCode(rawCode);
@@ -1068,7 +1133,12 @@ async function submitSignupForm(event){
         const retry=await supabaseClient.from('profiles').upsert(baseRow,{onConflict:'id'});
         pErr=retry.error;
       }
-      if(pErr)throw pErr;
+      if(pErr){
+        if(String(pErr.code)==='23505'&&String(pErr.message||'').toLowerCase().includes('phone')){
+          throw new Error('DB의 profiles.phone 중복 제한(UNIQUE) 때문에 동일 번호 추가 등록이 차단되었습니다. Supabase SQL Editor에서 ALTER TABLE profiles DROP CONSTRAINT IF EXISTS profiles_phone_key; 실행 후 다시 시도해 주세요.');
+        }
+        throw pErr;
+      }
     };
 
     if(signupRole==='patient'){
@@ -1108,12 +1178,13 @@ async function submitSignupForm(event){
     cloudSession=null;
     userProfile=null;
     closeSignupModal();
+    setLoginRole(createdRole);
     $('#authPhone').value=displayLoginPhone;
     $('#authPassword').value='';
     $('#authGate').classList.remove('hidden');
     $('#authMessage').textContent=createdRole==='patient'
-      ?'회원가입이 완료되었습니다. 휴대폰 번호와 비밀번호로 로그인해 주세요.'
-      :'보호자 가입 및 연결 신청이 완료되었습니다. 환자 승인 후 로그인할 수 있습니다.';
+      ?'환자 회원가입이 완료되었습니다. [환자 로그인] 탭에서 비밀번호를 입력해 로그인해 주세요.'
+      :'보호자 가입 및 연결 신청이 완료되었습니다. 환자 승인 후 [보호자 로그인] 탭으로 로그인할 수 있습니다.';
     toast('회원가입이 완료되었습니다. 로그인해 주세요.');
   }catch(err){
     console.error('submitSignupForm',err);
@@ -1853,6 +1924,7 @@ function resetPassword(){openForgotModal(cloudSession?.user?.email||cloudSession
 
 async function logoutUser(skipConfirm=false){
   if(!skipConfirm&&!confirm('로그아웃할까요?'))return;
+  const prevPhone=userProfile?.phone||cloudSession?.user?.phone||cloudSession?.user?.user_metadata?.phone||'';
   if(guardianRealtimeChannel){try{supabaseClient.removeChannel(guardianRealtimeChannel)}catch(_){}guardianRealtimeChannel=null}
   stopPatientSnapshotSync();
   await supabaseClient.auth.signOut();
@@ -1865,6 +1937,12 @@ async function logoutUser(skipConfirm=false){
   state.surgeryHistory=[];
   hidePendingApprovalGate();
   render();
+  if(prevPhone){
+    const formatted=formatDisplayPhone(prevPhone);
+    if(formatted&&formatted!=='미등록')$('#authPhone').value=formatted;
+  }
+  $('#authPassword').value='';
+  setLoginRole(loginRole);
   $('#authGate').classList.remove('hidden');
   setCloudStatus('offline','로그인 필요');
 }
@@ -2093,6 +2171,7 @@ window.visualViewport?.addEventListener('resize',applyViewportHeight,{passive:tr
 document.addEventListener('focusin',event=>{if(event.target.matches('input,select,textarea'))setTimeout(()=>event.target.scrollIntoView?.({block:'center',behavior:'smooth'}),180)});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeSignupModal();closeSurgeryEditModal();closeCaregiverModal();closeHistoryDetailModal();closeHistoryModal();closeAccountModal();closeForgotModal();$('#painCriteriaModal')?.classList.add('hidden')}});
 
+$$('[data-login-role]').forEach(btn=>btn.onclick=()=>setLoginRole(btn.dataset.loginRole));
 $('#authLogin').onclick=login;
 $('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 $('#openSignupModal').onclick=openSignupModal;
