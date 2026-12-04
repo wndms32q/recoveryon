@@ -202,6 +202,7 @@
       color: var(--text-muted);
       font-weight: 600;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Pills */
@@ -509,6 +510,46 @@
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-outline-danger {
+      background: #ffffff;
+      color: var(--danger-text);
+      border: 1.5px solid #f5c2c7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-outline-danger:active {
+      background: var(--danger-bg);
+    }
+
+    .btn-outline-teal {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .btn-full-soft {
@@ -627,7 +668,7 @@
       padding: 2px 5px;
     }
 
-    /* Unified Collapsible Accordion Rows (Click to Expand) */
+    /* Collapsible Accordion Rows */
     .acc-list {
       display: flex;
       flex-direction: column;
@@ -755,7 +796,65 @@
       border-color: var(--teal-main);
     }
 
-    /* Settings & Toggles */
+    /* Settings & Account Rows */
+    .info-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .info-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #e7efed;
+      font-size: 13px;
+    }
+
+    .info-row:first-child {
+      padding-top: 0;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .info-val {
+      color: #182026;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-action {
+      background: #ffffff;
+      border: 1px solid var(--mint-border);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
     .setting-row {
       display: flex;
       align-items: center;
@@ -913,7 +1012,7 @@
       background: #f5fbf9;
     }
 
-    /* Modal */
+    /* Modals & Auth Overlay */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -936,8 +1035,31 @@
       border-radius: 22px;
       padding: 20px 18px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
-      max-height: 85vh;
+      max-height: 86vh;
       overflow-y: auto;
+    }
+
+    /* Fullscreen Login Screen (Shown on Logout) */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-app);
+      z-index: 150;
+      display: none;
+      justify-content: center;
+    }
+
+    .auth-screen.open {
+      display: flex;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     /* Toast */
@@ -955,7 +1077,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
-      z-index: 120;
+      z-index: 200;
       white-space: nowrap;
     }
 
@@ -998,7 +1120,7 @@
           <span style="color:#12786f;font-weight:800;">✓</span>
           <span>이상 징후 없음 · 정상 회복 관찰 중</span>
         </div>
-        <span class="sync-time-sub" id="lastSyncTime">동기화 2026. 12. 04 23:40</span>
+        <span class="sync-time-sub" id="lastSyncTime">동기화 2026. 12. 04 23:50</span>
       </div>
 
       <!-- Hero Patient Card -->
@@ -1477,19 +1599,43 @@
     </main>
 
     <!-- =========================================================
-         TAB 5: 연결·설정
+         TAB 5: 연결·설정 (보호자 계정·전화번호·로그인/로그아웃·환자 연결)
     ========================================================== -->
     <main class="tab-content" id="tab-settings">
+      <!-- 1. 보호자 계정 & 전화번호 & 로그아웃 -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">연결된 환자 및 보호자 호칭</h2>
-          <span class="pill-mint">연결됨</span>
+          <h2 class="card-title">보호자 계정 정보</h2>
+          <span class="pill-mint">인증 로그인 중</span>
         </div>
 
-        <div style="background:var(--bg-sub); border:1px solid var(--border-light); border-radius:14px; padding:12px; margin-bottom:10px;">
-          <div style="font-size:14px; font-weight:800; margin-bottom:2px;" id="currentRoleDisplay">보호자(어머니)</div>
-          <div style="font-size:12px; color:var(--text-secondary);">대상 환자: 연주은 님 · 우측 슬관절 전치환술 (D+22)</div>
-          <div class="role-chips">
+        <div class="info-box">
+          <div class="info-row">
+            <span class="info-label">보호자 호칭</span>
+            <span class="info-val" id="currentRoleDisplay">보호자(어머니)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">보호자 전화번호</span>
+            <span class="info-val">
+              <span id="caregiverPhoneDisplay">010-2345-6789</span>
+              <button class="mini-action" onclick="toggleEditPhone('caregiver')">변경</button>
+            </span>
+          </div>
+          <div id="caregiverPhoneEditRow" style="display:none; padding: 8px 0;">
+            <div class="input-row" style="margin-bottom:0;">
+              <input type="tel" id="caregiverPhoneInput" class="text-input" placeholder="010-0000-0000" value="010-2345-6789" />
+              <button class="btn-primary" onclick="savePhone('caregiver')">저장</button>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">로그인 상태</span>
+            <span class="info-val" style="color:var(--teal-main);">휴대폰 인증 완료</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11.5px; color:var(--text-secondary); font-weight:600; margin-bottom:4px;">관계·호칭 선택</div>
+          <div class="role-chips" style="margin-top:0;">
             <button class="role-chip active" onclick="setCaregiverRole('어머니', this)">어머니</button>
             <button class="role-chip" onclick="setCaregiverRole('아버지', this)">아버지</button>
             <button class="role-chip" onclick="setCaregiverRole('배우자', this)">배우자</button>
@@ -1498,12 +1644,60 @@
           </div>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-sub); padding:10px 12px; border-radius:12px; border:1px solid var(--border-light);">
-          <span style="font-size:12.5px; font-weight:700; color:#36414a;">연결 코드: <strong style="color:var(--teal-main);">HBON-2611</strong></span>
-          <button class="preset-chip" style="padding:4px 10px; font-size:11.5px;" onclick="copyCode()">코드 복사</button>
+        <button class="btn-outline-danger" style="width:100%;" onclick="handleLogout()">
+          로그아웃
+        </button>
+      </section>
+
+      <!-- 2. 연결된 환자 정보 & 환자 전화번호 & 연결 코드 관리 -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">연결된 환자 및 코드 관리</h2>
+          <span class="pill-mint" id="patientLinkBadge">승인 연결됨</span>
+        </div>
+
+        <div class="info-box">
+          <div class="info-row">
+            <span class="info-label">대상 환자</span>
+            <span class="info-val">연주은 님 (D+22)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">환자 전화번호</span>
+            <span class="info-val">
+              <span id="patientPhoneDisplay">010-1234-5678</span>
+              <a id="patientCallLink" href="tel:010-1234-5678" class="mini-action">📞 전화</a>
+              <button class="mini-action" onclick="toggleEditPhone('patient')">수정</button>
+            </span>
+          </div>
+          <div id="patientPhoneEditRow" style="display:none; padding: 8px 0;">
+            <div class="input-row" style="margin-bottom:0;">
+              <input type="tel" id="patientPhoneInput" class="text-input" placeholder="010-0000-0000" value="010-1234-5678" />
+              <button class="btn-primary" onclick="savePhone('patient')">저장</button>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">8자리 연결 코드</span>
+            <span class="info-val">
+              <strong style="color:var(--teal-main);" id="connectionCodeDisplay">HBON2611</strong>
+              <button class="mini-action" onclick="copyCode()">복사</button>
+            </span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <button class="btn-outline-teal" onclick="toggleNewCodeBox()">+ 새 연결 코드 입력</button>
+          <button class="btn-outline-danger" onclick="disconnectPatient()">환자 연결 해제</button>
+        </div>
+
+        <div id="newCodeBox" style="display:none; margin-top:10px;">
+          <div class="input-row" style="margin-bottom:0;">
+            <input type="text" id="newCodeInput" class="text-input" maxlength="8" placeholder="8자리 영숫자 코드 입력" style="text-transform:uppercase;" />
+            <button class="btn-primary" onclick="applyNewCode()">연결</button>
+          </div>
         </div>
       </section>
 
+      <!-- 3. 돌봄 푸시 알림 설정 -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">돌봄 푸시 알림 설정</h2>
@@ -1544,6 +1738,7 @@
         </div>
       </section>
 
+      <!-- 4. 병원 비상 연락처 -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">병원 비상 연락처</h2>
@@ -1553,7 +1748,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-sub); padding:11px 12px; border-radius:13px; border:1px solid var(--border-light);">
           <div>
             <div style="font-size:13.5px; font-weight:800;">정형외과 외래 · 간호사실</div>
-            <div style="font-size:12px; color:var(--text-secondary);">042-600-0000</div>
+            <div style="font-size:12px; color:var(--text-secondary);" id="hospitalPhoneDisplay">042-600-0000</div>
           </div>
           <a href="tel:042-600-0000" class="btn-primary" style="text-decoration:none; padding:8px 13px; font-size:12.5px;">📞 전화</a>
         </div>
@@ -1591,6 +1786,52 @@
         <span>연결·설정</span>
       </button>
     </nav>
+  </div>
+
+  <!-- =========================================================
+       LOGIN / AUTHENTICATION SCREEN (Shown when Logged Out)
+  ========================================================== -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-box">
+      <div>
+        <div style="display:flex; align-items:center; gap:11px; margin-bottom:24px;">
+          <div class="logo-box">+</div>
+          <div>
+            <div class="brand-name">회복온</div>
+            <div class="brand-sub">보호자 열람 모드 로그인</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:14px;">보호자 휴대폰 인증 로그인</h2>
+
+          <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">보호자 휴대폰 번호</div>
+          <div class="input-row">
+            <input type="tel" id="loginPhoneInput" class="text-input" value="010-2345-6789" placeholder="010-0000-0000" />
+            <button class="btn-outline-teal" onclick="sendAuthSms()">인증번호</button>
+          </div>
+
+          <div id="smsCodeBox" style="display:none; margin-bottom:10px;">
+            <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">인증번호 6자리</div>
+            <div class="input-row" style="margin-bottom:0;">
+              <input type="text" id="loginSmsInput" class="text-input" maxlength="6" value="482910" placeholder="인증번호 입력" />
+              <span class="pill-mint" style="align-self:center;">인증됨</span>
+            </div>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">환자 8자리 연결 코드</div>
+          <div class="input-row">
+            <input type="text" id="loginCodeInput" class="text-input" maxlength="8" value="HBON2611" placeholder="8자리 코드 (예: HBON2611)" style="text-transform:uppercase;" />
+          </div>
+
+          <button class="btn-full-primary" style="margin-top:6px;" onclick="handleLogin()">
+            보호자 모드로 로그인
+          </button>
+        </div>
+      </div>
+
+      <div class="version-footer" data-app-version>v.2.9.1</div>
+    </div>
   </div>
 
   <!-- Doctor Briefing Modal -->
@@ -1633,7 +1874,7 @@
 
   <script>
     // =========================================================
-    // 1. 앱 버전 단일 관리 (업데이트 시 이 값만 변경하면 전체 자동 반영)
+    // 1. 앱 버전 단일 관리
     // =========================================================
     const APP_VERSION = 'v.2.9.1';
 
@@ -1657,9 +1898,12 @@
     }
 
     // =========================================================
-    // 3. 상태 데이터 (환자 기록 데이터 · 정확한 시각 포함)
+    // 3. 상태 데이터
     // =========================================================
     let caregiverRole = '어머니';
+    let caregiverPhone = '010-2345-6789';
+    let patientPhone = '010-1234-5678';
+    let connectionCode = 'HBON2611';
     let currentLogFilter = 'all';
     const cheers = [];
     const checklists = [];
@@ -1696,7 +1940,7 @@
     ];
 
     // =========================================================
-    // 4. 탭 전환 및 공통 UI 인터랙션
+    // 4. 탭 전환 & 동기화
     // =========================================================
     function switchTab(tabKey) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -1719,7 +1963,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
     }
 
-    // 동기화 버튼 클릭 시 현재 정확한 시각으로 갱신
     document.getElementById('syncBtn').addEventListener('click', () => {
       const icon = document.getElementById('syncIcon');
       icon.classList.remove('spin');
@@ -1731,7 +1974,7 @@
     });
 
     // =========================================================
-    // 5. 원터치 응원 & 공유 체크리스트 (정확한 시각 기록)
+    // 5. 응원 & 체크리스트 (정확한 시각 기록)
     // =========================================================
     function sendCheer(text) {
       const clean = text.trim();
@@ -1848,7 +2091,7 @@
     }
 
     // =========================================================
-    // 6. 통증(NRS) 타임라인 렌더링 (기본 접힘 + 클릭 시 세부내용 펼침)
+    // 6. 통증(NRS) 타임라인
     // =========================================================
     function filterLogs(mode) {
       currentLogFilter = mode;
@@ -1885,7 +2128,7 @@
     }
 
     // =========================================================
-    // 7. 보호자 호칭 & 모달
+    // 7. 계정 · 전화번호 · 로그인/로그아웃 · 연결 코드 관리
     // =========================================================
     function setCaregiverRole(role, btnEl) {
       caregiverRole = role;
@@ -1896,11 +2139,100 @@
       showToast(`보호자 호칭이 '${role}'(으)로 변경되었습니다.`);
     }
 
+    function toggleEditPhone(target) {
+      const row = document.getElementById(target === 'caregiver' ? 'caregiverPhoneEditRow' : 'patientPhoneEditRow');
+      row.style.display = row.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function savePhone(target) {
+      if (target === 'caregiver') {
+        const val = document.getElementById('caregiverPhoneInput').value.trim();
+        if (!val) {
+          showToast('보호자 전화번호를 입력해 주세요.');
+          return;
+        }
+        caregiverPhone = val;
+        document.getElementById('caregiverPhoneDisplay').textContent = val;
+        document.getElementById('loginPhoneInput').value = val;
+        document.getElementById('caregiverPhoneEditRow').style.display = 'none';
+        showToast('보호자 전화번호가 저장되었습니다.');
+      } else {
+        const val = document.getElementById('patientPhoneInput').value.trim();
+        if (!val) {
+          showToast('환자 전화번호를 입력해 주세요.');
+          return;
+        }
+        patientPhone = val;
+        document.getElementById('patientPhoneDisplay').textContent = val;
+        document.getElementById('patientCallLink').href = `tel:${val}`;
+        document.getElementById('patientPhoneEditRow').style.display = 'none';
+        showToast('환자 전화번호가 수정되었습니다.');
+      }
+    }
+
     function copyCode() {
       if (navigator.clipboard) {
-        navigator.clipboard.writeText('HBON-2611').catch(() => {});
+        navigator.clipboard.writeText(connectionCode).catch(() => {});
       }
-      showToast('연결 코드 HBON-2611이 복사되었습니다.');
+      showToast(`연결 코드 ${connectionCode}이 복사되었습니다.`);
+    }
+
+    function toggleNewCodeBox() {
+      const box = document.getElementById('newCodeBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function applyNewCode() {
+      const val = document.getElementById('newCodeInput').value.trim().toUpperCase();
+      if (val.length !== 8) {
+        showToast('8자리 연결 코드를 정확히 입력해 주세요.');
+        return;
+      }
+      connectionCode = val;
+      document.getElementById('connectionCodeDisplay').textContent = val;
+      document.getElementById('patientLinkBadge').textContent = '승인 연결됨';
+      document.getElementById('patientLinkBadge').className = 'pill-mint';
+      document.getElementById('newCodeBox').style.display = 'none';
+      document.getElementById('newCodeInput').value = '';
+      showToast(`연결 코드(${val})로 동기화되었습니다.`);
+    }
+
+    function disconnectPatient() {
+      const badge = document.getElementById('patientLinkBadge');
+      badge.textContent = '연결 해제됨';
+      badge.className = 'pill-danger';
+      showToast('환자 연결이 해제되었습니다. 새 코드로 다시 연결할 수 있습니다.');
+    }
+
+    function handleLogout() {
+      document.getElementById('authScreen').classList.add('open');
+      showToast('로그아웃되었습니다.');
+    }
+
+    function sendAuthSms() {
+      const phone = document.getElementById('loginPhoneInput').value.trim();
+      if (!phone) {
+        showToast('휴대폰 번호를 입력해 주세요.');
+        return;
+      }
+      document.getElementById('smsCodeBox').style.display = 'block';
+      showToast(`${phone} 번호로 인증번호가 발송되었습니다.`);
+    }
+
+    function handleLogin() {
+      const phone = document.getElementById('loginPhoneInput').value.trim();
+      const code = document.getElementById('loginCodeInput').value.trim().toUpperCase();
+      if (!phone || code.length !== 8) {
+        showToast('휴대폰 번호와 8자리 연결 코드를 확인해 주세요.');
+        return;
+      }
+      caregiverPhone = phone;
+      connectionCode = code;
+      document.getElementById('caregiverPhoneDisplay').textContent = phone;
+      document.getElementById('connectionCodeDisplay').textContent = code;
+      document.getElementById('authScreen').classList.remove('open');
+      switchTab('home');
+      showToast('보호자 열람 모드로 로그인되었습니다.');
     }
 
     function openDoctorModal() {
@@ -1924,7 +2256,7 @@
       }[m]));
     }
 
-    // 초기화 실행
+    // 초기화
     applyAppVersion();
     renderTimeline();
   </script>
