@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>회복온 v2.9.1 · 보호자 열람 모드</title>
+  <title>회복온 · 보호자 열람 모드</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #1a1f24;
       --bg-app: #f3f7f6;
       --bg-card: #ffffff;
       --bg-sub: #f6f9f8;
       --teal-dark: #0e6b63;
       --teal-main: #137a71;
-      --teal-grad-start: #12786f;
-      --teal-grad-end: #0a5851;
       --mint-bg: #d9f3ec;
       --mint-text: #0f6d65;
       --mint-border: #bfe8dd;
@@ -27,9 +24,8 @@
       --danger-text: #c92a2a;
       --warn-bg: #fff3e0;
       --warn-text: #d96b00;
-      --shadow-card: 0 4px 18px rgba(15, 45, 42, 0.045);
-      --radius-card: 22px;
-      --radius-sub: 14px;
+      --shadow-card: 0 4px 16px rgba(15, 45, 42, 0.04);
+      --radius-card: 20px;
     }
 
     * {
@@ -49,7 +45,6 @@
       line-height: 1.45;
     }
 
-    /* Mobile App Shell */
     .app-shell {
       width: 100%;
       max-width: 440px;
@@ -66,13 +61,13 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(243, 247, 246, 0.94);
+      background: rgba(243, 247, 246, 0.95);
       backdrop-filter: blur(10px);
-      padding: 14px 18px 12px;
+      padding: 13px 18px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(229, 236, 234, 0.7);
+      border-bottom: 1px solid rgba(229, 236, 234, 0.75);
     }
 
     .brand-group {
@@ -82,17 +77,17 @@
     }
 
     .logo-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #168278, #0d625a);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
-      box-shadow: 0 4px 10px rgba(18, 120, 111, 0.22);
+      box-shadow: 0 4px 10px rgba(18, 120, 111, 0.2);
       flex-shrink: 0;
     }
 
@@ -103,7 +98,7 @@
     }
 
     .brand-name {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       letter-spacing: -0.4px;
       color: #11181c;
@@ -114,7 +109,7 @@
       color: var(--mint-text);
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2.5px 8px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -129,16 +124,16 @@
     }
 
     .brand-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       font-weight: 500;
       margin-top: 2px;
     }
 
     .sync-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: #ffffff;
       border: 1px solid var(--border-light);
       color: #36414a;
@@ -146,16 +141,15 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-      transition: transform 0.2s ease, background 0.2s;
+      transition: transform 0.18s ease;
     }
 
     .sync-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     .spin {
-      animation: spinAnim 0.7s ease-in-out;
+      animation: spinAnim 0.65s ease-in-out;
     }
 
     @keyframes spinAnim {
@@ -166,11 +160,11 @@
     /* Main Scrollable Content */
     .tab-content {
       flex: 1;
-      padding: 12px 16px 104px;
+      padding: 12px 16px 96px;
       display: none;
       flex-direction: column;
-      gap: 14px;
-      animation: fadeIn 0.22s ease;
+      gap: 12px;
+      animation: fadeIn 0.2s ease;
     }
 
     .tab-content.active {
@@ -178,51 +172,20 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Banner & Status Bars */
-    .mode-banner {
-      background: linear-gradient(90deg, #13786f, #0d625b);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 12px 15px;
+    /* Status Strip */
+    .status-strip {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 109, 101, 0.16);
-    }
-
-    .mode-banner-text {
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .readonly-pill-dark {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .status-strip {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 15px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .status-strip-text {
@@ -230,16 +193,24 @@
       font-weight: 600;
       color: #2c3740;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 6px;
     }
 
+    .sync-time-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Pills */
     .pill-mint {
       background: var(--mint-bg);
       color: var(--mint-text);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -250,7 +221,7 @@
       color: var(--warn-text);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -261,7 +232,7 @@
       color: var(--danger-text);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3.5px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -271,7 +242,7 @@
     .card {
       background: var(--bg-card);
       border-radius: var(--radius-card);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
       border: 1px solid rgba(229, 236, 234, 0.65);
     }
@@ -285,37 +256,30 @@
     }
 
     .card-title {
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #141c22;
       letter-spacing: -0.3px;
-    }
-
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 13px;
-      line-height: 1.5;
     }
 
     /* Hero Patient Status Card */
     .hero-card {
       background: linear-gradient(155deg, #137970 0%, #0b5a53 100%);
       color: #ffffff;
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: 0 10px 24px rgba(13, 98, 90, 0.22);
+      border-radius: 22px;
+      padding: 18px 17px;
+      box-shadow: 0 8px 22px rgba(13, 98, 90, 0.2);
     }
 
     .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.85);
     }
@@ -323,43 +287,42 @@
     .hero-part-badge {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
     .hero-surgery {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.3;
       letter-spacing: -0.4px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .hero-meta {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.86);
-      margin-bottom: 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 9px;
+      margin-bottom: 10px;
     }
 
     .hero-stat-box {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 15px;
-      padding: 12px 13px;
+      border-radius: 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: background 0.15s;
     }
 
     .hero-stat-box:active {
@@ -373,15 +336,15 @@
     }
 
     .hero-stat-val {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
     }
 
     .hero-outpatient {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 15px;
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -390,22 +353,22 @@
     }
 
     .outpatient-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       margin-bottom: 2px;
     }
 
     .outpatient-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: rgba(255, 255, 255, 0.82);
     }
 
     .dday-pill {
       background: #ffffff;
       color: #0e6b63;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -415,33 +378,31 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .metric-box {
       background: var(--bg-sub);
       border: 1px solid var(--border-light);
-      border-radius: 15px;
-      padding: 12px 8px;
+      border-radius: 14px;
+      padding: 11px 6px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
     }
 
     .metric-box:active {
-      transform: scale(0.97);
       border-color: var(--teal-main);
     }
 
     .metric-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .metric-val {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.3px;
     }
@@ -455,39 +416,38 @@
     .chart-box {
       background: var(--bg-sub);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 16px 18px 12px;
+      border-radius: 14px;
+      padding: 14px 16px 10px;
     }
 
     .bars-row {
       display: flex;
       align-items: flex-end;
-      gap: 22px;
-      height: 92px;
-      padding-top: 18px;
+      gap: 24px;
+      height: 82px;
+      padding-top: 14px;
     }
 
     .bar-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      width: 36px;
+      gap: 4px;
+      width: 38px;
     }
 
     .bar-num {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
     }
 
     .bar-fill {
-      width: 26px;
-      border-radius: 7px 7px 4px 4px;
-      transition: height 0.3s ease;
+      width: 24px;
+      border-radius: 6px 6px 3px 3px;
     }
 
     .bar-date {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-secondary);
       font-weight: 600;
       white-space: nowrap;
@@ -497,40 +457,37 @@
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .preset-chip {
       background: #ffffff;
       border: 1.5px solid var(--mint-border);
       color: var(--teal-dark);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 13px;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s;
-      text-align: left;
     }
 
     .preset-chip:active {
       background: var(--mint-bg);
-      transform: scale(0.98);
     }
 
     .input-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
 
     .text-input {
       flex: 1;
       border: 1.5px solid #dce5e3;
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 13.5px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-family: inherit;
       color: var(--text-primary);
       background: #ffffff;
@@ -545,18 +502,13 @@
       background: var(--teal-main);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 0 18px;
-      font-size: 13.5px;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 13px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .btn-primary:active {
-      background: var(--teal-dark);
     }
 
     .btn-full-soft {
@@ -564,7 +516,24 @@
       background: var(--mint-bg);
       color: var(--mint-text);
       border: 1px solid var(--mint-border);
-      border-radius: 14px;
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-full-primary {
+      width: 100%;
+      background: var(--teal-main);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
       padding: 12px;
       font-size: 13.5px;
       font-weight: 700;
@@ -576,93 +545,66 @@
       gap: 6px;
     }
 
-    .btn-full-soft:active {
-      background: #c5ece2;
-    }
-
-    .btn-full-primary {
-      width: 100%;
-      background: var(--teal-main);
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .empty-dashed {
-      border: 1.5px dashed #d3dfdc;
-      border-radius: 15px;
-      padding: 18px 14px;
+    .empty-hint {
       text-align: center;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 8px 4px 2px;
     }
 
-    /* Sent Cheer List & Checklist Items */
+    /* List Items with Exact Timestamps */
     .list-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .cheer-item {
+    .cheer-item, .check-item {
       background: var(--bg-sub);
       border: 1px solid var(--border-light);
-      border-radius: 13px;
-      padding: 10px 13px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
     }
 
-    .cheer-time {
+    .item-main-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #182026;
+    }
+
+    .item-timestamp {
       font-size: 11px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .check-item {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-light);
-      border-radius: 13px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       cursor: pointer;
     }
 
     .check-left {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
+      align-items: flex-start;
+      gap: 9px;
     }
 
     .check-box {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 5px;
       border: 2px solid #b5c4c0;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11px;
       flex-shrink: 0;
     }
 
@@ -671,7 +613,7 @@
       border-color: var(--teal-main);
     }
 
-    .check-item.done .check-text {
+    .check-item.done .item-main-text {
       text-decoration: line-through;
       color: var(--text-muted);
     }
@@ -680,185 +622,126 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 2px 5px;
     }
 
-    /* Guide Sub-cards */
-    .guide-phase-banner {
-      background: #e4f3ef;
-      color: var(--teal-dark);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 11px 14px;
-      border-radius: 13px;
-      margin-bottom: 10px;
+    /* Unified Collapsible Accordion Rows (Click to Expand) */
+    .acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .sub-guide-card {
+    .acc-item {
       background: var(--bg-sub);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s;
     }
 
-    .sub-guide-card:last-child {
-      margin-bottom: 0;
+    .acc-item.high-pain {
+      border-left: 3.5px solid #c92a2a;
+      background: #fff9f9;
     }
 
-    .sub-guide-head {
+    .acc-head {
+      padding: 12px 13px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .sub-guide-title {
-      font-size: 14.5px;
-      font-weight: 800;
+    .acc-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .acc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .acc-title {
+      font-size: 13.5px;
+      font-weight: 700;
       color: #182026;
+      font-variant-numeric: tabular-nums;
     }
 
-    .sub-guide-body {
-      font-size: 13px;
-      color: #46525c;
+    .acc-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .acc-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chevron {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .acc-item.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 10px 13px 12px;
+      border-top: 1px dashed #dce6e3;
+      font-size: 12.5px;
+      color: #3f4b55;
       line-height: 1.55;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
     }
 
     /* Progress Bar */
     .progress-track {
       width: 100%;
-      height: 9px;
+      height: 8px;
       background: #e6eeec;
       border-radius: 999px;
       overflow: hidden;
-      margin: 10px 0 12px;
+      margin: 9px 0 11px;
     }
 
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, #168278, #0e6b63);
       border-radius: 999px;
-      transition: width 0.3s ease;
     }
 
-    /* Medication & Rehab Schedule Items */
-    .med-item {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .med-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .med-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .med-time {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #182026;
-    }
-
-    .med-drugs {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--teal-dark);
-      margin-bottom: 6px;
-    }
-
-    .med-note {
-      background: #ffffff;
-      border-left: 3px solid var(--teal-main);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      color: #49545e;
-      line-height: 1.45;
-    }
-
-    /* Rehab Accordion */
-    .rehab-acc-item {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .rehab-acc-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .rehab-acc-head {
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .rehab-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: #182026;
-      margin-bottom: 3px;
-    }
-
-    .rehab-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .rehab-acc-body {
-      display: none;
-      padding: 0 14px 14px;
-      border-top: 1px dashed #dce6e3;
-      margin-top: 2px;
-      padding-top: 11px;
-      font-size: 13px;
-      color: #3d4852;
-      line-height: 1.55;
-    }
-
-    .rehab-acc-item.open .rehab-acc-body {
-      display: block;
-    }
-
-    .rehab-tip-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--teal-dark);
-      background: var(--mint-bg);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    /* Timeline Log Cards (Tab 4) */
+    /* Filter Pills */
     .filter-row {
       display: flex;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .filter-pill {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border-light);
       background: #ffffff;
@@ -872,45 +755,13 @@
       border-color: var(--teal-main);
     }
 
-    .log-card {
-      background: var(--bg-sub);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .log-card.high-pain {
-      border-left: 4px solid #c92a2a;
-      background: #fff9f9;
-    }
-
-    .log-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .log-date {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #182026;
-    }
-
-    .log-memo {
-      font-size: 13px;
-      color: #46525c;
-      line-height: 1.5;
-    }
-
-    /* Settings & Toggles (Tab 5) */
+    /* Settings & Toggles */
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
+      gap: 10px;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -920,24 +771,22 @@
     }
 
     .setting-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #182026;
-      margin-bottom: 3px;
     }
 
     .setting-desc {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
-      line-height: 1.4;
+      margin-top: 2px;
     }
 
-    /* Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 24px;
       flex-shrink: 0;
     }
 
@@ -959,14 +808,13 @@
     .slider:before {
       position: absolute;
       content: "";
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
       left: 3px;
       bottom: 3px;
       background-color: white;
       transition: 0.25s;
       border-radius: 50%;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     }
 
     input:checked + .slider {
@@ -981,11 +829,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .role-chip {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -1001,13 +849,14 @@
       border-color: var(--mint-border);
     }
 
-    /* Footer Version Caption */
+    /* Clean Version Only Footer */
     .version-footer {
       text-align: center;
       font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 600;
-      padding: 4px 0 10px;
+      padding: 4px 0 8px;
+      letter-spacing: 0.2px;
     }
 
     /* Bottom Navigation Bar (5 Tabs) */
@@ -1018,33 +867,32 @@
       max-width: 440px;
       background: #ffffff;
       border-top: 1px solid #e3ece9;
-      border-radius: 22px 22px 0 0;
-      padding: 7px 6px 11px;
+      border-radius: 20px 20px 0 0;
+      padding: 7px 6px 10px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 2px;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.04);
       z-index: 60;
     }
 
     .nav-btn {
       background: none;
       border: 1.5px solid transparent;
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 6px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       color: #88959e;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .nav-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -1065,11 +913,11 @@
       background: #f5fbf9;
     }
 
-    /* Modal for Doctor Briefing */
+    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(16, 24, 28, 0.58);
+      background: rgba(16, 24, 28, 0.56);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1085,31 +933,30 @@
       width: 100%;
       max-width: 404px;
       background: #ffffff;
-      border-radius: 24px;
-      padding: 22px 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      max-height: 86vh;
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+      max-height: 85vh;
       overflow-y: auto;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 86px;
+      bottom: 82px;
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
+      transform: translateX(-50%) translateY(14px);
       background: rgba(24, 32, 38, 0.92);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       z-index: 120;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
 
     .toast.show {
@@ -1120,7 +967,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Persistent Top Header -->
+    <!-- Top Header -->
     <header class="top-header">
       <div class="brand-group">
         <div class="logo-box">+</div>
@@ -1132,8 +979,8 @@
           <div class="brand-sub" id="headerSubtitle">보호자(어머니) · 환자 연주은 · D+22</div>
         </div>
       </div>
-      <button class="sync-btn" id="syncBtn" title="실시간 동기화 새로고침" aria-label="새로고침">
-        <svg id="syncIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="sync-btn" id="syncBtn" title="실시간 동기화" aria-label="새로고침">
+        <svg id="syncIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 2v6h-6"></path>
           <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
           <path d="M3 22v-6h6"></path>
@@ -1146,52 +993,47 @@
          TAB 1: 환자 현황 (대시보드 홈)
     ========================================================== -->
     <main class="tab-content active" id="tab-home">
-      <div class="mode-banner">
-        <div class="mode-banner-text">👪 보호자 돌봄·관찰 대시보드 · 연주은 님</div>
-        <span class="readonly-pill-dark">읽기 전용</span>
-      </div>
-
       <div class="status-strip">
         <div class="status-strip-text">
           <span style="color:#12786f;font-weight:800;">✓</span>
-          <span>현재 급성 통증·이상 징후 없음 · 정상 회복 관찰 중</span>
+          <span>이상 징후 없음 · 정상 회복 관찰 중</span>
         </div>
-        <span class="pill-mint">실시간 동기화</span>
+        <span class="sync-time-sub" id="lastSyncTime">동기화 2026. 12. 04 23:40</span>
       </div>
 
-      <!-- Main Patient Status Card -->
+      <!-- Hero Patient Card -->
       <section class="hero-card">
         <div class="hero-top">
           <span class="hero-label">연결된 환자 회복 현황</span>
-          <span class="hero-part-badge">부위: 오른쪽 무릎</span>
+          <span class="hero-part-badge">오른쪽 무릎</span>
         </div>
-        <h1 class="hero-surgery">우측 슬관절 전치환술 (무릎 인공관절 수술)</h1>
-        <p class="hero-meta">환자 연주은 님 · 수술일 2026-11-12 · 수술 후 22일째 (D+22)</p>
+        <h1 class="hero-surgery">우측 슬관절 전치환술</h1>
+        <p class="hero-meta">환자 연주은 님 · 2026-11-12 수술 (D+22)</p>
 
         <div class="hero-grid">
           <div class="hero-stat-box" onclick="switchTab('rehab')">
-            <span class="hero-stat-label">오늘 전체 달성</span>
+            <span class="hero-stat-label">오늘 달성</span>
             <span class="hero-stat-val">25%</span>
           </div>
           <div class="hero-stat-box" onclick="switchTab('rehab')">
             <span class="hero-stat-label">오늘 재활</span>
-            <span class="hero-stat-val">0/4 완료</span>
+            <span class="hero-stat-val">0/4</span>
           </div>
         </div>
 
         <div class="hero-outpatient" onclick="switchTab('records')">
           <div>
-            <div class="outpatient-title">다음 외래 진료 · 2026-12-09</div>
-            <div class="outpatient-sub">정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰</div>
+            <div class="outpatient-title">다음 외래 · 2026-12-09</div>
+            <div class="outpatient-sub">실밥 확인 및 X-ray 경과 관찰</div>
           </div>
           <span class="dday-pill">D-5</span>
         </div>
       </section>
 
-      <!-- Today Summary & 7-Day Pain Trend -->
+      <!-- Today Summary & Pain Chart -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">오늘의 회복 요약 · 7일 통증 추이</h2>
+          <h2 class="card-title">오늘의 회복 요약 · 7일 통증</h2>
           <span class="pill-mint">읽기 전용</span>
         </div>
 
@@ -1205,7 +1047,7 @@
             <div class="metric-val val-dark">0/3회</div>
           </div>
           <div class="metric-box" onclick="switchTab('records')">
-            <div class="metric-label">최근 통증(NRS)</div>
+            <div class="metric-label">최근 통증</div>
             <div class="metric-val val-orange">4/10점</div>
           </div>
         </div>
@@ -1214,213 +1056,245 @@
           <div class="bars-row">
             <div class="bar-col">
               <span class="bar-num val-teal">3</span>
-              <div class="bar-fill" style="height: 22px; background: #138a7e;"></div>
-              <span class="bar-date">11. 19.</span>
+              <div class="bar-fill" style="height: 20px; background: #138a7e;"></div>
+              <span class="bar-date">11.19</span>
             </div>
             <div class="bar-col">
               <span class="bar-num val-red">9</span>
-              <div class="bar-fill" style="height: 56px; background: #d92626;"></div>
-              <span class="bar-date">12. 3.</span>
+              <div class="bar-fill" style="height: 50px; background: #d92626;"></div>
+              <span class="bar-date">12.03</span>
             </div>
             <div class="bar-col">
               <span class="bar-num val-orange">4</span>
-              <div class="bar-fill" style="height: 28px; background: #d97706;"></div>
-              <span class="bar-date">12. 4.</span>
+              <div class="bar-fill" style="height: 26px; background: #d97706;"></div>
+              <span class="bar-date">08:45</span>
             </div>
             <div class="bar-col">
               <span class="bar-num val-orange">4</span>
-              <div class="bar-fill" style="height: 28px; background: #d97706;"></div>
-              <span class="bar-date">12. 4.</span>
+              <div class="bar-fill" style="height: 26px; background: #d97706;"></div>
+              <span class="bar-date">14:20</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- One-Touch Cheer Card -->
+      <!-- One-Touch Cheer -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">원터치 응원 한마디 보내기</h2>
-          <span class="pill-mint">환자 홈 실시간 표시</span>
+          <h2 class="card-title">원터치 응원 한마디</h2>
+          <span class="pill-mint">환자 홈 표시</span>
         </div>
-        <p class="card-desc">보낸 응원 메시지는 환자분 앱의 [오늘] 화면 상단에 즉시 표시됩니다.</p>
 
         <div class="chip-wrap">
-          <button class="preset-chip" onclick="sendCheer('오늘도 재활 운동 고생하셨어요 👏')">오늘도 재활 운동 고생하셨어요 👏</button>
-          <button class="preset-chip" onclick="sendCheer('무리하지 말고 천천히 해요 🌿')">무리하지 말고 천천히 해요 🌿</button>
-          <button class="preset-chip" onclick="sendCheer('운동 후 냉찜질 잊지 마세요 ❄️')">운동 후 냉찜질 잊지 마세요 ❄️</button>
-          <button class="preset-chip" onclick="sendCheer('외래 진료 준비 제가 챙길게요 🏥')">외래 진료 준비 제가 챙길게요 🏥</button>
+          <button class="preset-chip" onclick="sendCheer('오늘도 재활 운동 고생하셨어요 👏')">재활 고생하셨어요 👏</button>
+          <button class="preset-chip" onclick="sendCheer('무리하지 말고 천천히 해요 🌿')">천천히 해요 🌿</button>
+          <button class="preset-chip" onclick="sendCheer('운동 후 냉찜질 잊지 마세요 ❄️')">냉찜질 챙기세요 ❄️</button>
+          <button class="preset-chip" onclick="sendCheer('외래 진료 준비 제가 챙길게요 🏥')">외래 제가 챙길게요 🏥</button>
         </div>
 
         <div class="input-row">
-          <input type="text" id="cheerInput" class="text-input" maxlength="120" placeholder="직접 응원 한마디 입력 (최대 120자)" />
+          <input type="text" id="cheerInput" class="text-input" maxlength="120" placeholder="응원 한마디 직접 입력" />
           <button class="btn-primary" onclick="sendCustomCheer()">전송</button>
         </div>
 
         <div id="cheerListContainer">
-          <div class="empty-dashed">아직 보낸 응원 메시지가 없습니다. 위 버튼을 눌러 첫 응원을 보내보세요!</div>
+          <div class="empty-hint">전송한 응원 메시지가 여기에 시간과 함께 기록됩니다.</div>
         </div>
       </section>
 
-      <!-- Shared Outpatient & Care Checklist -->
+      <!-- Shared Checklist -->
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">외래·돌봄 공유 체크리스트</h2>
-          <span class="pill-mint" id="checklistCounter">0/0 완료</span>
+          <span class="pill-mint" id="checklistCounter">0/0</span>
         </div>
-        <p class="card-desc">진료 전 질문, 보조기·냉찜질 준비물 등 함께 챙길 항목을 실시간으로 공유합니다.</p>
 
         <div class="chip-wrap">
-          <button class="preset-chip" onclick="addChecklist('외래 진료 시 주치의 질문 정리')">+ 외래 진료 시 주치의 질문 정리</button>
-          <button class="preset-chip" onclick="addChecklist('보조기·워커 상태 점검')">+ 보조기·워커 상태 점검</button>
-          <button class="preset-chip" onclick="addChecklist('냉찜질 팩 준비하기')">+ 냉찜질 팩 준비하기</button>
-          <button class="preset-chip" onclick="addChecklist('퇴원약 복용 시간 확인')">+ 퇴원약 복용 시간 확인</button>
+          <button class="preset-chip" onclick="addChecklist('주치의 질문 정리')">+ 주치의 질문</button>
+          <button class="preset-chip" onclick="addChecklist('보조기·워커 점검')">+ 보조기 점검</button>
+          <button class="preset-chip" onclick="addChecklist('냉찜질 팩 준비')">+ 냉찜질 팩</button>
+          <button class="preset-chip" onclick="addChecklist('퇴원약 시간 확인')">+ 퇴원약 확인</button>
         </div>
 
         <div class="input-row">
-          <input type="text" id="checklistInput" class="text-input" placeholder="예: 실밥 제거 일정 및 샤워 가능 시기 여쭤보기" />
+          <input type="text" id="checklistInput" class="text-input" placeholder="함께 챙길 항목 추가" />
           <button class="btn-primary" onclick="addCustomChecklist()">추가</button>
         </div>
 
         <div id="checklistContainer">
-          <div class="empty-dashed">외래 진료 질문이나 돌봄 준비물을 추가하면 환자·보호자 화면에 함께 동기화됩니다.</div>
+          <div class="empty-hint">추가된 항목은 등록 시각과 함께 환자·보호자 화면에 공유됩니다.</div>
         </div>
       </section>
 
-      <!-- Caregiver Observation & Care Guide -->
+      <!-- Collapsible Caregiver Guide -->
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">보호자 관찰 · 돌봄 가이드</h2>
-          <span class="pill-mint">D+22</span>
+          <h2 class="card-title">보호자 돌봄 가이드 · 3~6주 차</h2>
+          <span class="pill-mint">터치해 보기</span>
         </div>
 
-        <div class="guide-phase-banner">3~6주 차 (D+15~42) · 관절 가동범위(ROM) 및 계단 안전 보조</div>
-
-        <div class="sub-guide-card">
-          <div class="sub-guide-head">
-            <span class="pill-mint">재활 격려</span>
-            <span class="sub-guide-title">하루 2~3회 규칙적인 재활 루틴 응원</span>
+        <div class="acc-list">
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <div class="acc-title-row">
+                  <span class="pill-mint">재활 격려</span>
+                  <span class="acc-title">하루 2~3회 규칙적인 루틴 응원</span>
+                </div>
+              </div>
+              <div class="acc-head-right"><span class="chevron">▾</span></div>
+            </div>
+            <div class="acc-body">
+              무릎 굽힘(ROM)과 다리 들어 올리기 운동을 거르지 않도록 격려해 주시고, 운동 직후 열감이 있으면 냉찜질 후 휴식을 유도해 주세요.
+            </div>
           </div>
-          <p class="sub-guide-body">무릎 굽힘(ROM)과 다리 들어 올리기 운동을 거르지 않도록 응원 한마디를 보내주시고, 운동 직후 열감이 있으면 냉찜질 후 휴식을 유도해 주세요.</p>
-        </div>
 
-        <div class="sub-guide-card">
-          <div class="sub-guide-head">
-            <span class="pill-mint">낙상 예방</span>
-            <span class="sub-guide-title">계단 보행 시 보호자 안전 위치</span>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <div class="acc-title-row">
+                  <span class="pill-mint">낙상 예방</span>
+                  <span class="acc-title">계단 보행 시 보호자 안전 위치</span>
+                </div>
+              </div>
+              <div class="acc-head-right"><span class="chevron">▾</span></div>
+            </div>
+            <div class="acc-body">
+              계단을 올라갈 땐 환자 뒤쪽, 내려갈 땐 앞쪽에서 받쳐 주시고 "올라갈 땐 건강한 다리 먼저, 내려갈 땐 수술한 다리 먼저" 순서를 안내해 주세요.
+            </div>
           </div>
-          <p class="sub-guide-body">계단을 올라갈 때는 환자 뒤쪽에서, 내려갈 때는 환자 앞쪽에서 받쳐 주시고, "올라갈 땐 건강한 다리 먼저, 내려갈 땐 수술한 다리 먼저" 순서를 안내해 주세요.</p>
         </div>
       </section>
 
-      <div class="version-footer">회복온 v2.9.1 · 보호자 열람 모드</div>
+      <div class="version-footer" data-app-version>v.2.9.1</div>
     </main>
 
     <!-- =========================================================
-         TAB 2: 복약 현황 (읽기 전용 + 복약 리마인드)
+         TAB 2: 복약 현황 (요약 + 클릭 시 주의 메모 펼침)
     ========================================================== -->
     <main class="tab-content" id="tab-meds">
-      <div class="mode-banner">
-        <div class="mode-banner-text">💊 보호자 복약 모니터링 · 연주은 님</div>
-        <span class="readonly-pill-dark">읽기 전용</span>
-      </div>
-
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">오늘의 복약 현황</h2>
           <span class="pill-mint">읽기 전용</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:baseline;">
-          <span style="font-size:21px; font-weight:800; color:#182026;">0 / 3회 복용 완료</span>
-          <span style="font-size:13px; font-weight:700; color:var(--teal-main);">진행률 0%</span>
+          <span style="font-size:20px; font-weight:800;">0 / 3회 복용</span>
+          <span style="font-size:13px; font-weight:700; color:var(--teal-main);">0%</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width: 4%;"></div>
         </div>
         <button class="btn-full-soft" onclick="sendCheer('식사 후 약 드실 시간이에요 💊 물 충분히 드세요!')">
-          💊 식사 후 약 드실 시간이에요 · 응원 보내기
+          💊 복약 리마인드 응원 보내기
         </button>
       </section>
 
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">오늘 복약 스케줄 (1일 3회)</h2>
-          <span class="pill-mint">실시간 연동</span>
+          <h2 class="card-title">복약 스케줄 (1일 3회)</h2>
+          <span class="pill-mint">터치 시 메모</span>
         </div>
 
-        <div class="med-item">
-          <div class="med-top">
-            <span class="med-time">아침 · 08:30 (식후 30분)</span>
-            <span class="pill-warn">확인 필요</span>
+        <div class="acc-list">
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">아침 · 08:30</span>
+                <span class="acc-sub">소염진통제 · 위장보호제 · 혈전예방약</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-warn">확인 필요</span>
+                <span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="acc-body">
+              💡 공복 복용 시 속쓰림이 생길 수 있으니 아침 식사 여부를 먼저 확인해 주세요.
+            </div>
           </div>
-          <div class="med-drugs">처방 구성: 소염진통제 · 위장보호제 · 혈전예방약</div>
-          <div class="med-note">💡 공복 복용 시 속쓰림이 생길 수 있으니 아침 식사 여부를 먼저 확인해 주세요.</div>
-        </div>
 
-        <div class="med-item">
-          <div class="med-top">
-            <span class="med-time">점심 · 13:00 (식후 30분)</span>
-            <span class="pill-mint">복용 예정</span>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">점심 · 13:00</span>
+                <span class="acc-sub">소염진통제 · 위장보호제</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-mint">예정</span>
+                <span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="acc-body">
+              💡 점심 식사 후 30분 이내에 미지근한 물 한 컵과 함께 복용하도록 안내해 주세요.
+            </div>
           </div>
-          <div class="med-drugs">처방 구성: 소염진통제 · 위장보호제</div>
-          <div class="med-note">💡 점심 식사 직후 미지근한 물 한 컵과 함께 복용하도록 안내해 주세요.</div>
-        </div>
 
-        <div class="med-item">
-          <div class="med-top">
-            <span class="med-time">저녁 · 19:00 (식후 30분)</span>
-            <span class="pill-mint">복용 예정</span>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">저녁 · 19:00</span>
+                <span class="acc-sub">소염진통제 · 위장보호제 · 근육이완제</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-mint">예정</span>
+                <span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="acc-body">
+              ⚠️ 저녁 약 복용 후 졸음이나 어지럼증이 올 수 있으니 야간 화장실 이동 시 낙상에 주의해 주세요.
+            </div>
           </div>
-          <div class="med-drugs">처방 구성: 소염진통제 · 위장보호제 · 근육이완제</div>
-          <div class="med-note">⚠️ 저녁 약 복용 후 졸음이나 어지럼증이 올 수 있으니 야간 화장실 이동 시 낙상에 주의해 주세요.</div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">보호자 복약 관찰 포인트</h2>
-          <span class="pill-danger">주의 증상</span>
+          <span class="pill-danger">주의</span>
         </div>
-        <p class="card-desc" style="margin-bottom:10px;">
-          아래 증상이 관찰되면 외래 진료(12/09) 때 주치의에게 말씀드릴 수 있도록 체크리스트에 기록해 두세요.
-        </p>
-        <div class="sub-guide-card" style="margin-bottom:12px;">
-          <p class="sub-guide-body">
-            • 식후 복용에도 지속되는 <strong>속쓰림·메스꺼움</strong><br/>
-            • 항혈전제 복용 중 평소와 다른 <strong>큰 멍이나 잇몸·코 출혈</strong><br/>
-            • 기립 시 심한 <strong>어지럼증 및 무기력감</strong>
-          </p>
+
+        <div class="acc-list" style="margin-bottom:10px;">
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">확인해야 할 부작용 증상 보기</span>
+              </div>
+              <div class="acc-head-right"><span class="chevron">▾</span></div>
+            </div>
+            <div class="acc-body">
+              • 식후 복용에도 지속되는 <strong>속쓰림·메스꺼움</strong><br/>
+              • 항혈전제 복용 중 평소와 다른 <strong>큰 멍·출혈</strong><br/>
+              • 기립 시 심한 <strong>어지럼증 및 무기력감</strong>
+            </div>
+          </div>
         </div>
-        <button class="btn-full-soft" onclick="addChecklistAndNotify('복약 후 속쓰림·어지럼증 여부 주치의 상담')">
-          + 외래 공유 체크리스트에 복약 상담 항목 추가
+
+        <button class="btn-full-soft" onclick="addChecklist('복약 후 속쓰림·어지럼증 여부 주치의 상담')">
+          + 외래 체크리스트에 복약 상담 추가
         </button>
       </section>
 
-      <div class="version-footer">회복온 v2.9.1 · 보호자 열람 모드</div>
+      <div class="version-footer" data-app-version>v.2.9.1</div>
     </main>
 
     <!-- =========================================================
-         TAB 3: 재활 현황 (읽기 전용 + 안전 보조 가이드)
+         TAB 3: 재활 현황 (기본 접힘 + 클릭 시 보조 팁 펼침)
     ========================================================== -->
     <main class="tab-content" id="tab-rehab">
-      <div class="mode-banner">
-        <div class="mode-banner-text">🏃 보호자 재활 보조 가이드 · 연주은 님</div>
-        <span class="readonly-pill-dark">읽기 전용</span>
-      </div>
-
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">3~6주차 (D+22) 재활 진행 현황</h2>
+          <h2 class="card-title">3~6주차 (D+22) 재활 현황</h2>
           <span class="pill-mint">읽기 전용</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:baseline;">
-          <span style="font-size:21px; font-weight:800; color:#182026;">0 / 4회 완료</span>
-          <span style="font-size:13px; font-weight:700; color:var(--teal-main);">달성률 0%</span>
+          <span style="font-size:20px; font-weight:800;">0 / 4회 완료</span>
+          <span style="font-size:13px; font-weight:700; color:var(--teal-main);">0%</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width: 4%;"></div>
         </div>
-        <div class="guide-phase-banner" style="margin-bottom:0;">
-          🎯 이번 주차 목표: 무릎 굽힘(굴곡) 각도 90°~110° 점진 확보 및 워커·보조기 안정 보행
+        <div style="font-size:12.5px; font-weight:700; color:var(--teal-dark); background:#e4f3ef; padding:9px 12px; border-radius:11px;">
+          🎯 주차 목표: 무릎 굴곡 90°~110° 확보 및 평지 안전 보행
         </div>
       </section>
 
@@ -1429,225 +1303,192 @@
           <h2 class="card-title">오늘의 재활 루틴 (4종)</h2>
           <span class="pill-mint">터치 시 보조법</span>
         </div>
-        <p class="card-desc">각 운동 항목을 누르면 보호자가 옆에서 도와줄 수 있는 안전 보조 팁이 열립니다.</p>
 
-        <div class="rehab-acc-item open" onclick="this.classList.toggle('open')">
-          <div class="rehab-acc-head">
-            <div>
-              <div class="rehab-name">발목 펌핑 & 대퇴사두근 힘주기 (Q-setting)</div>
-              <div class="rehab-sub">09:30 · 10회 × 3세트</div>
+        <div class="acc-list">
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">발목 펌핑 & Q-setting</span>
+                <span class="acc-sub">09:30 · 10회 × 3세트</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-mint">예정</span>
+                <span class="chevron">▾</span>
+              </div>
             </div>
-            <span class="pill-mint">예정 ▾</span>
+            <div class="acc-body">
+              <strong>[보호자 보조]</strong> 누운 상태에서 발목을 당겼다 미는 동작 10회씩 반복하도록 옆에서 횟수를 세어주시고, 허벅지 앞쪽 근육 수축을 확인해 주세요.
+            </div>
           </div>
-          <div class="rehab-acc-body">
-            <span class="rehab-tip-tag">보호자 옆자리 보조 팁</span><br/>
-            침대에 누운 상태에서 발목을 몸쪽으로 당겼다가 미는 동작을 10회씩 반복하도록 옆에서 횟수를 함께 세어주세요. 허벅지 앞쪽 근육에 힘이 들어가는지 가볍게 확인해 주세요.
-          </div>
-        </div>
 
-        <div class="rehab-acc-item" onclick="this.classList.toggle('open')">
-          <div class="rehab-acc-head">
-            <div>
-              <div class="rehab-name">무릎 굴곡·신전 각도 회복 운동 (ROM)</div>
-              <div class="rehab-sub">13:30 · 무리 없는 범위 내 반복</div>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">무릎 굴곡·신전 각도 운동 (ROM)</span>
+                <span class="acc-sub">13:30 · 통증 허용 범위 내</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-mint">예정</span>
+                <span class="chevron">▾</span>
+              </div>
             </div>
-            <span class="pill-mint">예정 ▾</span>
+            <div class="acc-body">
+              <strong>[강제 굴곡 주의]</strong> 보호자가 손으로 무릎을 억지로 누르지 마세요. 환자 스스로 당길 수 있는 범위까지만 5초간 유지하도록 격려해 주세요.
+            </div>
           </div>
-          <div class="rehab-acc-body">
-            <span class="rehab-tip-tag">과신전·강제 굴곡 주의</span><br/>
-            보호자가 손으로 무릎을 억지로 누르거나 당기지 마세요. 환자 스스로 당길 수 있는 통증 허용 범위까지만 5초간 유지하도록 격려해 주세요.
-          </div>
-        </div>
 
-        <div class="rehab-acc-item" onclick="this.classList.toggle('open')">
-          <div class="rehab-acc-head">
-            <div>
-              <div class="rehab-name">누워서 다리 들어 올리기 (SLR)</div>
-              <div class="rehab-sub">16:30 · 좌우 균형 보조</div>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">누워서 다리 들어 올리기 (SLR)</span>
+                <span class="acc-sub">16:30 · 오른쪽 다리 신전 유지</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-mint">예정</span>
+                <span class="chevron">▾</span>
+              </div>
             </div>
-            <span class="pill-mint">예정 ▾</span>
+            <div class="acc-body">
+              <strong>[자세 관찰]</strong> 오른쪽 무릎이 구부러지지 않고 일자로 펴진 채 15~20cm 올라가는지 봐주세요. 반대쪽 무릎은 세워두면 허리 부담이 줄어듭니다.
+            </div>
           </div>
-          <div class="rehab-acc-body">
-            <span class="rehab-tip-tag">자세 관찰 포인트</span><br/>
-            수술한 오른쪽 다리 무릎이 구부러지지 않고 일자로 펴진 상태로 15~20cm 들어 올리는지 옆에서 자세를 봐주세요. 허리가 들리지 않도록 반대쪽 무릎은 세워두면 편합니다.
-          </div>
-        </div>
 
-        <div class="rehab-acc-item" onclick="this.classList.toggle('open')">
-          <div class="rehab-acc-head">
-            <div>
-              <div class="rehab-name">보조기·워커 체중 부하 평지 보행 훈련</div>
-              <div class="rehab-sub">19:30 · 실내 평지 10~15분</div>
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <span class="acc-title">보조기·워커 평지 보행 훈련</span>
+                <span class="acc-sub">19:30 · 실내 평지 10~15분</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="pill-warn">낙상 주의</span>
+                <span class="chevron">▾</span>
+              </div>
             </div>
-            <span class="pill-warn">낙상 주의 ▾</span>
-          </div>
-          <div class="rehab-acc-body">
-            <span class="rehab-tip-tag">보호자 안전 위치</span><br/>
-            <strong>환자의 수술 부위(오른쪽) 뒤편 대각선</strong>에 서서 이동하세요. 미끄러운 양말 대신 뒤축이 막힌 실내화를 신었는지, 바닥에 전선이나 물기가 없는지 먼저 확인해 주세요.
+            <div class="acc-body">
+              <strong>[보호자 안전 위치]</strong> 수술한 오른쪽 다리 뒤편 대각선에 서서 이동하세요. 뒤축이 막힌 실내화를 신었는지, 바닥에 물기가 없는지 먼저 확인해 주세요.
+            </div>
           </div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">운동 직후 마무리 & 중단 신호</h2>
-          <span class="pill-mint">케어 가이드</span>
+          <h2 class="card-title">운동 후 마무리 & 중단 신호</h2>
+          <span class="pill-mint">터치해 보기</span>
         </div>
-        <div class="sub-guide-card">
-          <div class="sub-guide-head">
-            <span class="pill-mint">냉찜질 15분</span>
-            <span class="sub-guide-title">운동 직후 부기·열감 관리</span>
+
+        <div class="acc-list" style="margin-bottom:10px;">
+          <div class="acc-item" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <div class="acc-title-row">
+                  <span class="pill-mint">냉찜질 15분</span>
+                  <span class="acc-title">운동 직후 부기·열감 관리법</span>
+                </div>
+              </div>
+              <div class="acc-head-right"><span class="chevron">▾</span></div>
+            </div>
+            <div class="acc-body">
+              운동 직후 수건을 감싼 아이스팩으로 15~20분 냉찜질하고, 발목 아래 베개를 받쳐 다리를 심장보다 높게 올려주세요.
+            </div>
           </div>
-          <p class="sub-guide-body">재활 루틴이 끝나면 수건을 감싼 아이스팩으로 수술 부위를 15~20분 냉찜질하고, 발목 아래에 베개를 받쳐 다리를 심장보다 약간 높게 올려주세요.</p>
-        </div>
-        <div class="sub-guide-card" style="background:#fff9f9; border-color:#f8d7da;">
-          <div class="sub-guide-head">
-            <span class="pill-danger">중단 신호</span>
-            <span class="sub-guide-title">즉시 운동을 멈춰야 하는 경우</span>
+
+          <div class="acc-item high-pain" onclick="this.classList.toggle('open')">
+            <div class="acc-head">
+              <div class="acc-head-left">
+                <div class="acc-title-row">
+                  <span class="pill-danger">중단 신호</span>
+                  <span class="acc-title">즉시 운동을 멈춰야 하는 경우</span>
+                </div>
+              </div>
+              <div class="acc-head-right"><span class="chevron">▾</span></div>
+            </div>
+            <div class="acc-body">
+              통증(NRS)이 7점 이상으로 급상승하거나 무릎이 심하게 붓고 화끈거리는 열감이 지속되면 즉시 중단 후 휴식하세요.
+            </div>
           </div>
-          <p class="sub-guide-body">운동 중 통증(NRS)이 7점 이상으로 급격히 오르거나, 무릎이 심하게 붓고 화끈거리는 열감이 지속되면 즉시 중단하고 휴식을 취하게 해주세요.</p>
         </div>
-        <button class="btn-full-soft" style="margin-top:10px;" onclick="sendCheer('재활 운동 후 15분 냉찜질과 다리 올리기 꼭 챙겨요 ❄️')">
+
+        <button class="btn-full-soft" onclick="sendCheer('재활 운동 후 15분 냉찜질과 다리 올리기 꼭 챙겨요 ❄️')">
           ❄️ 냉찜질 리마인드 응원 보내기
         </button>
       </section>
 
-      <div class="version-footer">회복온 v2.9.1 · 보호자 열람 모드</div>
+      <div class="version-footer" data-app-version>v.2.9.1</div>
     </main>
 
     <!-- =========================================================
-         TAB 4: 경과 기록 (추이 분석 + 외래 진료 브리핑)
+         TAB 4: 경과 기록 (정확한 시각 기록 + 클릭 시 메모 펼침)
     ========================================================== -->
     <main class="tab-content" id="tab-records">
-      <div class="mode-banner">
-        <div class="mode-banner-text">📋 회복 경과 및 외래 브리핑 · 연주은 님</div>
-        <span class="readonly-pill-dark">읽기 전용</span>
-      </div>
-
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">최근 7일 회복 추이 요약</h2>
+          <h2 class="card-title">최근 7일 회복 추이</h2>
           <span class="pill-mint">읽기 전용</span>
         </div>
 
-        <div class="metric-grid-3">
+        <div class="metric-grid-3" style="margin-bottom:0;">
           <div class="metric-box">
-            <div class="metric-label">평균 통증(NRS)</div>
+            <div class="metric-label">평균 통증</div>
             <div class="metric-val val-orange">5.0점</div>
-            <div style="font-size:10.5px; color:var(--teal-main); font-weight:700; margin-top:2px;">▼ 1.4점 완화</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">주간 재활률</div>
+            <div class="metric-label">주간 재활</div>
             <div class="metric-val val-teal">78%</div>
-            <div style="font-size:10.5px; color:var(--text-secondary); font-weight:600; margin-top:2px;">22 / 28회 완료</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">주간 복약률</div>
+            <div class="metric-label">주간 복약</div>
             <div class="metric-val val-dark">90%</div>
-            <div style="font-size:10.5px; color:var(--text-secondary); font-weight:600; margin-top:2px;">19 / 21회 복용</div>
           </div>
-        </div>
-
-        <div class="guide-phase-banner" style="margin-bottom:0; font-weight:600; line-height:1.5;">
-          💬 일시적인 야간 통증 상승(12/3) 이후 현재 안정적인 회복 범위(4점대)를 유지하고 있습니다.
         </div>
       </section>
 
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">통증(NRS) & 증상 상세 타임라인</h2>
-          <span class="pill-mint">최근 기록</span>
+          <h2 class="card-title">통증(NRS) & 증상 타임라인</h2>
+          <span class="pill-mint">터치 시 상세</span>
         </div>
 
         <div class="filter-row">
-          <button class="filter-pill active" id="filterAllBtn" onclick="filterLogs('all')">전체 보기 (4)</button>
-          <button class="filter-pill" id="filterHighBtn" onclick="filterLogs('high')">주의 기록만 · NRS 7점↑ (1)</button>
+          <button class="filter-pill active" id="filterAllBtn" onclick="filterLogs('all')">전체 (<span id="totalLogCount">4</span>)</button>
+          <button class="filter-pill" id="filterHighBtn" onclick="filterLogs('high')">주의 · NRS 7점↑ (<span id="highLogCount">1</span>)</button>
         </div>
 
-        <div id="timelineContainer">
-          <div class="log-card" data-pain="4">
-            <div class="log-top">
-              <span class="log-date">2026. 12. 04 (오늘) · 오후</span>
-              <span class="pill-warn">NRS 4/10점 · 안정 관찰</span>
-            </div>
-            <p class="log-memo">오후 ROM 각도 운동 후 무릎 주변이 약간 뻐근했으나 냉찜질 20분 후 통증이 가라앉음. 부기·발열 없음.</p>
-          </div>
-
-          <div class="log-card" data-pain="4">
-            <div class="log-top">
-              <span class="log-date">2026. 12. 04 (오늘) · 오전</span>
-              <span class="pill-warn">NRS 4/10점 · 안정 관찰</span>
-            </div>
-            <p class="log-memo">기상 직후 뻣뻣함 있으나 아침 식사 및 복약 후 워커 보행 10분 무리 없이 소화함.</p>
-          </div>
-
-          <div class="log-card high-pain" data-pain="9">
-            <div class="log-top">
-              <span class="log-date">2026. 12. 03 · 야간</span>
-              <span class="pill-danger">NRS 9/10점 · 고통증 주의</span>
-            </div>
-            <p class="log-memo">밤에 무릎 뒤쪽 당김과 열감이 심해 잠을 설침. Red Flag 안내에 따라 즉시 휴식 및 진통제 복용 후 다음 날 4점으로 안정됨.</p>
-          </div>
-
-          <div class="log-card" data-pain="3">
-            <div class="log-top">
-              <span class="log-date">2026. 11. 19 (D+7)</span>
-              <span class="pill-mint">NRS 3/10점 · 양호</span>
-            </div>
-            <p class="log-memo">초기 부기 감소 추세, 발목 펌핑 및 Q-setting 루틴 100% 완료.</p>
-          </div>
-        </div>
+        <div class="acc-list" id="timelineContainer"></div>
       </section>
 
-      <!-- Outpatient Briefing Card -->
+      <!-- Outpatient Briefing -->
       <section class="card" style="border: 1.5px solid var(--mint-border);">
         <div class="card-header">
           <h2 class="card-title">외래 진료 브리핑 요약</h2>
-          <span class="pill-mint">D-5 · 12/09 대비</span>
-        </div>
-        <p class="card-desc">외래 진료 동행 시 의사 선생님께 바로 보여드릴 수 있도록 핵심 경과와 질문을 모았습니다.</p>
-
-        <div class="sub-guide-card">
-          <p class="sub-guide-body">
-            • <strong>수술명/경과:</strong> 우측 슬관절 전치환술 (2026-11-12 수술 · D+22)<br/>
-            • <strong>진료 목적:</strong> 정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰<br/>
-            • <strong>최근 7일 통증:</strong> 최저 3점 ~ 최고 9점 (현재 4점대 유지)
-          </p>
+          <span class="pill-mint">D-5 · 12/09</span>
         </div>
 
-        <div style="font-size:13px; font-weight:800; margin: 10px 0 6px; color:var(--teal-dark);">
-          📌 등록된 주치의 질문·체크리스트 (<span id="briefingCount">0</span>건)
-        </div>
-        <div id="briefingChecklistPreview" style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
-          • [환자 현황] 탭의 공유 체크리스트에 질문을 추가하면 이곳에 자동 반영됩니다.
+        <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px; line-height:1.5;">
+          최근 7일 통증 <strong>3~9점 (현재 4점)</strong> · 등록된 주치의 질문 <strong id="briefingCount">0</strong>건
         </div>
 
         <button class="btn-full-primary" onclick="openDoctorModal()">
-          🩺 진료실용 큰 글씨 요약 화면 열기
+          🩺 진료실용 큰 글씨 요약 열기
         </button>
       </section>
 
-      <div class="version-footer">회복온 v2.9.1 · 보호자 열람 모드</div>
+      <div class="version-footer" data-app-version>v.2.9.1</div>
     </main>
 
     <!-- =========================================================
-         TAB 5: 연결·설정 (환자 연동 + 돌봄 알림 설정)
+         TAB 5: 연결·설정
     ========================================================== -->
     <main class="tab-content" id="tab-settings">
-      <div class="mode-banner">
-        <div class="mode-banner-text">⚙️ 환자 연결 및 돌봄 알림 설정</div>
-        <span class="readonly-pill-dark">보호자 계정</span>
-      </div>
-
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">연결된 환자 및 보호자 정보</h2>
-          <span class="pill-mint">실시간 동기화</span>
+          <h2 class="card-title">연결된 환자 및 보호자 호칭</h2>
+          <span class="pill-mint">연결됨</span>
         </div>
 
-        <div class="sub-guide-card">
-          <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">현재 보호자 호칭</div>
-          <div style="font-size:16px; font-weight:800; color:#182026; margin-top:2px;" id="currentRoleDisplay">보호자(어머니)</div>
+        <div style="background:var(--bg-sub); border:1px solid var(--border-light); border-radius:14px; padding:12px; margin-bottom:10px;">
+          <div style="font-size:14px; font-weight:800; margin-bottom:2px;" id="currentRoleDisplay">보호자(어머니)</div>
+          <div style="font-size:12px; color:var(--text-secondary);">대상 환자: 연주은 님 · 우측 슬관절 전치환술 (D+22)</div>
           <div class="role-chips">
             <button class="role-chip active" onclick="setCaregiverRole('어머니', this)">어머니</button>
             <button class="role-chip" onclick="setCaregiverRole('아버지', this)">아버지</button>
@@ -1657,34 +1498,25 @@
           </div>
         </div>
 
-        <div class="sub-guide-card" style="margin-bottom:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span style="font-size:15px; font-weight:800;">환자 연주은 님</span>
-            <span class="pill-mint">연결됨</span>
-          </div>
-          <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
-            우측 슬관절 전치환술 · 수술 후 22일째 (D+22) · 읽기 전용 권한
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; padding:9px 12px; border-radius:10px; border:1px solid var(--border-light);">
-            <span style="font-size:12.5px; font-weight:700; color:#36414a;">환자 연결 코드: <strong style="color:var(--teal-main);">HBON-2611</strong></span>
-            <button class="preset-chip" style="padding:4px 10px; font-size:11.5px;" onclick="copyCode()">코드 복사</button>
-          </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-sub); padding:10px 12px; border-radius:12px; border:1px solid var(--border-light);">
+          <span style="font-size:12.5px; font-weight:700; color:#36414a;">연결 코드: <strong style="color:var(--teal-main);">HBON-2611</strong></span>
+          <button class="preset-chip" style="padding:4px 10px; font-size:11.5px;" onclick="copyCode()">코드 복사</button>
         </div>
       </section>
 
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">보호자 맞춤 돌봄 알림</h2>
-          <span class="pill-mint">푸시 알림</span>
+          <h2 class="card-title">돌봄 푸시 알림 설정</h2>
+          <span class="pill-mint">실시간</span>
         </div>
 
         <div class="setting-row">
           <div>
-            <div class="setting-title">🚨 긴급 통증·이상 징후(Red Flag) 즉시 알림</div>
-            <div class="setting-desc">환자가 NRS 7점 이상을 기록하거나 심한 부기·발열을 체크하면 즉시 알림을 보냅니다.</div>
+            <div class="setting-title">🚨 이상 징후(Red Flag) 즉시 알림</div>
+            <div class="setting-desc">NRS 7점 이상 또는 심한 부기·발열 기록 시</div>
           </div>
           <label class="switch">
-            <input type="checkbox" checked onchange="showToast('Red Flag 즉시 알림 설정이 변경되었습니다.')" />
+            <input type="checkbox" checked onchange="showToast('Red Flag 알림 설정이 저장되었습니다.')" />
             <span class="slider"></span>
           </label>
         </div>
@@ -1692,21 +1524,21 @@
         <div class="setting-row">
           <div>
             <div class="setting-title">💊 복약 미체크 리마인드 알림</div>
-            <div class="setting-desc">예정된 복약 시간 1시간이 지나도 복용 체크가 되지 않으면 보호자에게 알립니다.</div>
+            <div class="setting-desc">예정 시간 1시간 경과 후 미복용 시</div>
           </div>
           <label class="switch">
-            <input type="checkbox" checked onchange="showToast('복약 리마인드 알림 설정이 변경되었습니다.')" />
+            <input type="checkbox" checked onchange="showToast('복약 리마인드 설정이 저장되었습니다.')" />
             <span class="slider"></span>
           </label>
         </div>
 
         <div class="setting-row">
           <div>
-            <div class="setting-title">🏃 일일 회복 마감 리포트 알림</div>
-            <div class="setting-desc">매일 밤 21:00에 오늘의 재활 달성률과 복약 완료 요약을 받아봅니다.</div>
+            <div class="setting-title">🏃 일일 회복 마감 리포트</div>
+            <div class="setting-desc">매일 21:00 재활·복약 요약 수신</div>
           </div>
           <label class="switch">
-            <input type="checkbox" checked onchange="showToast('일일 마감 리포트 설정이 변경되었습니다.')" />
+            <input type="checkbox" checked onchange="showToast('일일 리포트 설정이 저장되었습니다.')" />
             <span class="slider"></span>
           </label>
         </div>
@@ -1714,24 +1546,20 @@
 
       <section class="card">
         <div class="card-header">
-          <h2 class="card-title">병원 비상 연락처 & 앱 정보</h2>
+          <h2 class="card-title">병원 비상 연락처</h2>
           <span class="pill-mint">빠른 연결</span>
         </div>
 
-        <div class="sub-guide-card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-sub); padding:11px 12px; border-radius:13px; border:1px solid var(--border-light);">
           <div>
             <div style="font-size:13.5px; font-weight:800;">정형외과 외래 · 간호사실</div>
-            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">042-600-0000 (평일 09:00~17:30)</div>
+            <div style="font-size:12px; color:var(--text-secondary);">042-600-0000</div>
           </div>
-          <a href="tel:042-600-0000" class="btn-primary" style="text-decoration:none; padding:9px 14px; font-size:12.5px;">📞 전화 걸기</a>
-        </div>
-
-        <div style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:10px;">
-          회복온 v2.9.1 · 보호자 열람 모드 (읽기 전용 동기화)
+          <a href="tel:042-600-0000" class="btn-primary" style="text-decoration:none; padding:8px 13px; font-size:12.5px;">📞 전화</a>
         </div>
       </section>
 
-      <div class="version-footer">회복온 v2.9.1 · 보호자 열람 모드</div>
+      <div class="version-footer" data-app-version>v.2.9.1</div>
     </main>
 
     <!-- =========================================================
@@ -1765,51 +1593,111 @@
     </nav>
   </div>
 
-  <!-- Doctor Briefing Fullscreen Modal -->
+  <!-- Doctor Briefing Modal -->
   <div class="modal-overlay" id="doctorModal" onclick="if(event.target===this) closeDoctorModal()">
     <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <span class="pill-mint">진료실용 큰 글씨 브리핑</span>
-        <button class="del-btn" style="font-size:20px;" onclick="closeDoctorModal()">✕</button>
+        <button class="del-btn" style="font-size:19px;" onclick="closeDoctorModal()">✕</button>
       </div>
-      <h2 style="font-size:21px; font-weight:800; line-height:1.35; margin-bottom:8px;">
+      <h2 style="font-size:20px; font-weight:800; line-height:1.35; margin-bottom:6px;">
         연주은 님 · 우측 슬관절 전치환술 (D+22)
       </h2>
-      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
-        수술일: 2026-11-12 · 외래 예정일: 2026-12-09 (실밥 확인 및 X-ray 경과 관찰)
+      <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:14px;">
+        수술일: 2026-11-12 · 외래 예정일: 2026-12-09
       </p>
 
-      <div class="sub-guide-card" style="padding:16px;">
-        <div style="font-size:15px; font-weight:800; margin-bottom:8px; color:var(--teal-dark);">1. 최근 7일 통증(NRS) 및 순응도</div>
-        <div style="font-size:15px; line-height:1.65; color:#182026;">
-          • <strong>현재 통증:</strong> 4 / 10점 (안정 범위)<br/>
-          • <strong>최근 7일 범위:</strong> 최저 3점 ~ 최고 9점 (12/3 야간 1회 상승 후 완화)<br/>
+      <div style="background:var(--bg-sub); border:1px solid var(--border-light); border-radius:14px; padding:14px; margin-bottom:10px;">
+        <div style="font-size:14.5px; font-weight:800; margin-bottom:6px; color:var(--teal-dark);">1. 최근 7일 경과 요약</div>
+        <div style="font-size:14.5px; line-height:1.65; color:#182026;">
+          • <strong>현재 통증(NRS):</strong> 4 / 10점 (2026. 12. 04 14:20 기록)<br/>
+          • <strong>7일 통증 범위:</strong> 최저 3점 ~ 최고 9점<br/>
           • <strong>주간 재활 달성률:</strong> 78% (22/28회)<br/>
           • <strong>주간 복약 순응도:</strong> 90% (19/21회)
         </div>
       </div>
 
-      <div class="sub-guide-card" style="padding:16px;">
-        <div style="font-size:15px; font-weight:800; margin-bottom:8px; color:var(--teal-dark);">2. 환자·보호자 외래 질문 목록</div>
-        <div id="modalChecklistItems" style="font-size:15px; line-height:1.65; color:#182026;">
+      <div style="background:var(--bg-sub); border:1px solid var(--border-light); border-radius:14px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:14.5px; font-weight:800; margin-bottom:6px; color:var(--teal-dark);">2. 외래 질문·공유 체크리스트</div>
+        <div id="modalChecklistItems" style="font-size:14.5px; line-height:1.65; color:#182026;">
           • 등록된 질문이 없습니다.
         </div>
       </div>
 
-      <button class="btn-full-primary" style="margin-top:14px;" onclick="closeDoctorModal()">확인 완료 · 닫기</button>
+      <button class="btn-full-primary" onclick="closeDoctorModal()">닫기</button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
-    // State
+    // =========================================================
+    // 1. 앱 버전 단일 관리 (업데이트 시 이 값만 변경하면 전체 자동 반영)
+    // =========================================================
+    const APP_VERSION = 'v.2.9.1';
+
+    function applyAppVersion() {
+      document.querySelectorAll('[data-app-version]').forEach(el => {
+        el.textContent = APP_VERSION;
+      });
+    }
+
+    // =========================================================
+    // 2. 환자·보호자 공통 정확한 날짜·시각 포맷터 (YYYY. MM. DD HH:MM)
+    // =========================================================
+    function formatExactTimestamp(dateInput = new Date()) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${yyyy}. ${mm}. ${dd} ${hh}:${min}`;
+    }
+
+    // =========================================================
+    // 3. 상태 데이터 (환자 기록 데이터 · 정확한 시각 포함)
+    // =========================================================
     let caregiverRole = '어머니';
+    let currentLogFilter = 'all';
     const cheers = [];
     const checklists = [];
 
-    // Tab Switching
+    const painLogs = [
+      {
+        timestamp: '2026. 12. 04 14:20',
+        pain: 4,
+        badgeText: 'NRS 4/10점 · 안정',
+        badgeClass: 'pill-warn',
+        memo: '오후 ROM 각도 운동 후 무릎 주변이 약간 뻐근했으나 냉찜질 20분 후 통증이 가라앉음. 부기·발열 없음.'
+      },
+      {
+        timestamp: '2026. 12. 04 08:45',
+        pain: 4,
+        badgeText: 'NRS 4/10점 · 안정',
+        badgeClass: 'pill-warn',
+        memo: '기상 직후 뻣뻣함 있으나 아침 식사 및 복약 후 워커 보행 10분 무리 없이 소화함.'
+      },
+      {
+        timestamp: '2026. 12. 03 23:15',
+        pain: 9,
+        badgeText: 'NRS 9/10점 · 주의',
+        badgeClass: 'pill-danger',
+        memo: '밤에 무릎 뒤쪽 당김과 열감이 심해 잠을 설침. Red Flag 안내에 따라 즉시 휴식 및 진통제 복용 후 안정됨.'
+      },
+      {
+        timestamp: '2026. 11. 19 10:30',
+        pain: 3,
+        badgeText: 'NRS 3/10점 · 양호',
+        badgeClass: 'pill-mint',
+        memo: '수술 7일 차 초기 부기 감소 추세, 발목 펌핑 및 Q-setting 루틴 100% 완료.'
+      }
+    ];
+
+    // =========================================================
+    // 4. 탭 전환 및 공통 UI 인터랙션
+    // =========================================================
     function switchTab(tabKey) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -1822,36 +1710,38 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Toast Helper
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
     }
 
-    // Sync Refresh Button
+    // 동기화 버튼 클릭 시 현재 정확한 시각으로 갱신
     document.getElementById('syncBtn').addEventListener('click', () => {
       const icon = document.getElementById('syncIcon');
       icon.classList.remove('spin');
       void icon.offsetWidth;
       icon.classList.add('spin');
-      showToast('최신 환자 데이터와 실시간 동기화되었습니다.');
+      const nowFormatted = formatExactTimestamp(new Date());
+      document.getElementById('lastSyncTime').textContent = `동기화 ${nowFormatted}`;
+      showToast(`동기화 완료 (${nowFormatted})`);
     });
 
-    // Cheer Messages
+    // =========================================================
+    // 5. 원터치 응원 & 공유 체크리스트 (정확한 시각 기록)
+    // =========================================================
     function sendCheer(text) {
       const clean = text.trim();
       if (!clean) return;
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      cheers.unshift({ text: clean, time: timeStr });
+      cheers.unshift({
+        text: clean,
+        timestamp: formatExactTimestamp(new Date())
+      });
       renderCheers();
-      showToast('환자 홈 화면에 응원 한마디가 전송되었습니다!');
+      showToast('환자 홈 화면에 응원 한마디가 전송되었습니다.');
     }
 
     function sendCustomCheer() {
@@ -1872,41 +1762,40 @@
     function renderCheers() {
       const container = document.getElementById('cheerListContainer');
       if (cheers.length === 0) {
-        container.innerHTML = `<div class="empty-dashed">아직 보낸 응원 메시지가 없습니다. 위 버튼을 눌러 첫 응원을 보내보세요!</div>`;
+        container.innerHTML = `<div class="empty-hint">전송한 응원 메시지가 여기에 시간과 함께 기록됩니다.</div>`;
         return;
       }
       container.innerHTML = `<div class="list-stack">` + cheers.map((item, idx) => `
         <div class="cheer-item">
           <div>
-            <div>${escapeHtml(item.text)}</div>
-            <div class="cheer-time">환자 홈 실시간 노출 중 · ${item.time}</div>
+            <div class="item-main-text">${escapeHtml(item.text)}</div>
+            <div class="item-timestamp">${item.timestamp} 전송 · 환자 홈 노출</div>
           </div>
           <button class="del-btn" onclick="deleteCheer(${idx})" title="삭제">✕</button>
         </div>
       `).join('') + `</div>`;
     }
 
-    // Shared Checklist
     function addChecklist(text) {
       const clean = text.trim();
       if (!clean) return;
       if (checklists.some(c => c.text === clean)) {
-        showToast('이미 체크리스트에 등록된 항목입니다.');
+        showToast('이미 등록된 항목입니다.');
         return;
       }
-      checklists.push({ text: clean, done: false });
+      checklists.push({
+        text: clean,
+        done: false,
+        timestamp: formatExactTimestamp(new Date())
+      });
       renderChecklists();
       showToast('공유 체크리스트에 추가되었습니다.');
-    }
-
-    function addChecklistAndNotify(text) {
-      addChecklist(text);
     }
 
     function addCustomChecklist() {
       const input = document.getElementById('checklistInput');
       if (!input.value.trim()) {
-        showToast('체크리스트 항목을 입력해 주세요.');
+        showToast('항목을 입력해 주세요.');
         return;
       }
       addChecklist(input.value);
@@ -1928,16 +1817,14 @@
       const container = document.getElementById('checklistContainer');
       const counter = document.getElementById('checklistCounter');
       const briefingCount = document.getElementById('briefingCount');
-      const briefingPreview = document.getElementById('briefingChecklistPreview');
       const modalItems = document.getElementById('modalChecklistItems');
 
       const doneCount = checklists.filter(c => c.done).length;
-      counter.textContent = `${doneCount}/${checklists.length} 완료`;
+      counter.textContent = `${doneCount}/${checklists.length}`;
       briefingCount.textContent = checklists.length;
 
       if (checklists.length === 0) {
-        container.innerHTML = `<div class="empty-dashed">외래 진료 질문이나 돌봄 준비물을 추가하면 환자·보호자 화면에 함께 동기화됩니다.</div>`;
-        briefingPreview.innerHTML = `• [환자 현황] 탭의 공유 체크리스트에 질문을 추가하면 이곳에 자동 반영됩니다.`;
+        container.innerHTML = `<div class="empty-hint">추가된 항목은 등록 시각과 함께 환자·보호자 화면에 공유됩니다.</div>`;
         modalItems.innerHTML = `• 등록된 질문이 없습니다.`;
         return;
       }
@@ -1946,33 +1833,60 @@
         <div class="check-item ${item.done ? 'done' : ''}" onclick="toggleChecklist(${idx})">
           <div class="check-left">
             <span class="check-box">${item.done ? '✓' : ''}</span>
-            <span class="check-text">${escapeHtml(item.text)}</span>
+            <div>
+              <div class="item-main-text">${escapeHtml(item.text)}</div>
+              <div class="item-timestamp">${item.timestamp} 등록</div>
+            </div>
           </div>
           <button class="del-btn" onclick="deleteChecklist(${idx}, event)" title="삭제">✕</button>
         </div>
       `).join('') + `</div>`;
 
-      const bulletHtml = checklists.map(item => `• ${item.done ? '[완료] ' : ''}${escapeHtml(item.text)}`).join('<br/>');
-      briefingPreview.innerHTML = bulletHtml;
-      modalItems.innerHTML = bulletHtml;
+      modalItems.innerHTML = checklists.map(item =>
+        `• ${item.done ? '[완료] ' : ''}${escapeHtml(item.text)} <span style="color:#8a96a0;font-size:12px;">(${item.timestamp})</span>`
+      ).join('<br/>');
     }
 
-    // Timeline Filter (Tab 4)
+    // =========================================================
+    // 6. 통증(NRS) 타임라인 렌더링 (기본 접힘 + 클릭 시 세부내용 펼침)
+    // =========================================================
     function filterLogs(mode) {
+      currentLogFilter = mode;
       document.getElementById('filterAllBtn').classList.toggle('active', mode === 'all');
       document.getElementById('filterHighBtn').classList.toggle('active', mode === 'high');
-
-      document.querySelectorAll('#timelineContainer .log-card').forEach(card => {
-        const pain = Number(card.getAttribute('data-pain'));
-        if (mode === 'high' && pain < 7) {
-          card.style.display = 'none';
-        } else {
-          card.style.display = 'block';
-        }
-      });
+      renderTimeline();
     }
 
-    // Caregiver Role Selector (Tab 5)
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      document.getElementById('totalLogCount').textContent = painLogs.length;
+      document.getElementById('highLogCount').textContent = painLogs.filter(l => l.pain >= 7).length;
+
+      const filtered = currentLogFilter === 'high'
+        ? painLogs.filter(l => l.pain >= 7)
+        : painLogs;
+
+      container.innerHTML = filtered.map(log => `
+        <div class="acc-item ${log.pain >= 7 ? 'high-pain' : ''}" onclick="this.classList.toggle('open')">
+          <div class="acc-head">
+            <div class="acc-head-left">
+              <span class="acc-title">${escapeHtml(log.timestamp)}</span>
+            </div>
+            <div class="acc-head-right">
+              <span class="${log.badgeClass}">${escapeHtml(log.badgeText)}</span>
+              <span class="chevron">▾</span>
+            </div>
+          </div>
+          <div class="acc-body">
+            ${escapeHtml(log.memo)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 7. 보호자 호칭 & 모달
+    // =========================================================
     function setCaregiverRole(role, btnEl) {
       caregiverRole = role;
       document.getElementById('headerSubtitle').textContent = `보호자(${role}) · 환자 연주은 · D+22`;
@@ -1989,7 +1903,6 @@
       showToast('연결 코드 HBON-2611이 복사되었습니다.');
     }
 
-    // Doctor Modal
     function openDoctorModal() {
       document.getElementById('doctorModal').classList.add('open');
     }
@@ -1998,7 +1911,6 @@
       document.getElementById('doctorModal').classList.remove('open');
     }
 
-    // Enter key bindings
     document.getElementById('cheerInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') sendCustomCheer();
     });
@@ -2007,10 +1919,14 @@
     });
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
+
+    // 초기화 실행
+    applyAppVersion();
+    renderTimeline();
   </script>
 </body>
 </html>
