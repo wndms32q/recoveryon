@@ -198,7 +198,7 @@ input[type="file"]{min-height:46px;padding:9px;background:var(--surface-soft)}
 
 nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(229,231,235,.75);padding:6px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
 nav button{min-height:50px;border:0;border-radius:14px;background:transparent;color:#9ca3af;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px}
-nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap="round";stroke-linejoin="round";transition:transform .15s ease}
 nav button.active{background:transparent;color:var(--primary);font-weight:800}
 nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translateY(-1px)}
 
@@ -413,7 +413,7 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
 .onboarding-protocol-note{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid var(--line-soft);font-size:11.5px;line-height:1.5;color:var(--muted);text-align:left;word-break:keep-all}
 .protocol-ext-hint{margin-top:6px;padding:8px 10px;border-radius:10px;background:#f4f9f8;border:1px solid #d5ebe7;font-size:11.5px;line-height:1.48;color:#115e59}
 
-/* v3.4.0 Phase Stepper, Exercise Rationale & 4-Tier Architecture */
+/* v3.4.0 Phase Stepper & Exercise Rationale */
 .phase-stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 6px}
 .phase-step-pill{border-radius:10px;padding:6px 7px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;font-size:10.5px;font-weight:700;text-align:center;line-height:1.3}
 .phase-step-pill b{display:block;font-size:11px;margin-bottom:1px}
@@ -421,12 +421,6 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
 .phase-step-pill.current{background:#0f766e;border-color:#0f766e;color:#fff;box-shadow:0 4px 10px rgba(15,118,110,.18)}
 .rehab-rationale-toggle{margin-top:8px;border:1px solid #d5ebe7;background:#f4f9f8;color:#0f766e;border-radius:9px;padding:4px 9px;font-size:11px;font-weight:700;min-height:26px;display:inline-flex;align-items:center;gap:4px}
 .rehab-rationale-box{margin-top:7px;padding:8px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px;line-height:1.52;color:#334155}
-.arch-tier-card{border:1px solid #d5ebe7;background:linear-gradient(180deg,#ffffff 0%,#f7fbfa 100%);border-radius:15px;padding:12px 13px;margin-top:10px}
-.arch-tier-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.arch-tier-badge{background:#0f766e;color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px}
-.arch-tech-pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.arch-tech-pill{background:#eef8f6;border:1px solid #ccebe6;color:#115e59;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
-.arch-desc{margin:5px 0 0;font-size:12px;line-height:1.55;color:#334155}
 </style></head><body>
 
 <section id="authGate" class="authgate">
@@ -2442,580 +2436,543 @@ function bindProfile(){
 }
 
 function closeInfoDetail(){$('#detail').classList.add('hidden');$('#detailBody').innerHTML='';renderProfile()}
-function openAppInfo(type){const detail=$('#detail'),title=$('#detailTitle'),body=$('#detailBody');detail.classList.remove('hidden');$('#back').onclick=closeInfoDetail;if(type==='about'){title.textContent='회복온 소개';body.innerHTML=`<div class="card"><h2>회복온</h2><p>수술 후 회복 과정을 개인과 승인된 보호자가 함께 기록하고 확인하는 앱입니다.</p><div class="help-step"><b>한곳에서 기록</b><p class="muted">통증, 상처 사진과 메모, 복약, 재활 활동을 날짜별로 관리합니다.</p></div><div class="help-step"><b>보호자 승인 연동</b><p class="muted">환자 고유 코드(8자리)와 환자 본인의 승인을 거쳐 안전하게 회복 상태를 공유합니다.</p></div><p class="warn">회복온의 기록은 의료 진단을 대신하지 않습니다. 급격한 통증, 출혈, 호흡곤란 등 이상 증상이 있으면 의료기관에 연락하세요.</p><div class="profile-version">버전 ${APP_VERSION} · ${APP_VERSION_LABEL}</div></div>`}else if(type==='help'){title.textContent='도움말';body.innerHTML=`<div class="card"><h2>기능 사용법</h2><div class="help-step"><b>보호자 연결하기</b><p class="muted">환자 앱 [내 정보 → 보호자 연결]의 8자리 코드를 보호자 회원가입 시 입력한 뒤, 환자가 [승인]을 누르면 보호자로 로그인할 수 있습니다.</p></div><div class="help-step"><b>상처 사진과 메모</b><p class="muted">기록 → 상처 기록에서 날짜를 선택하고 사진 또는 메모를 입력한 뒤 기록 저장을 누르세요.</p></div><div class="help-step"><b>통증 기록</b><p class="muted">오늘 화면에서 통증 강도를 0~10으로 선택하고 필요한 메모를 적은 뒤 저장하세요.</p></div></div>`}else{title.textContent='오류 신고';const meta=`앱 버전: ${APP_VERSION}\n발생 시각: ${new Date().toLocaleString('ko-KR')}\n브라우저: ${navigator.userAgent}`;body.innerHTML=`<div class="card"><h2>오류 내용 기록</h2><p class="muted">무엇을 눌렀을 때 어떤 문제가 생겼는지 적어 주세요.</p><label for="reportText">발생 상황<textarea id="reportText" maxlength="1000" placeholder="예: 내 정보에서 도움말을 눌렀지만 화면이 열리지 않았어요."></textarea></label><div id="reportCount" class="muted char-count">0/1000</div><div class="report-meta">${esc(meta)}</div><button id="copyReport" type="button" class="btn primary" style="width:100%;margin-top:10px">오류 내용 복사</button><p id="reportMessage" class="muted" role="status" aria-live="polite"></p></div>`;const input=$('#reportText'),count=$('#reportCount'),copy=$('#copyReport'),message=$('#reportMessage');input.oninput=()=>count.textContent=input.value.length+'/1000';copy.onclick=async()=>{const value=input.value.trim();if(!value){message.textContent='발생 상황을 먼저 입력해 주세요.';flashButton(copy,'error','내용 입력',1000);return}const report=`[회복온 오류 신고]\n${meta}\n\n발생 상황:\n${value}`;try{await copyTextSafe(report);message.textContent='오류 내용이 복사되었습니다.';flashButton(copy,'success','복사 완료',1000)}catch(error){console.error(error);message.textContent='자동 복사에 실패했습니다.';flashButton(copy,'error','복사 실패',1200)}}}}
+function openAppInfo(type){const detail=$('#detail'),title=$('#detailTitle'),body=$('#detailBody');detail.classList.remove('hidden');$('#back').onclick=closeInfoDetail;if(type==='about'){title.textContent='회복온 소개';body.innerHTML=`<div class="card"><h2>회복온</h2><p>수술 후 회복 과정을 개인과 승인된 보호자가 함께 기록하고 확인하는 앱입니다.</p><div class="help-step"><b>한곳에서 기록</b><p class="muted">통증, 상처 사진과 메모, 복약, 재활 활동을 날짜별로 관리합니다.</p></div><div class="help-step"><b>보호자 승인 연동</b><p class="muted">환자 고유 코드(8자리)와 환자 본인의 승인을 거쳐 안전하게 회복 상태를 공유합니다.</p></div><p class="warn">회복온의 기록은 의료 진단을 대신하지 않습니다. 급격한 통증, 출혈, 호흡곤란 등 이상 증상이 있으면 의료기관에 연락하세요.</p><div class="profile-version">버전 ${APP_VERSION} · ${APP_VERSION_LABEL}</div></div>`}else if(type==='help'){title.textContent='도움말';body.innerHTML=`<div class="card"><h2>기능 사용법</h2><div class="help-step"><b>보호자 연결하기</b><p class="muted">환자 앱 [내 정보 → 보호자 연결]의 8자리 코드를 보호자 회원가입 시 입력한 뒤, 환자가 [승인]을 누르면 보호자로 로그인할 수 있습니다.</p></div><div class="help-step"><b>상처 사진과 메모</b><p class="muted">기록 → 상처 기록에서 날짜를 선택하고 사진 또는 메모를 입력한 뒤 기록 저장을 누르세요.</p></div><div class="help-step"><b>통증 기록</b><p class="muted">오늘 화면에서 통증 강도를 0~10으로 선택하고 필요한 메모를 적은 뒤 저장하세요.</p></div></div>`}else{title.textContent='오류 신고';const meta=`앱 버전: ${APP_VERSION}\n발생 시각: ${new Date().toLocaleString('ko-KR')}\n브라우저: ${navigator.userAgent}`;body.innerHTML=`<div class="card"><h2>오류 내용 기록</h2><p class="muted">무엇을 눌렀을 때 어떤 문제가 생겼는지 적으면 신고 내용을 복사하거나 파일로 저장할 수 있습니다.</p><label>오류 내용<textarea id="errorReportText" placeholder="예: 상처 사진 저장을 눌렀을 때 저장되지 않았습니다."></textarea></label><div class="report-meta" id="errorReportMeta">${esc(meta)}</div><div class="actions"><button id="copyErrorReport" class="btn primary" type="button">내용 복사</button><button id="saveErrorReport" class="btn secondary" type="button">파일 저장</button></div></div>`;const buildReport=()=>`회복온 오류 신고\n\n오류 내용:\n${($('#errorReportText')?.value.trim()||'내용 미입력')}\n\n${meta}`;$('#copyErrorReport').onclick=async()=>{try{await navigator.clipboard.writeText(buildReport());toast('오류 신고 내용을 복사했습니다.')}catch(error){console.error('copyErrorReport',error);toast('복사하지 못했습니다. 파일 저장을 이용해 주세요.')}};$('#saveErrorReport').onclick=()=>{const blob=new Blob([buildReport()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`recoveryon-error-${dateInput(new Date())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('오류 신고 파일을 저장했습니다.')}}}
 
 let editingHistoryId=null;
-function syncHistoryEndVisibility(){const st=$('#histStatus')?.value;const wrap=$('#histEndWrap');if(wrap)wrap.classList.toggle('hidden',st!=='회복 종료')}
-function editHistory(id){if(isGuardianMode())return;if(!cloudSession)return toast('로그인이 필요합니다.');const old=id?state.surgeryHistory.find(x=>String(x.id)===String(id)):null;const defaultDate=old?.date||state.patient?.surgeryDate||dateInput(new Date());editingHistoryId=old?.id||null;$('#historyModalTitle').textContent=old?'수술 기록 수정':'이전 수술 기록 추가';$('#histName').value=old?.name||'';$('#histBodyPart').value=old?.bodyPart||'';$('#histDate').value=defaultDate;$('#histStatus').value=old?.status||'진행 중';$('#histRehabStart').value=old?.rehabStart||defaultDate;$('#histRehabEnd').value=old?.rehabEnd||'';$('#histNote').value=old?.rehab||'';$('#historyMessage').textContent='';syncHistoryEndVisibility();resetButton($('#historySubmit'),old?'수정 저장':'저장');$('#historyModal').classList.remove('hidden');setTimeout(()=>$('#histName')?.focus(),0)}
-let viewingHistoryDetailId=null;
-function openHistoryDetailModal(id){
-  const item=(state.surgeryHistory||[]).find(x=>String(x.id)===String(id));
-  if(!item)return;
-  viewingHistoryDetailId=item.id;
-  $('#histDetailName').textContent=item.name||'-';
-  const stEl=$('#histDetailStatus');
-  if(stEl){
-    stEl.textContent=item.status||'진행 중';
-    stEl.className=`status-pill ${item.status==='회복 종료'?'done':'active'}`;
-  }
-  $('#histDetailBodyPart').textContent=item.bodyPart||'미지정';
-  $('#histDetailDate').textContent=item.date||'-';
-  const startStr=item.rehabStart||item.date||'-';
-  const endStr=item.status==='회복 종료'?(item.rehabEnd||'종료'):'진행 중';
-  const calcDays=item.status==='회복 종료'
-    ?(item.rehabEnd?daysBetween(startStr,item.rehabEnd):item.durationDays)
-    :(startStr&&startStr!=='-'?daysSince(startStr):null);
-  const daysSuffix=calcDays!=null?(item.status==='회복 종료'?` (총 ${calcDays}일)`:` (경과 ${calcDays}일)`):'';
-  $('#histDetailPeriod').textContent=`${startStr} ~ ${endStr}${daysSuffix}`;
-  $('#histDetailNote').textContent=item.rehab||'저장된 재활 메모가 없습니다.';
-  const actionsWrap=$('#histDetailActions');
-  if(actionsWrap)actionsWrap.classList.toggle('hidden',isGuardianMode());
-  $('#historyDetailModal').classList.remove('hidden');
-}
-function closeHistoryDetailModal(){
-  viewingHistoryDetailId=null;
-  $('#historyDetailModal')?.classList.add('hidden');
-}
-function closeHistoryModal(){editingHistoryId=null;$('#historyModal').classList.add('hidden');$('#historyMessage').textContent='';resetButton($('#historySubmit'),'저장')}
-async function retryHistorySave(item){setCloudStatus('busy','수술 기록 재시도 중');try{await cloudSaveHistory(item);lastFailedHistorySave=null;markSynced();renderProfile();toast('수술 기록을 저장했습니다.');return true}catch(error){console.error('history retry',error);setCloudStatus('error','수술 기록 저장 실패');toast(formatHistoryError(error));return false}}
-async function submitHistoryForm(event){event.preventDefault();const button=$('#historySubmit'),msgEl=$('#historyMessage');if(button.disabled)return;msgEl.textContent='';const name=$('#histName').value.trim();const bodyPart=$('#histBodyPart').value.trim();const date=$('#histDate').value.trim();const status=$('#histStatus').value;const rehabStart=$('#histRehabStart').value.trim()||date;const rehabEnd=status==='회복 종료'?$('#histRehabEnd').value.trim():'';const rehab=$('#histNote').value.trim();if(!name){msgEl.textContent='수술 이름을 입력해 주세요.';return}if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){msgEl.textContent='수술일을 선택해 주세요.';return}if(rehabStart&&rehabStart<date){msgEl.textContent='재활 시작일은 수술일 이후로 선택해 주세요.';return}if(status==='회복 종료'&&rehabEnd&&rehabStart&&rehabEnd<rehabStart){msgEl.textContent='재활 종료일은 시작일 이후로 선택해 주세요.';return}const item={id:editingHistoryId,name,bodyPart,date,rehabStart,rehabEnd,status,rehab};flashButton(button,'loading','저장 중');setCloudStatus('busy','수술 기록 저장 중');try{await cloudSaveHistory(item);lastFailedHistorySave=null;markSynced();closeHistoryModal();renderProfile();toast(item.id?'수술 기록을 수정했습니다.':'이전 수술 기록을 추가했습니다.')}catch(error){console.error('history save',error);lastFailedHistorySave=item;const reason=formatHistoryError(error);msgEl.textContent=reason;setCloudStatus('error','수술 기록 저장 실패');flashButton(button,'error','다시 시도',1200);toast(reason)}}
-
+function syncHistoryEndField(){const wrap=$('#histEndWrap');if(wrap)wrap.classList.toggle('hidden',$('#histStatus')?.value!=='회복 종료')}
+function setHistoryMessage(text){const el=$('#historyMessage');if(el)el.textContent=text||''}
+function openHistoryModal(item=null){if(isGuardianMode())return;editingHistoryId=item?.id||null;$('#historyModalTitle').textContent=item?'이전 수술 기록 수정':'이전 수술 기록 추가';$('#histName').value=item?.name||'';$('#histBodyPart').value=item?.bodyPart||'';$('#histDate').value=item?.date||dateInput(new Date());$('#histStatus').value=item?.status||'진행 중';$('#histRehabStart').value=item?.rehabStart||'';$('#histRehabEnd').value=item?.rehabEnd||'';$('#histNote').value=item?.rehab||'';syncHistoryEndField();setHistoryMessage('');resetButton($('#historySubmit'),'저장');$('#historyModal').classList.remove('hidden');setTimeout(()=>$('#histName')?.focus(),0)}
+function closeHistoryModal(){$('#historyModal').classList.add('hidden');editingHistoryId=null;setHistoryMessage('')}
+let activeHistoryDetailId=null;
+function openHistoryDetailModal(id){const item=(state.surgeryHistory||[]).find(x=>String(x.id)===String(id));if(!item)return;activeHistoryDetailId=item.id;$('#histDetailName').textContent=item.name||'수술 기록';const st=$('#histDetailStatus');if(st){st.textContent=item.status||'진행 중';st.className=`status-pill ${item.status==='회복 종료'?'done':'active'}`}$('#histDetailBodyPart').textContent=item.bodyPart||'미입력';$('#histDetailDate').textContent=item.date||'-';const periodText=item.status==='회복 종료'?(item.rehabStart&&item.rehabEnd?`${item.rehabStart} ~ ${item.rehabEnd}${item.durationDays!==null?` (${item.durationDays}일)`:''}`:(item.rehabEnd?`~ ${item.rehabEnd} 완료`:'회복 종료')):(item.rehabStart?`${item.rehabStart} ~ 진행 중`:'진행 중');$('#histDetailPeriod').textContent=periodText;$('#histDetailNote').textContent=(item.rehab&&item.rehab.trim())?item.rehab:'작성된 재활·회복 메모가 없습니다.';const actBox=$('#histDetailActions');if(actBox)actBox.classList.toggle('hidden',isGuardianMode());$('#historyDetailModal').classList.remove('hidden')}
+function closeHistoryDetailModal(){$('#historyDetailModal')?.classList.add('hidden');activeHistoryDetailId=null}
+function openPainCriteriaModal(){$('#painCriteriaModal')?.classList.remove('hidden')}
+function closePainCriteriaModal(){$('#painCriteriaModal')?.classList.add('hidden')}
+async function submitHistoryForm(event){event.preventDefault();const button=$('#historySubmit');if(button.disabled)return;const name=$('#histName').value.trim();const bodyPart=$('#histBodyPart').value.trim();const date=$('#histDate').value.trim();const status=$('#histStatus').value;const rehabStart=$('#histRehabStart').value.trim();const rehabEnd=status==='회복 종료'?$('#histRehabEnd').value.trim():'';const rehab=$('#histNote').value.trim();setHistoryMessage('');if(!name){setHistoryMessage('수술 이름을 입력해 주세요.');$('#histName').focus();return}if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){setHistoryMessage('수술일을 선택해 주세요.');$('#histDate').focus();return}if(rehabStart&&rehabStart<date){setHistoryMessage('재활 시작일은 수술일 이후로 선택해 주세요.');$('#histRehabStart').focus();return}if(status==='회복 종료'&&rehabEnd){const baseStart=rehabStart||date;if(rehabEnd<baseStart){setHistoryMessage('재활 종료일은 수술일 또는 재활 시작일 이후여야 합니다.');$('#histRehabEnd').focus();return}}const targetId=editingHistoryId;const payload={id:targetId,name,bodyPart,date,rehabStart,rehabEnd,status,rehab};flashButton(button,'loading','저장 중');try{await cloudSaveHistory(payload);lastFailedHistorySave=null;try{localStorage.removeItem('recoveryon-history-unlinked')}catch(_){}flashButton(button,'success','저장 완료',450);setTimeout(()=>{closeHistoryModal();renderProfile();toast(targetId?'수술 기록을 수정했습니다.':'이전 수술 기록을 저장했습니다.')},260)}catch(error){console.error('submitHistoryForm',error);lastFailedHistorySave={...payload};const detailMsg=formatHistoryError(error);setHistoryMessage(detailMsg);flashButton(button,'error','다시 시도',1200)}}
+function editHistory(item=null){openHistoryModal(item)}
+async function removeHistory(id){const item=state.surgeryHistory.find(x=>String(x.id)===String(id));if(!item||!confirm(`'${item.name}' 수술 및 재활 기록을 삭제할까요?\n삭제 후에는 복구할 수 없습니다.`))return;try{await cloudDeleteHistory(item.id);if(!state.surgeryHistory.length){try{localStorage.setItem('recoveryon-history-unlinked','1')}catch(_){}}renderProfile();toast('수술 기록을 삭제했습니다.')}catch(error){console.error('removeHistory',error);toast(`수술 기록 삭제 실패: ${formatHistoryError(error)}`)}}
 let accountMode=null;
-function accountField(id,label,type='text',autocomplete='off',placeholder=''){return `<label for="${id}">${label}<input id="${id}" type="${type}" autocomplete="${autocomplete}" placeholder="${placeholder}" required></label>`}
-function openAccountModal(mode){
-  if(!cloudSession)return toast('로그인이 필요합니다.');
-  accountMode=mode;
-  const title=$('#accountModalTitle'),fields=$('#accountFields'),submit=$('#accountSubmit'),message=$('#accountMessage');
-  message.textContent='';
-  if(mode==='name'){
-    const curName=userProfile?.name||state.patient?.name||'';
-    title.textContent='이름 변경';
-    fields.innerHTML=`
-      <label for="newName">새 이름<input id="newName" type="text" maxlength="30" autocomplete="name" placeholder="예: 연주은" value="${esc(curName)}" required></label>
-      <p class="password-hint">변경된 이름은 상단 화면과 보호자 연결 화면에 즉시 반영됩니다.</p>
-    `;
-    submit.textContent='이름 저장';
-    $('#accountModal').classList.remove('hidden');
-    setTimeout(()=>{const el=$('#newName');el?.focus();el?.select?.()},0);
-    return;
-  }
-  if(mode==='phone'){
-    title.textContent='로그인 휴대폰 번호 변경';
-    fields.innerHTML=`
-      ${accountField('currentPassword','현재 비밀번호','password','current-password','현재 비밀번호')}
-      ${accountField('newPhone','새 휴대폰 번호','tel','tel','010-1234-5678')}
-      <p class="password-hint">변경 후 새 휴대폰 번호와 기존 비밀번호로 로그인할 수 있습니다.</p>
-    `;
-    submit.textContent='휴대폰 번호 변경';
-  }else if(mode==='email'){
-    title.textContent='비밀번호 복구용 이메일 변경';
-    fields.innerHTML=`
-      ${accountField('currentPassword','현재 비밀번호','password','current-password','현재 비밀번호')}
-      ${accountField('newRecoveryEmail','새 복구용 이메일','email','email','example@email.com')}
-      <p class="password-hint">비밀번호 분실 시 인증코드를 받을 이메일 주소입니다.</p>
-    `;
-    submit.textContent='이메일 저장';
-  }else{
-    title.textContent='비밀번호 변경';
-    fields.innerHTML=`${accountField('currentPassword','현재 비밀번호','password','current-password','현재 비밀번호')}${accountField('newPassword','새 비밀번호','password','new-password','8자 이상')}${accountField('confirmPassword','새 비밀번호 확인','password','new-password','새 비밀번호 다시 입력')}<p class="password-hint">8자 이상을 권장합니다. 현재 비밀번호와 다른 값을 사용하세요.</p>`;
-    submit.textContent='비밀번호 변경';
-  }
-  $('#accountModal').classList.remove('hidden');
-  setTimeout(()=>$('#currentPassword')?.focus(),0);
-}
-function closeAccountModal(){accountMode=null;$('#accountModal').classList.add('hidden');$('#accountForm').reset();$('#accountMessage').textContent='';resetButton($('#accountSubmit'))}
-async function verifyCurrentPassword(password){
-  const email=cloudSession?.user?.email||'';
-  const phone=userProfile?.phone||cloudSession?.user?.phone||'';
-  if(email){
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-    if(error)throw new Error('현재 비밀번호가 올바르지 않습니다.');
-    return;
-  }
-  if(!phone)throw new Error('계정 정보를 확인할 수 없습니다.');
-  const {error}=await supabaseClient.auth.signInWithPassword({phone,password});
-  if(error)throw new Error('현재 비밀번호가 올바르지 않습니다.');
-}
-async function submitAccountChange(event){
-  event.preventDefault();
-  const button=$('#accountSubmit'),message=$('#accountMessage');
-  if(button.disabled)return;
-  message.textContent='';
-  if(accountMode==='name'){
-    const nextName=($('#newName')?.value||'').trim();
-    if(!nextName){message.textContent='변경할 이름을 입력해 주세요.';$('#newName')?.focus();return}
-    flashButton(button,'loading','저장 중');
-    try{
-      const {data,error}=await supabaseClient.auth.updateUser({
-        data:{...(cloudSession?.user?.user_metadata||{}),name:nextName}
-      });
-      if(error)throw error;
-      if(data?.user)cloudSession={...cloudSession,user:data.user};
-      const role=userProfile?.role||(cloudSession?.user?.user_metadata?.role==='guardian'?'guardian':'patient');
-      await supabaseClient.from('profiles').upsert({id:cloudSession.user.id,role,name:nextName},{onConflict:'id'});
-      if(userProfile)userProfile.name=nextName;
-      if(!isGuardianMode()&&state.patient){
-        state.patient.name=nextName;
-        save();
-      }else if(isGuardianMode()){
-        await supabaseClient.from('guardian_links').update({guardian_name:nextName}).eq('guardian_id',cloudSession.user.id).catch(()=>{});
-      }
-      message.textContent='이름이 변경되었습니다.';
-      flashButton(button,'success','저장 완료',900);
-      setTimeout(()=>{closeAccountModal();render();renderProfile();toast('이름이 변경되었습니다.')},900);
-    }catch(error){
-      console.error('name change',error);
-      message.textContent=error.message||'이름 변경에 실패했습니다.';
-      flashButton(button,'error','다시 시도',1200);
-    }
-    return;
-  }
-  const current=$('#currentPassword')?.value||'';
-  if(!current){message.textContent='현재 비밀번호를 입력해 주세요.';return}
-  flashButton(button,'loading','확인 중');
-  try{
-    await verifyCurrentPassword(current);
-    if(accountMode==='phone'){
-      const e164=normalizeKoreanPhone($('#newPhone')?.value||'');
-      if(!e164)throw new Error('새 휴대폰 번호를 확인해 주세요.');
-      const {data,error}=await supabaseClient.auth.updateUser({
-        data:{...(cloudSession?.user?.user_metadata||{}),phone:e164}
-      });
-      if(error)throw error;
-      if(data?.user)cloudSession={...cloudSession,user:data.user};
-      await supabaseClient.from('profiles').update({phone:e164}).eq('id',cloudSession.user.id);
-      if(userProfile)userProfile.phone=e164;
-      message.textContent='로그인 휴대폰 번호가 변경되었습니다.';
-      flashButton(button,'success','변경 완료',1000);
-      setTimeout(()=>{closeAccountModal();renderProfile()},1200);
-    }else if(accountMode==='email'){
-      const nextEmail=($('#newRecoveryEmail')?.value||'').trim().toLowerCase();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail))throw new Error('올바른 이메일 주소를 입력해 주세요.');
-      const {data,error}=await supabaseClient.auth.updateUser({
-        email:nextEmail,
-        data:{...(cloudSession?.user?.user_metadata||{}),recovery_email:nextEmail}
-      });
-      if(error)throw error;
-      if(data?.user)cloudSession={...cloudSession,user:data.user};
-      await supabaseClient.from('profiles').update({recovery_email:nextEmail}).eq('id',cloudSession.user.id).catch(()=>{});
-      if(userProfile)userProfile.recovery_email=nextEmail;
-      message.textContent='복구용 이메일이 저장되었습니다. 새 이메일의 확인 메일을 확인해 주세요.';
-      flashButton(button,'success','저장 완료',1000);
-      setTimeout(()=>{closeAccountModal();renderProfile()},1300);
-    }else{
-      const next=$('#newPassword').value,confirmValue=$('#confirmPassword').value;
-      if(next.length<8)throw new Error('새 비밀번호는 8자 이상 입력해 주세요.');
-      if(next!==confirmValue)throw new Error('새 비밀번호 확인이 일치하지 않습니다.');
-      if(next===current)throw new Error('현재 비밀번호와 다른 새 비밀번호를 입력해 주세요.');
-      const {error}=await supabaseClient.auth.updateUser({password:next});
-      if(error)throw error;
-      message.textContent='비밀번호가 변경되었습니다.';
-      flashButton(button,'success','변경 완료',1000);
-      setTimeout(closeAccountModal,1200);
-    }
-  }catch(error){
-    console.error('account change',error);
-    message.textContent=error.message||'계정 정보 변경에 실패했습니다.';
-    flashButton(button,'error','다시 시도',1200);
-  }
-}
+function setAccountMessage(text,tone='muted'){const el=$('#accountMessage');if(!el)return;el.className=tone;el.textContent=text}
+function openAccountModal(mode){accountMode=mode;const title=$('#accountModalTitle'),fields=$('#accountFields');setAccountMessage('');resetButton($('#accountSubmit'),'변경');if(mode==='name'){title.textContent='이름 변경';fields.innerHTML=`<label for="accountNameInput">새 이름<input id="accountNameInput" type="text" maxlength="30" autocomplete="name" value="${esc(userProfile?.name||state.patient?.name||'')}"></label><p class="password-hint">화면에 표시되는 사용자 이름을 변경합니다.</p>`}else if(mode==='phone'){title.textContent='휴대폰 번호 변경';const curPhone=formatDisplayPhone(userProfile?.phone||cloudSession?.user?.phone||'');fields.innerHTML=`<label for="accountPhoneInput">새 휴대폰 번호<input id="accountPhoneInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" value="${curPhone==='미등록'?'':esc(curPhone)}"></label><p class="password-hint">로그인 시 사용하는 휴대폰 번호가 변경됩니다.</p>`}else if(mode==='email'){title.textContent='복구용 이메일 변경';const curEmail=cloudSession?.user?.email||userProfile?.recovery_email||'';fields.innerHTML=`<label for="accountEmailInput">새 복구용 이메일<input id="accountEmailInput" type="email" autocomplete="email" placeholder="example@email.com" value="${esc(curEmail)}"></label><p class="password-hint">비밀번호 재설정 인증코드를 받을 이메일 주소를 변경합니다.</p>`}else{title.textContent='비밀번호 변경';fields.innerHTML=`<label for="currentPassword">현재 비밀번호<input id="currentPassword" type="password" autocomplete="current-password" placeholder="현재 비밀번호 입력"></label><label for="newPassword">새 비밀번호<input id="newPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 (8자 이상)"></label><label for="confirmPassword">새 비밀번호 확인<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력"></label><p class="password-hint">안전한 계정 보호를 위해 8자 이상의 새 비밀번호를 입력해 주세요.</p>`}$('#accountModal').classList.remove('hidden');setTimeout(()=>$('#accountFields input')?.focus(),0)}
+function closeAccountModal(){$('#accountModal').classList.add('hidden');accountMode=null;setAccountMessage('')}
+async function submitAccountModal(event){event.preventDefault();const button=$('#accountSubmit');if(button.disabled)return;if(!cloudSession){setAccountMessage('로그인 상태를 먼저 확인해 주세요.','field-error');return}if(accountMode==='name'){const nextName=$('#accountNameInput')?.value.trim()||'';if(!nextName){setAccountMessage('이름을 입력해 주세요.','field-error');return}if(nextName.length>30){setAccountMessage('이름은 30자 이내로 입력해 주세요.','field-error');return}flashButton(button,'loading','변경 중');setAccountMessage('이름을 저장하는 중...','muted');try{await withTimeout(supabaseClient.from('profiles').update({name:nextName}).eq('id',cloudSession.user.id),10000);if(userProfile)userProfile.name=nextName;if(!isGuardianMode()){state.patient={...state.patient,name:nextName};save()}flashButton(button,'success','변경 완료',500);setTimeout(()=>{closeAccountModal();render();toast('이름을 변경했습니다.')},350)}catch(error){console.error('changeName',error);setAccountMessage('이름을 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.','field-error');flashButton(button,'error','다시 시도',1000)}return}
+if(accountMode==='phone'){const nextE164=normalizeKoreanPhone($('#accountPhoneInput')?.value.trim()||'');if(!nextE164){setAccountMessage('올바른 휴대폰 번호(010-XXXX-XXXX)를 입력해 주세요.','field-error');return}flashButton(button,'loading','변경 중');setAccountMessage('휴대폰 번호를 업데이트하는 중...','muted');try{const {data:dupRows}=await supabaseClient.from('profiles').select('id').eq('phone',nextE164).eq('role',userProfile?.role||'patient').neq('id',cloudSession.user.id).limit(1);if(Array.isArray(dupRows)&&dupRows.length>0)throw new Error('동일 역할 계정에 이미 등록된 휴대폰 번호입니다.');await withTimeout(supabaseClient.from('profiles').update({phone:nextE164}).eq('id',cloudSession.user.id),10000);if(userProfile)userProfile.phone=nextE164;flashButton(button,'success','변경 완료',500);setTimeout(()=>{closeAccountModal();renderProfile();toast('휴대폰 번호가 변경되었습니다.')},350)}catch(error){console.error('changePhone',error);setAccountMessage(error?.message||'휴대폰 번호를 변경하지 못했습니다.','field-error');flashButton(button,'error','다시 시도',1000)}return}
+if(accountMode==='email'){const nextEmail=($('#accountEmailInput')?.value.trim()||'').toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)){setAccountMessage('올바른 이메일 주소를 입력해 주세요.','field-error');return}flashButton(button,'loading','변경 중');setAccountMessage('복구용 이메일을 업데이트하는 중...','muted');try{const {error:authErr}=await withTimeout(supabaseClient.auth.updateUser({email:nextEmail,data:{...(cloudSession.user.user_metadata||{}),recovery_email:nextEmail}}),10000);if(authErr)throw authErr;await supabaseClient.from('profiles').update({recovery_email:nextEmail}).eq('id',cloudSession.user.id).catch(()=>{});if(userProfile)userProfile.recovery_email=nextEmail;flashButton(button,'success','변경 완료',500);setTimeout(()=>{closeAccountModal();renderProfile();toast('복구용 이메일이 변경되었습니다.')},350)}catch(error){console.error('changeEmail',error);setAccountMessage(error?.message||'복구용 이메일을 변경하지 못했습니다.','field-error');flashButton(button,'error','다시 시도',1000)}return}
+const currentPassword=$('#currentPassword')?.value||'';const newPassword=$('#newPassword')?.value||'';const confirmPassword=$('#confirmPassword')?.value||'';if(!currentPassword){setAccountMessage('현재 비밀번호를 입력해 주세요.','field-error');return}if(newPassword.length<8){setAccountMessage('새 비밀번호는 8자 이상 입력해 주세요.','field-error');return}if(newPassword!==confirmPassword){setAccountMessage('새 비밀번호 확인이 일치하지 않습니다.','field-error');return}if(currentPassword===newPassword){setAccountMessage('현재 비밀번호와 다른 새 비밀번호를 입력해 주세요.','field-error');return}flashButton(button,'loading','변경 중');setAccountMessage('현재 비밀번호 확인 및 변경 중...','muted');try{const verifyPayload=cloudSession.user.email?{email:cloudSession.user.email,password:currentPassword}:{phone:userProfile?.phone||cloudSession.user.phone,password:currentPassword};const {error:verifyError}=await withTimeout(supabaseClient.auth.signInWithPassword(verifyPayload),10000);if(verifyError){setAccountMessage('현재 비밀번호가 올바르지 않습니다.','field-error');flashButton(button,'error','다시 시도',1000);return}const {error:updateError}=await withTimeout(supabaseClient.auth.updateUser({password:newPassword}),10000);if(updateError)throw updateError;flashButton(button,'success','변경 완료',600);setTimeout(()=>{closeAccountModal();toast('비밀번호를 변경했습니다.')},450)}catch(error){console.error('changePassword',error);const code=error?.code||error?.status||'';setAccountMessage(`비밀번호를 변경하지 못했습니다${code?` (${code})`:''}. 잠시 후 다시 시도해 주세요.`,'field-error');flashButton(button,'error','다시 시도',1000)}}
 
-let forgotCooldownTimer=null;
 function setForgotMessage(text,tone='muted'){const el=$('#forgotMessage');if(!el)return;el.className=tone;el.textContent=text}
-function startForgotCooldown(sec=60){clearInterval(forgotCooldownTimer);const btn=$('#forgotSendBtn');if(!btn)return;let rem=sec;btn.disabled=true;btn.textContent=`${rem}초 후 재전송`;forgotCooldownTimer=setInterval(()=>{rem--;if(rem<=0){clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;btn.disabled=false;btn.textContent='재전송'}else{btn.textContent=`${rem}초 후 재전송`}},1000)}
-function openForgotModal(prefillEmail=''){
-  clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;
-  const initialEmail=(prefillEmail||cloudSession?.user?.email||cloudSession?.user?.user_metadata?.recovery_email||'').trim();
-  $('#forgotEmail').value=initialEmail;
-  $('#forgotCode').value='';
-  $('#forgotNewPassword').value='';
-  $('#forgotConfirmPassword').value='';
-  $('#forgotVerifyStep').classList.add('hidden');
+function openForgotModal(){
+  $('#forgotForm')?.reset();
+  const savedEmail=cloudSession?.user?.email||userProfile?.recovery_email||'';
+  if(savedEmail&&$('#forgotEmail'))$('#forgotEmail').value=savedEmail;
+  $('#forgotVerifyStep')?.classList.add('hidden');
   $('#forgotSubmit').disabled=true;
   resetButton($('#forgotSendBtn'),'인증코드 받기');
   resetButton($('#forgotSubmit'),'비밀번호 재설정');
   setForgotMessage('');
-  $('#forgotModal').classList.remove('hidden');
-  setTimeout(()=>{(initialEmail?$('#forgotSendBtn'):$('#forgotEmail'))?.focus()},0);
+  $('#forgotModal')?.classList.remove('hidden');
+  setTimeout(()=>$('#forgotEmail')?.focus(),0);
 }
-function closeForgotModal(){
-  clearInterval(forgotCooldownTimer);forgotCooldownTimer=null;
-  $('#forgotModal').classList.add('hidden');
-  $('#forgotForm').reset();
-  $('#forgotVerifyStep').classList.add('hidden');
-  $('#forgotSubmit').disabled=true;
-  setForgotMessage('');
-}
-async function sendForgotCode(){
-  const btn=$('#forgotSendBtn');if(btn.disabled)return;
-  const email=$('#forgotEmail').value.trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setForgotMessage('올바른 복구용 이메일 주소를 입력해 주세요.','field-error');$('#forgotEmail')?.focus();return}
-  setForgotMessage('복구용 이메일로 인증코드를 발송하고 있습니다...','muted');
+function closeForgotModal(){$('#forgotModal')?.classList.add('hidden');setForgotMessage('')}
+async function sendPasswordResetEmail(){
+  const btn=$('#forgotSendBtn');
+  if(btn.disabled)return;
+  const email=($('#forgotEmail')?.value.trim()||'').toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    setForgotMessage('올바른 복구용 이메일 주소를 입력해 주세요.','field-error');
+    $('#forgotEmail')?.focus();
+    return;
+  }
   flashButton(btn,'loading','발송 중');
+  setForgotMessage('복구용 이메일로 인증코드를 발송하고 있습니다...','muted');
   try{
     const {error}=await withTimeout(supabaseClient.auth.resetPasswordForEmail(email),12000);
     if(error)throw error;
-    $('#forgotVerifyStep').classList.remove('hidden');
+    $('#forgotVerifyStep')?.classList.remove('hidden');
     $('#forgotSubmit').disabled=false;
-    setForgotMessage('이메일로 발송된 인증코드와 새 비밀번호를 입력해 주세요. (스팸함도 확인해 주세요)','ok');
-    resetButton(btn,'인증코드 받기');
-    startForgotCooldown(60);
-    setTimeout(()=>$('#forgotCode')?.focus(),40);
+    flashButton(btn,'success','발송 완료',1200);
+    setForgotMessage('이메일로 인증코드가 발송되었습니다. 메일함(스팸함 포함)을 확인해 코드를 입력해 주세요.','ok');
+    setTimeout(()=>$('#forgotCode')?.focus(),100);
   }catch(error){
-    console.error('sendForgotCode',error);
-    setForgotMessage(`인증코드 발송 실패: ${error?.message||'다시 시도해 주세요.'}`,'field-error');
-    flashButton(btn,'error','다시 시도',1200);
+    console.error('sendPasswordResetEmail',error);
+    const msg=String(error?.message||'');
+    setForgotMessage(msg.toLowerCase().includes('rate limit')?'요청이 너무 많습니다. 1분 후 다시 시도해 주세요.':'인증코드 발송에 실패했습니다. 가입 시 등록한 복구용 이메일인지 확인해 주세요.','field-error');
+    flashButton(btn,'error','재발송',1200);
   }
 }
-async function submitForgotReset(event){
+async function submitForgotPassword(event){
   event.preventDefault();
-  const btn=$('#forgotSubmit');if(btn.disabled)return;
-  const email=$('#forgotEmail').value.trim().toLowerCase();
-  const code=$('#forgotCode').value.trim().replace(/\s+/g,'');
-  const next=$('#forgotNewPassword').value;
-  const confirmVal=$('#forgotConfirmPassword').value;
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setForgotMessage('이메일 주소를 확인해 주세요.','field-error');return}
-  if(!/^\d{6,10}$/.test(code)){setForgotMessage('이메일로 받은 숫자 인증코드를 입력해 주세요.','field-error');$('#forgotCode')?.focus();return}
-  if(next.length<8){setForgotMessage('새 비밀번호는 8자 이상 입력해 주세요.','field-error');$('#forgotNewPassword')?.focus();return}
-  if(next!==confirmVal){setForgotMessage('새 비밀번호 확인이 일치하지 않습니다.','field-error');$('#forgotConfirmPassword')?.focus();return}
+  const btn=$('#forgotSubmit');
+  if(btn.disabled)return;
+  const email=($('#forgotEmail')?.value.trim()||'').toLowerCase();
+  const token=($('#forgotCode')?.value.trim()||'').replace(/\s+/g,'');
+  const nextPw=$('#forgotNewPassword')?.value||'';
+  const confirmPw=$('#forgotConfirmPassword')?.value||'';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setForgotMessage('복구용 이메일을 입력해 주세요.','field-error');return}
+  if(token.length<6){setForgotMessage('이메일로 받은 인증코드(6자리 이상)를 입력해 주세요.','field-error');$('#forgotCode')?.focus();return}
+  if(nextPw.length<8){setForgotMessage('새 비밀번호는 8자 이상 입력해 주세요.','field-error');$('#forgotNewPassword')?.focus();return}
+  if(nextPw!==confirmPw){setForgotMessage('새 비밀번호 확인이 일치하지 않습니다.','field-error');$('#forgotConfirmPassword')?.focus();return}
 
-  setForgotMessage('인증코드를 확인하고 비밀번호를 재설정 중입니다...','muted');
   flashButton(btn,'loading','재설정 중');
+  setForgotMessage('인증코드를 확인하고 비밀번호를 재설정하는 중...','muted');
   try{
-    const {data:vData,error:vErr}=await withTimeout(supabaseClient.auth.verifyOtp({email,token:code,type:'recovery'}),12000);
-    if(vErr)throw new Error('인증코드가 올바르지 않거나 만료되었습니다.');
-    if(vData?.session)cloudSession=vData.session;
-    const {data:uData,error:uErr}=await withTimeout(supabaseClient.auth.updateUser({password:next}),12000);
-    if(uErr)throw uErr;
-    const savedPhone=uData?.user?.phone||uData?.user?.user_metadata?.phone||vData?.user?.phone||vData?.user?.user_metadata?.phone||userProfile?.phone||'';
-    const displayPhone=savedPhone?formatDisplayPhone(savedPhone):$('#authPhone').value;
-    await supabaseClient.auth.signOut();
-    cloudSession=null;
-    userProfile=null;
-    closeForgotModal();
-    if(displayPhone&&displayPhone!=='미등록')$('#authPhone').value=displayPhone;
-    $('#authPassword').value='';
-    $('#authGate').classList.remove('hidden');
-    $('#authMessage').textContent='비밀번호가 재설정되었습니다. 휴대폰 번호와 새 비밀번호로 로그인해 주세요.';
-    toast('비밀번호가 재설정되었습니다.');
+    const {error:verifyErr}=await withTimeout(supabaseClient.auth.verifyOtp({email,token,type:'recovery'}),12000);
+    if(verifyErr)throw verifyErr;
+    const {error:updErr}=await withTimeout(supabaseClient.auth.updateUser({password:nextPw}),12000);
+    if(updErr)throw updErr;
+    await supabaseClient.auth.signOut().catch(()=>{});
+    cloudSession=null;userProfile=null;
+    flashButton(btn,'success','재설정 완료',600);
+    setTimeout(()=>{
+      closeForgotModal();
+      $('#authGate')?.classList.remove('hidden');
+      $('#authPassword').value='';
+      $('#authMessage').textContent='비밀번호가 재설정되었습니다. 휴대폰 번호와 새 비밀번호로 로그인해 주세요.';
+      toast('비밀번호 재설정이 완료되었습니다.');
+    },400);
   }catch(error){
-    console.error('submitForgotReset',error);
-    setForgotMessage(error?.message||'비밀번호 재설정에 실패했습니다.','field-error');
+    console.error('submitForgotPassword',error);
+    setForgotMessage('인증코드가 일치하지 않거나 만료되었습니다. [인증코드 받기]를 다시 눌러 주세요.','field-error');
     flashButton(btn,'error','다시 시도',1200);
   }
 }
-function resetPassword(){openForgotModal(cloudSession?.user?.email||cloudSession?.user?.user_metadata?.recovery_email||'')}
-
+async function resetPassword(){openForgotModal()}
 async function logoutUser(skipConfirm=false){
   if(!skipConfirm&&!confirm('로그아웃할까요?'))return;
-  const prevPhone=userProfile?.phone||cloudSession?.user?.phone||cloudSession?.user?.user_metadata?.phone||'';
-  if(guardianRealtimeChannel){try{supabaseClient.removeChannel(guardianRealtimeChannel)}catch(_){}guardianRealtimeChannel=null}
   stopPatientSnapshotSync();
   stopCollaborationChannels();
-  guardianCheers=[];
-  careNotes=[];
-  await supabaseClient.auth.signOut();
+  if(guardianRealtimeChannel){try{supabaseClient.removeChannel(guardianRealtimeChannel)}catch(_){}guardianRealtimeChannel=null}
+  try{await supabaseClient.auth.signOut()}catch(error){console.error('logout',error)}
   cloudSession=null;
   userProfile=null;
   linkedPatientProfile=null;
   guardianLinks=[];
+  guardianCheers=[];
+  careNotes=[];
   isGuardianCodeRevealed=false;
-  state=normalizeState({...initial,patient:createEmptySurgeryPatient('사용자')});
-  try{localStorage.removeItem(KEY)}catch(_){}
+  state=normalizeState(initial);
   hidePendingApprovalGate();
-  render();
-  if(prevPhone){
-    const formatted=formatDisplayPhone(prevPhone);
-    if(formatted&&formatted!=='미등록')$('#authPhone').value=formatted;
-  }
-  $('#authPassword').value='';
-  setLoginRole(loginRole);
-  $('#authGate').classList.remove('hidden');
+  $('#authGate')?.classList.remove('hidden');
   setCloudStatus('offline','로그인 필요');
+  toast('로그아웃되었습니다.');
 }
+function exportRecoveryBackup(){recordBackup('manual-export');const payload={exportedAt:new Date().toISOString(),version:APP_VERSION,state:compact(state)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`recoveryon-backup-${dateInput(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('복구 백업 파일을 저장했습니다.')}
+async function requestNotificationPermission(){if(!('Notification' in window)){toast('이 브라우저는 알림 권한을 지원하지 않습니다.');return}const permission=await Notification.requestPermission();toast(permission==='granted'?'알림 권한을 허용했습니다.':'알림 권한이 허용되지 않았습니다.')}
+function maybeTriggerReminders(){if(isGuardianMode()||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date(),today=dateInput(now),hhmm=now.toTimeString().slice(0,5);if(state.notificationSettings.medications){for(const med of state.meds){if(med.notify&&!med.done&&med.time===hhmm){const key=`recoveryon-notified-${today}-med-${med.id}-${hhmm}`;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');new Notification('회복온 복약 알림',{body:`${med.name} 복약 시간(${med.time})입니다.`})}}}}if(state.notificationSettings.rehab){for(const r of state.rehab){if(!r.done&&r.time===hhmm){const key=`recoveryon-notified-${today}-rehab-${r.id}-${hhmm}`;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');new Notification('회복온 재활 알림',{body:`${r.title} (${r.time}) 진행 시간입니다.`})}}}}if(state.notificationSettings.visit!==false&&state.patient?.nextVisitDate){const diff=daysUntil(state.patient.nextVisitDate);if((diff===1||diff===0)&&hhmm>='09:00'){const key=`recoveryon-notified-${today}-visit-${diff}`;if(!localStorage.getItem(key)){localStorage.setItem(key,'1');const msg=diff===0?`오늘(${state.patient.nextVisitDate})은 외래 진료 D-Day입니다! 주간 회복 리포트를 지참하세요.`:`내일(${state.patient.nextVisitDate}) 외래 진료가 예정되어 있습니다.`;new Notification('회복온 외래 진료 알림',{body:msg})}}}}
 
-function exportRecoveryBackup(){recordBackup('manual-export');const payload={exportedAt:new Date().toISOString(),appVersion:APP_VERSION,userId:cloudSession?.user?.id||null,state:compact(state)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`recoveryon-backup-${dateInput(new Date())}.json`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('회복온 기록 백업 파일을 저장했습니다.')}
-async function requestNotificationPermission(){if(!('Notification'in window))return toast('이 브라우저는 알림을 지원하지 않습니다.');try{const permission=await Notification.requestPermission();toast(permission==='granted'?'알림을 허용했습니다.':'알림이 허용되지 않았습니다.')}catch(error){console.error('notification permission',error);toast('알림 권한을 요청하지 못했습니다.')}}
-const notifiedSlots=new Set();function checkScheduledNotifications(){
-  if(!('Notification'in window)||Notification.permission!=='granted')return;
-  const now=new Date(),key=dateInput(now),time=now.toTimeString().slice(0,5);
-  if(state.notificationSettings?.visit!==false&&state.patient?.nextVisitDate){
-    const vDiff=daysUntil(state.patient.nextVisitDate);
-    if(vDiff===1||vDiff===0){
-      const vSlot=`visit-${key}-d${vDiff}`;
-      if(!notifiedSlots.has(vSlot)){
-        const title=vDiff===0?'회복온 · 오늘 외래 진료일(D-Day)':'회복온 · 내일 외래 진료 예정(D-1)';
-        const body=vDiff===0
-          ?`오늘(${state.patient.nextVisitDate}) 외래 진료가 예정되어 있습니다. 주간 회복 리포트를 확인해 주세요.`
-          :`내일(${state.patient.nextVisitDate}) 외래 진료 전날입니다. 통증·상처·복약 기록을 점검해 주세요.`;
-        try{new Notification(title,{body})}catch(_){}
-        notifiedSlots.add(vSlot);
-      }
-    }
-  }
-  if(state.notificationSettings?.medications){
-    state.meds.forEach(m=>{
-      const slot=key+'-med-'+m.id+'-'+m.time;
-      if(m.notify&&m.time===time&&!notifiedSlots.has(slot)){
-        try{new Notification('회복온 복약 알림',{body:`${m.name} 복용 시간입니다. 복용 후 완료를 기록해 주세요.`})}catch(_){}
-        notifiedSlots.add(slot);
-      }
-    });
-  }
-  if(state.notificationSettings?.rehab&&!state.rehabHold?.active){
-    state.rehab.forEach(r=>{
-      const slot=key+'-rehab-'+r.id+'-'+r.time;
-      if(!r.done&&r.time===time&&!notifiedSlots.has(slot)){
-        try{new Notification('회복온 재활 운동 알림',{body:`${r.title} (${r.time}) 진행 시간입니다.`})}catch(_){}
-        notifiedSlots.add(slot);
-      }
-    });
-  }
-}
-setInterval(checkScheduledNotifications,30000);
-setTimeout(checkScheduledNotifications,2500);
-setInterval(()=>{if(!document.hidden&&$('#today')?.classList.contains('active'))renderTodayRecovery()},60000);
-function showPage(id){if(id!=='profile')isGuardianCodeRevealed=false;$$('.page').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');$$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('#main').scrollTop=0;render();if(id==='profile')renderProfile()}$$('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$$('[data-detail]').forEach(b=>b.onclick=()=>openDetail(b.dataset.detail));
+const PAIN_META={
+  0:{title:'통증 없음 (0점)',desc:'통증이 전혀 느껴지지 않는 편안한 상태입니다.',color:'#059669',bg:'#ecfdf5',border:'#a7f3d0'},
+  1:{title:'경미한 통증 (1~3점)',desc:'일상적인 움직임과 가벼운 보행이 가능한 수준입니다.',color:'#0d9488',bg:'#f0fdfa',border:'#99f6e4'},
+  2:{title:'중등도 통증 (4~6점)',desc:'움직임이나 체중 부하 시 불편함이 뚜렷해 휴식이 필요합니다.',color:'#d97706',bg:'#fffbeb',border:'#fde68a'},
+  3:{title:'심한 통증 · Red Flag (7~10점)',desc:'급성 통증 위험 신호 — 오늘 재활을 중단하고 주치의 상담이 필요합니다.',color:'#dc2626',bg:'#fef2f2',border:'#fecaca'}
+};
+const PAIN_QUALITIES=['욱신거림','찌르는 느낌','묵직함·뻐근함','당김·뻣뻣함','화끈거림','시큰거림'];
+const PAIN_TRIGGERS=['휴식·가만히 있을 때','보행·체중 부하 시','재활 운동 직후','계단 오르내릴 때','밤·수면 중'];
+let selectedPainQualities=new Set();
+let selectedPainTriggers=new Set();
 
-const PAIN_LEVEL_META=[
-  {max:0,title:'통증 없음 (0점)',desc:'통증이 전혀 느껴지지 않는 편안한 상태입니다.',color:'#059669',bg:'#ecfdf5',border:'#a7f3d0'},
-  {max:3,title:'경미한 통증 (1~3점)',desc:'일상적인 움직임과 가벼운 보행이 가능한 수준입니다.',color:'#0d9488',bg:'#f0fdfa',border:'#99f6e4'},
-  {max:6,title:'중등도 통증 (4~6점)',desc:'움직임이나 체중 부하 시 불편함이 뚜렷해 휴식이 필요합니다.',color:'#d97706',bg:'#fffbeb',border:'#fde68a'},
-  {max:10,title:'심한 통증 (7~10점)',desc:'휴식 중에도 통증이 강합니다. 냉찜질·안정 후 지속 시 진료를 권장합니다.',color:'#dc2626',bg:'#fef2f2',border:'#fecaca'}
-];
-const PAIN_QUALITIES=['욱신거림','찌릿함','뻐근함·당김','부기·열감','관절 뻣뻣함'];
-const PAIN_TRIGGERS=['가만히 있을 때','보행·체중 부하 시','계단 오르내릴 때','무릎 굽힐 때','재활 운동 후','수면 중'];
-let selectedPainQualities=new Set(),selectedPainTriggers=new Set();
-function painMetaFor(val){const n=Math.max(0,Math.min(10,Math.round(Number(val)||0)));return PAIN_LEVEL_META.find(m=>n<=m.max)||PAIN_LEVEL_META[1]}
-function setPainScore(val){
-  const n=Math.max(0,Math.min(10,Math.round(Number(val)||0)));
+function painMetaFor(v){const n=Math.max(0,Math.min(10,Math.round(Number(v)||0)));if(n===0)return PAIN_META[0];if(n<=3)return PAIN_META[1];if(n<=6)return PAIN_META[2];return PAIN_META[3]}
+function setPainScore(raw){
+  const n=Math.max(0,Math.min(10,Math.round(Number(raw)||0)));
+  const slider=$('#pain');if(slider)slider.value=String(n);
+  const valEl=$('#painValue');if(valEl)valEl.textContent=String(n);
   const meta=painMetaFor(n);
-  if($('#pain'))$('#pain').value=n;
-  if($('#painValue'))$('#painValue').textContent=n;
-  if($('#painLevelTitle'))$('#painLevelTitle').textContent=meta.title;
-  if($('#painLevelDesc'))$('#painLevelDesc').textContent=meta.desc;
   const card=$('#painCard');
   if(card){card.style.setProperty('--pain-color',meta.color);card.style.setProperty('--pain-bg',meta.bg);card.style.setProperty('--pain-border',meta.border)}
-  $$('#painScaleGrid .pain-num-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.score)===n));
+  const tEl=$('#painLevelTitle');if(tEl)tEl.textContent=meta.title;
+  const dEl=$('#painLevelDesc');if(dEl)dEl.textContent=meta.desc;
+  $$('#painScaleGrid .pain-num-btn').forEach(btn=>btn.classList.toggle('active',Number(btn.dataset.painNum)===n));
+  const rf=$('#clinicalRedFlagAlert');if(rf)rf.classList.toggle('active',n>=7);
 }
-function initPainAssessmentUI(){
+function renderPainEnhancements(){
   const grid=$('#painScaleGrid');
   if(grid&&!grid.children.length){
-    grid.innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="pain-num-btn" data-score="${i}">${i}</button>`).join('');
-    $$('#painScaleGrid .pain-num-btn').forEach(b=>b.onclick=()=>setPainScore(Number(b.dataset.score)));
+    grid.innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="pain-num-btn" data-pain-num="${i}">${i}</button>`).join('');
+    grid.addEventListener('click',e=>{const b=e.target.closest('[data-pain-num]');if(b)setPainScore(b.dataset.painNum)});
   }
   const qBox=$('#painQualityChips');
   if(qBox&&!qBox.children.length){
-    qBox.innerHTML=PAIN_QUALITIES.map(label=>`<button type="button" class="chip-btn" data-pqual="${esc(label)}">${esc(label)}</button>`).join('');
-    $$('[data-pqual]').forEach(b=>b.onclick=()=>{const k=b.dataset.pqual;if(selectedPainQualities.has(k)){selectedPainQualities.delete(k);b.classList.remove('selected')}else{selectedPainQualities.add(k);b.classList.add('selected')}updatePainChipsToggleLabel()});
+    qBox.innerHTML=PAIN_QUALITIES.map(q=>`<button type="button" class="chip-btn" data-pain-q="${esc(q)}">${esc(q)}</button>`).join('');
+    qBox.addEventListener('click',e=>{const b=e.target.closest('[data-pain-q]');if(!b)return;const k=b.dataset.painQ;if(selectedPainQualities.has(k)){selectedPainQualities.delete(k);b.classList.remove('selected')}else{selectedPainQualities.add(k);b.classList.add('selected')}updatePainChipsToggleLabel()});
   }
   const tBox=$('#painTriggerChips');
   if(tBox&&!tBox.children.length){
-    tBox.innerHTML=PAIN_TRIGGERS.map(label=>`<button type="button" class="chip-btn" data-ptrig="${esc(label)}">${esc(label)}</button>`).join('');
-    $$('[data-ptrig]').forEach(b=>b.onclick=()=>{const k=b.dataset.ptrig;if(selectedPainTriggers.has(k)){selectedPainTriggers.delete(k);b.classList.remove('selected')}else{selectedPainTriggers.add(k);b.classList.add('selected')}updatePainChipsToggleLabel()});
+    tBox.innerHTML=PAIN_TRIGGERS.map(t=>`<button type="button" class="chip-btn" data-pain-t="${esc(t)}">${esc(t)}</button>`).join('');
+    tBox.addEventListener('click',e=>{const b=e.target.closest('[data-pain-t]');if(!b)return;const k=b.dataset.painT;if(selectedPainTriggers.has(k)){selectedPainTriggers.delete(k);b.classList.remove('selected')}else{selectedPainTriggers.add(k);b.classList.add('selected')}updatePainChipsToggleLabel()});
   }
-  const updatePainChipsToggleLabel=()=>{
-    const lbl=$('#togglePainChipsLabel'),chev=$('#togglePainChipsChev'),wrap=$('#painChipsWrap'),btn=$('#togglePainChipsBtn');
-    if(!lbl||!wrap)return;
-    const isOpen=!wrap.classList.contains('hidden');
-    const selCount=selectedPainQualities.size+selectedPainTriggers.size;
-    const countSuffix=selCount>0?` (${selCount}개)`:'';
-    lbl.textContent=isOpen?`− 통증 양상·상황 접기${countSuffix}`:`+ 통증 양상·상황 선택${countSuffix}`;
-    if(chev)chev.textContent=isOpen?'▴':'▾';
-    if(btn)btn.setAttribute('aria-expanded',String(isOpen));
-  };
-  window.updatePainChipsToggleLabel=updatePainChipsToggleLabel;
-  const toggleChipsBtn=$('#togglePainChipsBtn'),chipsWrap=$('#painChipsWrap');
-  if(toggleChipsBtn&&chipsWrap){
-    toggleChipsBtn.onclick=()=>{chipsWrap.classList.toggle('hidden');updatePainChipsToggleLabel()};
+  const toggleBtn=$('#togglePainMemo'),memoBox=$('#painMemoBox');
+  if(toggleBtn&&memoBox&&!toggleBtn.dataset.bound){
+    toggleBtn.dataset.bound='1';
+    toggleBtn.onclick=()=>{const open=memoBox.classList.toggle('hidden');toggleBtn.textContent=open?'+ 추가 메모 입력하기 (선택)':'− 추가 메모 접기';if(!open)$('#painNote')?.focus()};
   }
-  const toggleMemo=$('#togglePainMemo'),memoBox=$('#painMemoBox');
-  if(toggleMemo&&memoBox){
-    toggleMemo.onclick=()=>{const open=memoBox.classList.toggle('hidden');toggleMemo.textContent=open?'+ 추가 메모 입력하기 (선택)':'− 추가 메모 접기';if(!open)setTimeout(()=>$('#painNote')?.focus(),40)};
+  const chipsToggle=$('#togglePainChipsBtn'),chipsWrap=$('#painChipsWrap');
+  if(chipsToggle&&chipsWrap&&!chipsToggle.dataset.bound){
+    chipsToggle.dataset.bound='1';
+    chipsToggle.onclick=()=>{const hidden=chipsWrap.classList.toggle('hidden');chipsToggle.setAttribute('aria-expanded',String(!hidden));const chev=$('#togglePainChipsChev');if(chev)chev.textContent=hidden?'▾':'▴';updatePainChipsToggleLabel()};
   }
-  setPainScore(Number($('#pain')?.value||3));
 }
-initPainAssessmentUI();
+function updatePainChipsToggleLabel(){
+  const lbl=$('#togglePainChipsLabel'),wrap=$('#painChipsWrap');if(!lbl||!wrap)return;
+  const cnt=selectedPainQualities.size+selectedPainTriggers.size;
+  const open=!wrap.classList.contains('hidden');
+  lbl.textContent=open?(cnt?`− 통증 양상·상황 접기 (${cnt}개 선택)`:'− 통증 양상·상황 접기'):(cnt?`+ 통증 양상·상황 (${cnt}개 선택됨)`:'+ 통증 양상·상황 선택');
+}
+
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#detail').classList.add('hidden')}
+$$('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$$('.menu').forEach(m=>m.onclick=()=>openDetail(m.dataset.detail));
+$('#back').onclick=()=>{$('#detail').classList.add('hidden');editingId=null;pending=[]};
 $('#pain').oninput=e=>setPainScore(e.target.value);
-$('#painNote').oninput=e=>$('#painNoteCount').textContent=e.target.value.length+'/500';
-function activateRedFlagRehabHold(score){
-  if(isGuardianMode())return;
-  const nowIso=new Date().toISOString();
-  commit(()=>{
-    state.rehabHold={active:true,score,triggeredAt:nowIso,reason:`NRS ${score}점 급성 통증 감지`};
-    const hasRecent=(state.symptoms||[]).some(s=>s.type==='급성 통증 경고 (Red Flag)'&&s.at&&(Date.now()-new Date(s.at).getTime())<300000);
-    if(!hasRecent){
-      state.symptoms.unshift({id:Date.now(),type:'급성 통증 경고 (Red Flag)',severity:score,note:`NRS ${score}점 입력으로 오늘 재활 운동 자동 보류 · 주치의 상담 권고`,at:nowIso});
-    }
-  });
-}
-$('#ackRedFlagBtn')?.addEventListener('click',()=>{
-  const score=Number($('#pain')?.value||7);
-  activateRedFlagRehabHold(score);
-  $('#clinicalRedFlagAlert')?.classList.remove('active');
-  toast('안전 가드레일에 따라 오늘 재활 운동을 보류했습니다. 주치의 상담을 권장합니다.');
-});
+$('#painNote').oninput=e=>{$('#painNoteCount').textContent=e.target.value.length+'/500'};
 $('#painSave').onclick=()=>{
-  if(isGuardianMode())return toast('보호자 열람 모드에서는 통증 기록을 저장할 수 없습니다.');
-  const button=$('#painSave');if(button.disabled)return;
-  const val=Number($('#pain').value);
-  const rawNote=$('#painNote').value.trim();
+  if(isGuardianMode()){toast('보호자 열람 모드에서는 통증 기록을 저장할 수 없습니다.');return}
+  const btn=$('#painSave');if(btn.disabled)return;
+  const v=Number($('#pain').value);
+  const note=($('#painNote').value||'').trim().slice(0,500);
   const qualities=[...selectedPainQualities];
   const triggers=[...selectedPainTriggers];
   const medRelieved=Boolean($('#painMedRelieved')?.checked);
-  const tagParts=[];
-  if(qualities.length)tagParts.push('양상: '+qualities.join(', '));
-  if(triggers.length)tagParts.push('상황: '+triggers.join(', '));
-  if(medRelieved)tagParts.push('진통제 복용 후 완화');
-  const combinedNote=[tagParts.length?`[${tagParts.join(' / ')}]`:'',rawNote].filter(Boolean).join('\n');
-  flashButton(button,'loading','저장 중');
-  try{
-    const ok=commit(()=>state.pain.push({id:Date.now(),value:val,qualities,triggers,medRelieved,note:combinedNote,at:new Date().toISOString()}),'통증 평가 기록을 저장했습니다.');
-    if(ok===false)throw new Error('RENDER_FAILED');
-    selectedPainQualities.clear();selectedPainTriggers.clear();
-    $$('#painQualityChips .chip-btn, #painTriggerChips .chip-btn').forEach(b=>b.classList.remove('selected'));if(typeof window.updatePainChipsToggleLabel==='function')window.updatePainChipsToggleLabel();
-    if($('#painMedRelieved'))$('#painMedRelieved').checked=false;
-    $('#painNote').value='';$('#painNoteCount').textContent='0/500';
-    const redFlagBox=$('#clinicalRedFlagAlert');
-    if(redFlagBox){
-      if(val>=7){
-        activateRedFlagRehabHold(val);
-        redFlagBox.classList.add('active');
-        setTimeout(()=>redFlagBox.scrollIntoView({behavior:'smooth',block:'center'}),120);
-      }else{
-        redFlagBox.classList.remove('active');
-      }
+  flashButton(btn,'loading','저장 중');
+  if(commit(()=>{
+    state.pain.push({id:Date.now(),value:v,qualities,triggers,medRelieved,note,at:new Date().toISOString()});
+    if(v>=7){
+      state.rehabHold={active:true,score:v,at:new Date().toISOString()};
     }
-    flashButton(button,'success','저장 완료',900);
-  }catch(error){console.error('pain save',error);flashButton(button,'error','다시 시도',1400)}
+  },v>=7?'중증 통증(NRS '+v+'점)이 기록되어 오늘 재활 운동이 자동 보류되었습니다.':'통증 평가 기록을 저장했습니다.')){
+    selectedPainQualities.clear();
+    selectedPainTriggers.clear();
+    $$('#painQualityChips .chip-btn, #painTriggerChips .chip-btn').forEach(c=>c.classList.remove('selected'));
+    if($('#painMedRelieved'))$('#painMedRelieved').checked=false;
+    if($('#painChipsWrap'))$('#painChipsWrap').classList.add('hidden');
+    if($('#togglePainChipsBtn'))$('#togglePainChipsBtn').setAttribute('aria-expanded','false');
+    if($('#togglePainChipsChev'))$('#togglePainChipsChev').textContent='▾';
+    updatePainChipsToggleLabel();
+    $('#painNote').value='';
+    $('#painNoteCount').textContent='0/500';
+    if($('#painMemoBox'))$('#painMemoBox').classList.add('hidden');
+    if($('#togglePainMemo'))$('#togglePainMemo').textContent='+ 추가 메모 입력하기 (선택)';
+    flashButton(btn,'success','저장 완료');
+  }else flashButton(btn,'error','다시 시도');
 };
 
-function openDetail(type){$('#detail').classList.remove('hidden');$('#detailTitle').textContent={wound:'상처 기록 달력',timeline:'상처 사진 타임라인 · 비교',trend:'회복 추이',weekly:'주간 회복 리포트',summary:'진료 요약',symptom:'증상 기록',pain:'통증 기록'}[type]||'상세';if(type==='wound')woundView();if(type==='timeline')timelineView();if(type==='trend')trendView(7);if(type==='weekly')weeklyReportView();if(type==='summary')summary();if(type==='symptom')symptomView();if(type==='pain'){$('#detailBody').innerHTML=`<div class="card"><h2>통증 자가 평가 이력 (${state.pain.length}건)</h2>${state.pain.length?state.pain.slice().reverse().map(p=>{const meta=painMetaFor(p.value);const tags=[...(p.qualities||[]),...(p.triggers||[]),...(p.medRelieved?['진통제 복용 후 완화']:[])];return `<div class="row"><div class="between"><span class="badge" style="background:${meta.bg};color:${meta.color};border:1px solid ${meta.border}">${p.value}/10 · ${esc(meta.title.split(' (')[0])}</span><small class="muted">${new Date(p.at).toLocaleString('ko-KR')}</small></div>${tags.length?`<div style="margin-top:6px">${tags.map(t=>`<span class="pain-tag-pill">${esc(t)}</span>`).join('')}</div>`:''}${p.note?`<p style="white-space:pre-wrap;margin:8px 0 0;font-size:13px">${esc(p.note)}</p>`:'<p class="muted" style="margin:6px 0 0">추가 메모 없음</p>'}</div>`}).join(''):'<div class="empty">저장된 통증 기록이 없습니다.</div>'}</div>`}}$('#back').onclick=()=>{$('#detail').classList.add('hidden');pending=[];editingId=null;render()};
+function dateInput(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function sameDay(a,b){return dateInput(a)===dateInput(b)}
+function recordDateOf(r){return r.recordDate||dateInput(new Date(r.savedDate))}
+function woundsFor(d){return state.wounds.filter(r=>recordDateOf(r)===dateInput(d))}
 
-function woundView(){
-  editingId=null;pending=[];calendarMonth=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
-  const formHtml=isGuardianMode()
-    ?`<div class="card"><div class="warn">보호자 열람 모드에서는 상처 사진과 메모를 날짜별로 확인할 수 있습니다.</div></div>`
-    :`<div class="card"><div class="warn">사진과 메모는 날짜별 기록용이며 자동 진단에 사용하지 않습니다.</div><label>기록 날짜<input id="rDate" type="date" value="${dateInput(new Date())}"></label><label>사진 추가<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div id="pending" class="photos"></div><label>상처 상태 메모<textarea id="note" maxlength="500"></textarea></label><div id="chars" class="muted" style="text-align:right">0/500</div><div class="actions"><button id="cancel" class="btn secondary hidden">수정 취소</button><button id="saveW" class="btn primary">기록 저장</button><button id="retryW" class="btn secondary hidden">저장 재시도</button></div></div>`;
-  $('#detailBody').innerHTML=`${formHtml}<div class="card"><div class="between"><b>날짜별 기록 달력</b><div style="display:flex;gap:6px"><button id="openTimelineFromWound" type="button" class="btn secondary">타임라인·비교</button><button id="thisMonth" type="button" class="btn secondary">이번 달</button></div></div><div class="between" style="margin-top:9px"><button id="prev" class="btn secondary">‹</button><b id="month"></b><button id="next" class="btn secondary">›</button></div><div id="cal" class="calendar"></div><div id="dateLabel" class="muted" style="margin-top:10px"></div><div id="dayList"></div></div>`;
-
-  const note=$('#note'),rDate=$('#rDate'),input=$('#files');
-  function resetDraft(nextDate){selectedDate=new Date(nextDate||new Date());pending.length=0;editingId=null;if(note)note.value='';if(input)input.value='';if(rDate)rDate.value=dateInput(selectedDate);if($('#chars'))$('#chars').textContent='0/500';$('#cancel')?.classList.add('hidden');if($('#saveW'))$('#saveW').textContent='기록 저장';renderPending()}
-  if(note)note.oninput=()=>$('#chars').textContent=note.value.length+'/500';
-  if(rDate)rDate.onchange=()=>{if(!rDate.value)return;resetDraft(new Date(rDate.value+'T12:00:00'));renderCal()};
-  if(input)input.onchange=async e=>{const files=[...e.target.files],valid=files.filter(f=>['image/jpeg','image/png','image/webp'].includes(f.type)&&f.size<=8*1024*1024).slice(0,5-pending.length);if(valid.length!==files.length)toast('JPEG, PNG, WEBP만 가능하며 최대 5장·사진당 8MB입니다.');for(const f of valid){const src=await readFile(f);pending.push({id:Date.now()+Math.random(),name:f.name,size:Math.round(f.size/1024)+'KB',src})}e.target.value='';renderPending()};
-  function renderPending(){if(!$('#pending'))return;$('#pending').innerHTML=pending.map((p,i)=>`<div class="photo"><img src="${p.src}" alt="사진 미리보기"><div class="photofoot"><span>${esc(p.name)} · ${p.size}</span><button class="btn danger" data-rp="${i}">삭제</button></div></div>`).join('');$$('[data-rp]').forEach(b=>b.onclick=()=>{pending.splice(Number(b.dataset.rp),1);renderPending()})}
-  function clearForm(){resetDraft(new Date())}$('#cancel')?.addEventListener('click',clearForm);
-  async function submitWound(payload){const saveButton=$('#saveW'),retryButton=$('#retryW');if(!saveButton||saveButton.disabled)return;saveButton.disabled=true;saveButton.textContent='클라우드 저장 중...';retryButton.classList.add('hidden');setCloudStatus('busy','저장 중');try{await cloudSaveWound(payload.id,payload.dateValue,payload.note,payload.images);lastFailedWoundSave=null;const d=new Date(payload.dateValue+'T12:00:00');flashButton(saveButton,'success','저장 완료',500);resetDraft(d);woundView();toast(payload.wasEditing?'기록을 수정했습니다.':'기록을 저장했습니다.')}catch(error){console.error(error);lastFailedWoundSave=payload;saveButton.disabled=false;saveButton.textContent=payload.wasEditing?'수정 내용 저장':'기록 저장';retryButton.classList.remove('hidden');if(error.message==='OFFLINE'){setOffline();toast('오프라인입니다. 입력 내용은 유지됩니다.')}else{setCloudStatus('error','저장 실패');toast('저장에 실패했습니다. 입력 내용은 유지됩니다.')}}}
-  $('#saveW')?.addEventListener('click',()=>{const n=note.value.trim(),dateValue=rDate.value;if(!dateValue)return toast('날짜를 선택해 주세요.');if(!n&&!pending.length)return toast('사진 또는 메모를 입력해 주세요.');submitWound({id:editingId,dateValue,note:n,images:pending.map(x=>({...x})),wasEditing:Boolean(editingId)})});
-  $('#retryW')?.addEventListener('click',()=>{if(lastFailedWoundSave)submitWound(lastFailedWoundSave)});
-  function edit(id){if(isGuardianMode())return;const w=state.wounds.find(x=>x.id===id);editingId=id;pending=w.images.map(x=>({...x}));note.value=w.note;rDate.value=w.recordDate||dateInput(new Date(w.savedDate));$('#chars').textContent=note.value.length+'/500';$('#cancel').classList.remove('hidden');$('#saveW').textContent='수정 내용 저장';renderPending();$('#detailBody').scrollTop=0}
-  function card(w){return `<div class="row"><div class="between"><div><b>${w.savedAt}</b><div class="muted">사진 ${w.photoCount}장${w.updatedAt?' · 수정됨':''}</div></div>${!isGuardianMode()?`<div><button class="btn secondary" data-edit="${w.id}">수정</button> <button class="btn danger" data-del="${w.id}">삭제</button></div>`:''}</div>${w.images.length?`<div class="photos">${w.images.map(i=>`<div class="photo">${renderPhotoImg(i.src,'상처 사진')}</div>`).join('')}</div>`:''}<p style="white-space:pre-wrap">${esc(w.note||'메모 없음')}</p></div>`}
-  function bind(){$$('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));$$('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('기록을 삭제할까요?'))return;try{await cloudDeleteWound(b.dataset.del);woundView();toast('삭제했습니다.')}catch(error){console.error(error);toast('클라우드 삭제에 실패했습니다.')}})}
-  function same(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
-  function renderCal(){$('#month').textContent=`${calendarMonth.getFullYear()}년 ${calendarMonth.getMonth()+1}월`;const heads=['일','월','화','수','목','금','토'];let h=heads.map(x=>`<div class="muted" style="text-align:center;font-weight:800">${x}</div>`).join('');const first=calendarMonth.getDay(),last=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,0).getDate();for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=last;d++){const date=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),d),n=state.wounds.filter(w=>(w.recordDate||dateInput(new Date(w.savedDate)))===dateInput(date)).length;h+=`<button class="day ${same(date,selectedDate)?'active':''}" data-day="${d}">${d}${n?`<small>${n}건</small>`:''}</button>`}$('#cal').innerHTML=h;$$('[data-day]').forEach(b=>b.onclick=()=>{const nextDate=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),Number(b.dataset.day));resetDraft(nextDate);renderCal()});const selectedKey=dateInput(selectedDate);const vals=state.wounds.filter(w=>(w.recordDate||dateInput(new Date(w.savedDate)))===selectedKey);$('#dateLabel').textContent=selectedDate.toLocaleDateString('ko-KR')+'에 저장된 기록 '+vals.length+'건';$('#dayList').innerHTML=vals.length?vals.map(card).join(''):'<div class="empty" style="margin-top:8px">이 날짜의 기록이 없습니다.</div>';bind()}
-  $('#prev').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCal()};
-  $('#next').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCal()};
-  $('#thisMonth').onclick=()=>{const today=new Date();calendarMonth=new Date(today.getFullYear(),today.getMonth(),1);resetDraft(today);renderCal()};
-  $('#openTimelineFromWound').onclick=()=>openDetail('timeline');
-  renderPending();renderCal();
+function openDetail(type){
+  $('#detail').classList.remove('hidden');const b=$('#detailBody');const guardian=isGuardianMode();
+  if(type==='wound'){
+    $('#detailTitle').textContent=guardian?'환자 상처 기록 달력':'상처 기록 달력';
+    b.innerHTML=`
+      <div class="card">
+        <div class="between">
+          <button id="prevMonth" class="btn secondary" style="min-height:38px;padding:6px 12px">‹ 이전 달</button>
+          <b id="monthLabel"></b>
+          <button id="nextMonth" class="btn secondary" style="min-height:38px;padding:6px 12px">다음 달 ›</button>
+        </div>
+        <div id="calendarGrid" class="calendar"></div>
+      </div>
+      ${!guardian?`
+      <div class="card">
+        <div class="between"><h2 id="formTitle">선택 날짜 기록 추가</h2><span class="badge" id="selectedDateBadge"></span></div>
+        <label>기록 날짜<input id="woundDate" type="date"></label>
+        <label>상처 상태 사진<input id="woundFile" type="file" accept="image/*" multiple></label>
+        <div id="preview" class="photos"></div>
+        <label>상태 메모<textarea id="woundNote" placeholder="발적, 부기, 열감, 삼출물, 통증 변화 등 관찰 내용"></textarea></label>
+        <div class="actions"><button id="cancelEdit" class="btn secondary hidden">수정 취소</button><button id="saveWound" class="btn primary" style="grid-column:1/-1">기록 저장</button></div>
+        <div id="woundSaveStatus" class="muted" style="margin-top:8px"></div>
+      </div>`:`
+      <div class="card" style="padding:13px 15px;background:#f4f9f8;border:1px solid #d5ebe7">
+        <div class="between"><strong style="font-size:13.5px;color:#0f766e">선택 날짜 상처 기록 열람</strong><span class="badge" id="selectedDateBadge"></span></div>
+        <p class="muted" style="margin:4px 0 0">달력에서 날짜를 선택하면 환자분이 촬영한 상처 사진과 상태 메모를 확인할 수 있습니다.</p>
+      </div>`}
+      <div class="card"><div class="between"><h2 id="dayTitle">선택 날짜의 기록</h2><span class="badge" id="dayCount">0건</span></div><div id="dayRecords"></div></div>
+    `;
+    if(!guardian){
+      $('#woundFile').onchange=e=>addFiles([...e.target.files]);
+      $('#saveWound').onclick=saveWound;
+      $('#cancelEdit').onclick=resetWoundForm;
+    }
+    $('#prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()};
+    $('#nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()};
+    selectDate(selectedDate);
+  }
+  else if(type==='trend'){renderTrendDetail(b)}
+  else if(type==='weekly'){renderWeeklyReportDetail(b)}
+  else if(type==='pain'){$('#detailTitle').textContent=guardian?'환자 통증 평가 이력':'통증 평가 이력';b.innerHTML=`<div class="card"><h2>통증 기록 (${state.pain.length}건)</h2>${state.pain.length?[...state.pain].reverse().map(p=>{const tags=[...(p.qualities||[]),...(p.triggers||[])];const dt=p.at?new Date(p.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';return `<div class="row"><div class="between"><b>통증 강도 ${p.value}/10</b><span class="muted">${esc(dt)}</span></div>${p.medRelieved?'<div style="margin-top:4px"><span class="pain-tag-pill">💊 진통제 복용 후 완화</span></div>':''}${tags.length?`<div>${tags.map(t=>`<span class="pain-tag-pill">${esc(t)}</span>`).join('')}</div>`:''}${p.note?`<div class="muted" style="margin-top:6px">${esc(p.note)}</div>`:''}</div>`}).join(''):'<div class="empty">아직 통증 평가 기록이 없습니다.</div>'}</div>`}
+  else if(type==='symptom'){$('#detailTitle').textContent=guardian?'환자 증상 기록':'증상 기록';b.innerHTML=`${!guardian?`<div class="card"><label>증상 유형<select id="symType"><option>통증 변화</option><option>부기/열감</option><option>발적/삼출물</option><option>어지러움</option></select></label><label>증상 강도 (1~10)<input id="symSev" type="number" min="1" max="10" value="4"></label><label>증상 메모<textarea id="symNote" placeholder="발생 시각과 상황을 기록하세요."></textarea></label><button id="symSave" class="btn primary" style="width:100%;margin-top:12px">증상 기록 저장</button></div>`:''}<div class="card"><h2>최근 증상 기록</h2>${(state.symptoms||[]).length?state.symptoms.slice().reverse().map(s=>`<div class="row"><div class="between"><b>${esc(s.type)} (${s.severity}/10)</b><span class="muted">${s.at?new Date(s.at).toLocaleDateString('ko-KR'):''}</span></div><div class="muted" style="margin-top:4px">${esc(s.note||'메모 없음')}</div></div>`).join(''):'<div class="empty">기록된 증상이 없습니다.</div>'}</div>`;if(!guardian)$('#symSave').onclick=()=>{const btn=$('#symSave');if(btn.disabled)return;flashButton(btn,'loading','저장 중');if(commit(()=>{state.symptoms.push({id:Date.now(),type:$('#symType').value,severity:Number($('#symSev').value),note:$('#symNote').value,at:new Date().toISOString()})},'증상을 기록했습니다.')){flashButton(btn,'success','저장 완료');setTimeout(()=>openDetail('symptom'),400)}else flashButton(btn,'error','다시 시도')}}
 }
 
-function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(f)})}
-function dateInput(v){const d=new Date(v),o=d.getTimezoneOffset();return new Date(d.getTime()-o*60000).toISOString().slice(0,10)}
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderPhotoImg(src,alt){if(!src)return `<div class="img-fallback">사진을 불러올 수 없습니다<br><small>동기화(↻) 후 확인해 주세요</small></div>`;return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML='<div class=\\'img-fallback\\'>사진을 불러올 수 없습니다<br><small>동기화(↻) 후 확인해 주세요</small></div>'">`}
-function validPainRecords(days){const cutoff=Date.now()-days*86400000;return(state.pain||[]).filter(p=>{if(!p||typeof p.value!=='number'||!Number.isFinite(p.value)||p.value<0||p.value>10)return false;const t=new Date(p.at).getTime();return !Number.isNaN(t)&&t>=cutoff}).sort((a,b)=>new Date(a.at)-new Date(b.at))}
-function trendView(days=7){const records=validPainRecords(days);const count=records.length;const avg=count?(records.reduce((s,x)=>s+x.value,0)/count).toFixed(1):'-';const latest=count?`${records.at(-1).value}/10`:'-';const rc=state.rehab.filter(x=>x.done).length;const rTotal=state.rehab.length;const rPct=rTotal?Math.round(rc/rTotal*100):0;let chartHtml='';if(!count){chartHtml=`<div class="empty" style="margin-top:8px">최근 ${days}일 동안 유효한 통증 기록(0~10점)이 없습니다.<br>오늘 화면에서 통증 점수를 기록하면 변화 그래프가 표시됩니다.</div>`}else{const W=320,H=165,padL=28,padR=16,padT=18,padB=28,plotW=W-padL-padR,plotH=H-padT-padB;const pts=records.map((item,idx)=>{const x=count===1?padL+plotW/2:padL+(idx/(count-1))*plotW;const y=padT+plotH-(item.value/10)*plotH;return{x:Math.round(x*10)/10,y:Math.round(y*10)/10,val:item.value,label:new Date(item.at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}});const poly=pts.map(p=>`${p.x},${p.y}`).join(' ');const area=`${pts[0].x},${padT+plotH} ${poly} ${pts.at(-1).x},${padT+plotH}`;const rfCount=records.filter(r=>r.value>=7).length;const rfY=Math.round((padT+plotH-(7/10)*plotH)*10)/10;const gridLines=[0,5,10].map(v=>{const gy=Math.round((padT+plotH-(v/10)*plotH)*10)/10;return `<line x1="${padL}" y1="${gy}" x2="${W-padR}" y2="${gy}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="${padL-6}" y="${gy+4}" text-anchor="end" font-size="10" fill="#64748b">${v}</text>`}).join('')+`<line x1="${padL}" y1="${rfY}" x2="${W-padR}" y2="${rfY}" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${padL-6}" y="${rfY+4}" text-anchor="end" font-size="10" font-weight="800" fill="#dc2626">7</text><text x="${W-padR}" y="${rfY-4}" text-anchor="end" font-size="9.5" font-weight="800" fill="#dc2626">Red Flag 기준 (7점)</text>`;const dots=pts.map(p=>{const isRf=p.val>=7;return `<circle cx="${p.x}" cy="${p.y}" r="${isRf?5.2:4.2}" fill="${isRf?'#dc2626':'#0f766e'}" stroke="#fff" stroke-width="1.5"/>${count<=12?`<text x="${p.x}" y="${Math.max(11,p.y-8)}" text-anchor="middle" font-size="10" font-weight="800" fill="${isRf?'#b91c1c':'#0f172a'}">${p.val}</text>`:''}`}).join('');const startLbl=pts[0].label,endLbl=pts.at(-1).label;chartHtml=`<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 ${days}일 통증 변화 그래프">${gridLines}${count>1?`<polygon points="${area}" fill="rgba(15,118,110,0.12)"/><polyline fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>`:''}${dots}<text x="${padL}" y="${H-6}" font-size="10" fill="#64748b">${esc(startLbl)}</text>${count>1?`<text x="${W-padR}" y="${H-6}" text-anchor="end" font-size="10" fill="#64748b">${esc(endLbl)}</text>`:''}</svg><div style="margin-top:6px;font-size:11.5px;font-weight:700;color:${rfCount?'#b91c1c':'#0f766e'}">${rfCount?`🚨 최근 ${days}일 동안 Red Flag(7점 이상) 급성 통증이 ${rfCount}회 감지되었습니다.`:`✓ 최근 ${days}일 동안 Red Flag(7점 이상) 급성 통증 기록이 없습니다.`}</div></div>`}const rehabRows=state.rehab.map(r=>`<div class="settings-row"><div><strong>${esc(r.title)}</strong><small>${esc(r.time)}</small></div><span class="status-pill ${r.done?'done':'active'}">${r.done?'완료':'진행 중'}</span></div>`).join('');$('#detailBody').innerHTML=`<div class="card"><div class="between"><h2>통증 변화 추이</h2><span class="badge">최근 ${days}일</span></div><div class="period-tabs" style="margin-top:10px"><button type="button" class="btn ${days===7?'active':'secondary'}" data-trend-days="7">최근 7일</button><button type="button" class="btn ${days===30?'active':'secondary'}" data-trend-days="30">최근 30일</button></div><div class="stat-grid"><div class="stat-box"><small>기록 횟수</small><b>${count}회</b></div><div class="stat-box"><small>평균 통증</small><b>${avg}${count?'/10':''}</b></div><div class="stat-box"><small>최근 통증</small><b>${latest}</b></div></div>${chartHtml}<p class="muted" style="margin-top:10px">저장된 통증 기록을 기준으로 표시됩니다. 회복 경과를 참고하기 위한 개인 기록이며 의료 진단을 대신하지 않습니다.</p></div><div class="card"><div class="between"><h2>현재 재활 진행률</h2><b>${rc}/${rTotal} (${rPct}%)</b></div><div class="progress-track"><div class="progress-fill" style="width:${rPct}%"></div></div>${rehabRows}<p class="muted" style="margin-top:8px">현재 설정된 오늘 재활 항목의 완료 상태를 반영합니다.</p></div>`;$$('[data-trend-days]').forEach(b=>b.onclick=()=>trendView(Number(b.dataset.trendDays)))}
-function woundSurgeryDayBadge(recordDate){const sDate=state.patient?.surgeryDate;if(!sDate||!recordDate)return '';const diff=daysBetween(sDate,recordDate);return diff!==null?`<span class="badge">수술 후 D+${diff}</span>`:''}
-function timelineView(beforeId=null,afterId=null){const sortedAsc=[...(state.wounds||[])].sort((a,b)=>new Date((a.recordDate||dateInput(a.savedDate))+'T12:00:00')-new Date((b.recordDate||dateInput(b.savedDate))+'T12:00:00'));const sortedDesc=[...sortedAsc].reverse();const photoRecords=sortedAsc.filter(w=>Array.isArray(w.images)&&w.images.length>0);let compareHtml='';if(photoRecords.length>=2){const bRec=photoRecords.find(x=>String(x.id)===String(beforeId))||photoRecords[0];const aRec=photoRecords.find(x=>String(x.id)===String(afterId))||photoRecords.at(-1);const bDate=bRec.recordDate||dateInput(bRec.savedDate);const aDate=aRec.recordDate||dateInput(aRec.savedDate);const gap=daysBetween(bDate,aDate);const optionsFor=selId=>photoRecords.map(r=>{const d=r.recordDate||dateInput(r.savedDate);return `<option value="${esc(r.id)}" ${String(r.id)===String(selId)?'selected':''}>${esc(d)} (${r.images.length}장)</option>`}).join('');compareHtml=`<div class="grid" style="margin-top:8px"><div><small class="muted"><b>이전 기록</b></small><select id="compareBefore">${optionsFor(bRec.id)}</select></div><div><small class="muted"><b>최근 기록</b></small><select id="compareAfter">${optionsFor(aRec.id)}</select></div></div><div class="compare-diff">${bDate===aDate?'같은 날짜의 기록을 비교 중입니다':`기준일 대비 ${gap}일 경과 (${esc(bDate)} → ${esc(aDate)})`}</div><div class="compare-grid"><div class="compare-card"><div class="between"><span class="status-pill done">이전</span>${woundSurgeryDayBadge(bDate)}</div>${renderPhotoImg(bRec.images[0].src,'이전 상처 사진')}<b style="font-size:12px">${esc(bDate)}</b><p class="muted" style="margin:4px 0 0">${esc(bRec.note||'메모 없음')}</p></div><div class="compare-card"><div class="between"><span class="status-pill active">최근</span>${woundSurgeryDayBadge(aDate)}</div>${renderPhotoImg(aRec.images[0].src,'최근 상처 사진')}<b style="font-size:12px">${esc(aDate)}</b><p class="muted" style="margin:4px 0 0">${esc(aRec.note||'메모 없음')}</p></div></div>`}else{compareHtml=`<div class="empty" style="margin-top:8px">사진이 포함된 상처 기록이 2건 이상 있으면 이전 사진과 최근 사진을 나란히 비교할 수 있습니다. (현재 사진 기록 ${photoRecords.length}건)</div>`}const listHtml=sortedDesc.length?sortedDesc.map(w=>{const rDate=w.recordDate||dateInput(w.savedDate);return `<div class="timeline-item"><div class="between"><b>${esc(rDate)}</b>${woundSurgeryDayBadge(rDate)}</div><div class="muted">사진 ${w.images?.length||0}장${w.updatedAt?' · 수정됨':''}</div>${w.images?.length?`<div class="photos">${w.images.map(img=>`<div class="photo">${renderPhotoImg(img.src,'상처 타임라인 사진')}</div>`).join('')}</div>`:''}<p style="white-space:pre-wrap;margin:8px 0 0">${esc(w.note||'메모 없음')}</p></div>`}).join(''):'<div class="empty" style="margin-top:8px">저장된 상처 기록이 없습니다. 상처 기록 메뉴에서 사진과 메모를 추가해 보세요.</div>';$('#detailBody').innerHTML=`<div class="card"><div class="between"><h2>이전 · 최근 사진 비교</h2>${!isGuardianMode()?'<button type="button" id="goWoundCal" class="btn secondary">기록 추가</button>':''}</div>${compareHtml}</div><div class="card"><h2>전체 상처 타임라인 (${sortedDesc.length}건)</h2>${listHtml}</div>`;$('#goWoundCal')?.addEventListener('click',()=>openDetail('wound'));const selB=$('#compareBefore'),selA=$('#compareAfter');if(selB&&selA){selB.onchange=()=>timelineView(selB.value,selA.value);selA.onchange=()=>timelineView(selB.value,selA.value)}}
-function symptomView(){
-  const presets=['수술 부위 부종·열감','무릎 관절 강직·굽힘 제한','야간 통증·수면 방해','어지럼증·메스꺼움','상처 삼출물·발적'];
-  const listHtml=state.symptoms.length?state.symptoms.map(s=>`
-    <div class="row">
-      <div class="between">
-        <div>
-          <strong style="font-size:14px">${esc(s.type)}</strong>
-          <div class="muted">${s.at?new Date(s.at).toLocaleString('ko-KR'):'기록됨'}</div>
-        </div>
-        <span class="badge" style="${Number(s.severity)>=7?'background:#fef2f2;color:#b91c1c':''}">강도 ${esc(String(s.severity))}/10</span>
-      </div>
-      ${s.note?`<p style="margin:6px 0 0;font-size:13px;white-space:pre-wrap">${esc(s.note)}</p>`:''}
-      ${!isGuardianMode()?`<div style="margin-top:8px;text-align:right"><button type="button" class="mini-btn" style="background:#fee2e2;color:#991b1b" data-del-symptom="${s.id}">삭제</button></div>`:''}
-    </div>
-  `).join(''):'<div class="empty">저장된 불편 증상 기록이 없습니다.</div>';
+let trendDays=7;
+let compareLeftIdx=0;
+let compareRightIdx=0;
+function getTrendDates(days){const arr=[];const now=new Date();now.setHours(0,0,0,0);for(let i=days-1;i>=0;i--){const d=new Date(now.getTime()-i*86400000);arr.push(dateInput(d))}return arr}
+function buildPainSvg(dates,dailyScores){const w=320,h=130,padL=24,padR=10,padT=14,padB=22;const plotW=w-padL-padR,plotH=h-padT-padB;const valid=dailyScores.map((v,i)=>v===null?null:{i,v,x:padL+(dates.length>1?(i/(dates.length-1))*plotW:plotW/2),y:padT+plotH-(v/10)*plotH}).filter(Boolean);const grid=[0,5,10].map(g=>{const y=padT+plotH-(g/10)*plotH;return `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="4" y="${y+3}" font-size="9" fill="#64748b">${g}</text>`}).join('');const poly=valid.length>=2?`<polyline fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${valid.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>`:'';const dots=valid.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>`).join('');const firstLbl=dates[0]?.slice(5)||'',lastLbl=dates.at(-1)?.slice(5)||'';return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="통증 추이 그래프">${grid}${poly}${dots}<text x="${padL}" y="${h-5}" font-size="9.5" fill="#64748b">${firstLbl}</text><text x="${w-padR}" y="${h-5}" text-anchor="end" font-size="9.5" fill="#64748b">${lastLbl}</text></svg>`}
+function getPhotoEntries(){const entries=[];const sorted=[...state.wounds].sort((a,b)=>recordDateOf(a).localeCompare(recordDateOf(b)));for(const r of sorted){const d=recordDateOf(r);const imgs=(r.images||[]).filter(im=>im&&(im.src||im.path));if(imgs.length){imgs.forEach((im,idx)=>entries.push({date:d,src:im.src||'',note:r.note||'',label:`${d}${imgs.length>1?` (${idx+1})`:''}`}))}else{entries.push({date:d,src:'',note:r.note||'',label:`${d} (메모 기록)`})}}return entries}
+function renderTrendDetail(container){
+  $('#detailTitle').textContent='회복 추이 분석';
+  const dates=getTrendDates(trendDays);
+  const painByDate=new Map();
+  for(const p of state.pain){const d=p.at?dateInput(new Date(p.at)):dateInput(new Date());if(!painByDate.has(d))painByDate.set(d,[]);painByDate.get(d).push(Number(p.value))}
+  const dailyScores=dates.map(d=>{const list=painByDate.get(d);if(!list||!list.length)return null;return Math.round((list.reduce((a,b)=>a+b,0)/list.length)*10)/10});
+  const recordedScores=dailyScores.filter(v=>v!==null);
+  const avgPain=recordedScores.length?(recordedScores.reduce((a,b)=>a+b,0)/recordedScores.length).toFixed(1):'-';
+  const firstPain=recordedScores.length?recordedScores[0]:null;
+  const lastPain=recordedScores.length?recordedScores.at(-1):null;
+  const deltaText=(firstPain!==null&&lastPain!==null&&recordedScores.length>=2)?(lastPain<firstPain?`▼ ${(firstPain-lastPain).toFixed(1)}점 감소`:(lastPain>firstPain?`▲ ${(lastPain-firstPain).toFixed(1)}점 증가`:'변화 없음')):'비교 데이터 부족';
+  const medRate=state.meds.length?Math.round(state.meds.filter(m=>m.done).length/state.meds.length*100):0;
+  const rehabRate=state.rehab.length?Math.round(state.rehab.filter(r=>r.done).length/state.rehab.length*100):0;
+  const entries=getPhotoEntries();
+  if(entries.length>=2){if(compareLeftIdx>=entries.length)compareLeftIdx=0;if(compareRightIdx>=entries.length||compareRightIdx===compareLeftIdx)compareRightIdx=entries.length-1}
+  const leftItem=entries[compareLeftIdx]||null,rightItem=entries[compareRightIdx]||null;
+  const diffDays=(leftItem&&rightItem)?daysBetween(leftItem.date,rightItem.date):null;
 
-  $('#detailBody').innerHTML=`
-    ${!isGuardianMode()?`
+  container.innerHTML=`
     <div class="card">
-      <h2>불편 증상 기록하기</h2>
-      <p class="muted">부종·열감, 관절 강직 등 통증 외 특이 증상을 남겨두면 외래 진료 시 주치의에게 정확히 전달할 수 있습니다.</p>
-      <div class="chip-group" style="margin:10px 0">
-        ${presets.map(p=>`<button type="button" class="chip-btn" data-symptom-preset="${esc(p)}">${esc(p)}</button>`).join('')}
+      <div class="between"><h2>통증 점수 변화 추이</h2><span class="badge">${recordedScores.length}일 기록됨</span></div>
+      <div class="period-tabs" style="margin-top:10px">
+        <button type="button" class="btn secondary ${trendDays===7?'active':''}" data-trend-days="7">최근 7일</button>
+        <button type="button" class="btn secondary ${trendDays===30?'active':''}" data-trend-days="30">최근 30일</button>
       </div>
-      <label for="symptomTypeInput">증상 유형 *<input id="symptomTypeInput" type="text" maxlength="50" placeholder="예: 수술 부위 부종·열감"></label>
-      <label for="symptomSeverityInput">불편 강도 (1~10점)<input id="symptomSeverityInput" type="number" min="1" max="10" value="4"></label>
-      <label for="symptomNoteInput">상세 메모<textarea id="symptomNoteInput" maxlength="400" placeholder="발생 시간, 지속 여부, 냉찜질 후 변화 등을 적어주세요."></textarea></label>
-      <button type="button" id="saveSymptomBtn" class="btn primary" style="width:100%;margin-top:10px">증상 기록 저장</button>
-    </div>`:''}
+      <div class="stat-grid">
+        <div class="stat-box"><small>평균 통증</small><b>${avgPain}${avgPain!=='-'?'/10':''}</b></div>
+        <div class="stat-box"><small>최근 점수</small><b>${lastPain!==null?lastPain+'/10':'-'}</b></div>
+        <div class="stat-box"><small>기간 변화</small><b style="font-size:13px">${esc(deltaText)}</b></div>
+      </div>
+      <div class="chart-wrap">${recordedScores.length?buildPainSvg(dates,dailyScores):'<div class="empty">선택한 기간에 기록된 통증 데이터가 없습니다.</div>'}</div>
+    </div>
+
     <div class="card">
-      <div class="section-title"><h2>증상 기록 이력 (${state.symptoms.length}건)</h2></div>
-      ${listHtml}
+      <div class="between"><h2>복약 · 재활 이행률</h2><span class="badge">오늘 기준</span></div>
+      <div style="margin-top:10px">
+        <div class="between"><b style="font-size:13px">처방약 복용 이행률</b><span class="badge">${medRate}% (${state.meds.filter(m=>m.done).length}/${state.meds.length})</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${medRate}%"></div></div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="between"><b style="font-size:13px">재활 운동 달성률</b><span class="badge">${rehabRate}% (${state.rehab.filter(r=>r.done).length}/${state.rehab.length})</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${rehabRate}%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="between"><h2>상처 회복 전·후 비교</h2><span class="badge">총 ${entries.length}건</span></div>
+      <p class="muted" style="margin:6px 0 0">날짜별 상처 사진과 메모를 나란히 비교하여 발적·부기 호전 여부를 확인하세요.</p>
+      ${entries.length>=2?`
+        <div class="compare-grid">
+          <div class="compare-card">
+            <small class="muted" style="font-weight:700">이전 기록</small>
+            <select id="cmpLeftSel" style="margin-top:4px;padding:7px;font-size:12px">${entries.map((e,idx)=>`<option value="${idx}" ${idx===compareLeftIdx?'selected':''}>${esc(e.label)}</option>`).join('')}</select>
+            ${leftItem.src?`<img src="${leftItem.src}" alt="이전 상처 사진">`:`<div class="img-fallback">사진 미첨부<br>(메모 기록)</div>`}
+            <div class="muted" style="font-size:11px">${esc(leftItem.note||'메모 없음')}</div>
+          </div>
+          <div class="compare-card">
+            <small class="muted" style="font-weight:700">비교 기록</small>
+            <select id="cmpRightSel" style="margin-top:4px;padding:7px;font-size:12px">${entries.map((e,idx)=>`<option value="${idx}" ${idx===compareRightIdx?'selected':''}>${esc(e.label)}</option>`).join('')}</select>
+            ${rightItem.src?`<img src="${rightItem.src}" alt="비교 상처 사진">`:`<div class="img-fallback">사진 미첨부<br>(메모 기록)</div>`}
+            <div class="muted" style="font-size:11px">${esc(rightItem.note||'메모 없음')}</div>
+          </div>
+        </div>
+        <div class="compare-diff">${diffDays!==null?`선택한 두 기록 간 경과 기간: ${diffDays}일 차이`:'날짜 비교 완료'}</div>
+      `:`<div class="empty" style="margin-top:10px">전·후 비교를 위해서는 상처 기록이 최소 2건 이상 필요합니다.<br><button type="button" id="goWoundFromTrend" class="btn primary" style="margin-top:10px;min-height:38px;font-size:13px">상처 기록 추가하기</button></div>`}
+    </div>
+
+    <div class="card">
+      <div class="between"><h2>수술 · 재활 마일스톤 타임라인</h2><span class="badge">${state.surgeryHistory.length+1}건</span></div>
+      <div class="timeline-item">
+        <div class="between"><b>${esc(state.patient?.surgeryName||'수술 정보 미등록')}</b><span class="status-pill active">진행 중</span></div>
+        <div class="muted">수술일: ${esc(state.patient?.surgeryDate||'-')} ${daysSince(state.patient?.surgeryDate)!==null?`(D+${daysSince(state.patient?.surgeryDate)})`:''}</div>
+        ${state.patient?.nextVisitDate?`<div class="muted">다음 외래: ${esc(state.patient.nextVisitDate)} (${esc(formatVisitDday(state.patient.nextVisitDate))})</div>`:''}
+      </div>
+      ${state.surgeryHistory.map(h=>`
+        <div class="timeline-item">
+          <div class="between"><b>${esc(h.name)}</b><span class="status-pill ${h.status==='회복 종료'?'done':'active'}">${esc(h.status)}</span></div>
+          <div class="muted">수술일: ${esc(h.date)} · 재활: ${esc(h.rehabStart||'-')} ~ ${esc(h.rehabEnd||'진행 중')}</div>
+          ${h.rehab?`<div class="muted">${esc(h.rehab)}</div>`:''}
+        </div>
+      `).join('')}
     </div>
   `;
-
-  $$('[data-symptom-preset]').forEach(btn=>btn.onclick=()=>{
-    const input=$('#symptomTypeInput');
-    if(input){input.value=btn.dataset.symptomPreset;input.focus()}
-  });
-  $('#saveSymptomBtn')?.addEventListener('click',()=>{
-    const typeVal=$('#symptomTypeInput')?.value.trim();
-    const sevVal=Math.min(10,Math.max(1,Number($('#symptomSeverityInput')?.value||4)));
-    const noteVal=$('#symptomNoteInput')?.value.trim()||'';
-    if(!typeVal)return toast('증상 유형을 입력하거나 선택해 주세요.');
-    commit(()=>{
-      state.symptoms.unshift({id:Date.now(),type:typeVal,severity:sevVal,note:noteVal,at:new Date().toISOString()});
-    },'불편 증상 기록을 저장했습니다.');
-    symptomView();
-  });
-  $$('[data-del-symptom]').forEach(btn=>btn.onclick=()=>{
-    const id=Number(btn.dataset.delSymptom);
-    commit(()=>{state.symptoms=state.symptoms.filter(x=>x.id!==id)},'증상 기록을 삭제했습니다.');
-    symptomView();
-  });
+  $$('[data-trend-days]').forEach(btn=>btn.onclick=()=>{trendDays=Number(btn.dataset.trendDays);renderTrendDetail(container)});
+  $('#cmpLeftSel')?.addEventListener('change',e=>{compareLeftIdx=Number(e.target.value);renderTrendDetail(container)});
+  $('#cmpRightSel')?.addEventListener('change',e=>{compareRightIdx=Number(e.target.value);renderTrendDetail(container)});
+  $('#goWoundFromTrend')?.addEventListener('click',()=>openDetail('wound'));
 }
 
-function weeklyReportView(){const patient=state.patient||{};const days=daysSince(patient.surgeryDate);const phaseInfo=getRecoveryPhaseInfo(days,patient.surgeryName||'');const todayStr=dateInput(new Date());const weekAgoStr=dateInput(new Date(Date.now()-6*86400000));const weekPains=validPainRecords(7);const painAvg=weekPains.length?(weekPains.reduce((s,x)=>s+x.value,0)/weekPains.length).toFixed(1):null;const painMin=weekPains.length?Math.min(...weekPains.map(x=>x.value)):null;const painMax=weekPains.length?Math.max(...weekPains.map(x=>x.value)):null;const latestPain=weekPains.at(-1);const weekWounds=(state.wounds||[]).filter(w=>{const d=w.recordDate||dateInput(w.savedDate);return d>=weekAgoStr&&d<=todayStr});const weekPhotos=weekWounds.reduce((s,w)=>s+(w.images?.length||0),0);const medDone=state.meds.filter(x=>x.done).length;const rehabDone=state.rehab.filter(x=>x.done).length;const painNotes=weekPains.filter(p=>p.note).slice(-3).reverse();const recentSymptoms=(state.symptoms||[]).slice(0,5);const rehabStatusText=state.rehabHold?.active?`안전 보류 중 (NRS ${state.rehabHold.score||7}점 감지)`:`${rehabDone}/${state.rehab.length}`;const plainReport=[`[회복온 주간 회복 리포트]`,`기간: ${weekAgoStr} ~ ${todayStr}`,`환자/수술: ${linkedPatientProfile?.name||patient.name||'사용자'} · ${patient.surgeryName||'수술 후 회복'} (${days===null?'수술일 미설정':'수술 후 D+'+days})`,`현재 회복 단계: ${phaseInfo.stage} (${phaseInfo.goal})`,`다음 외래 진료: ${patient.nextVisitDate||'미설정'} (${formatVisitDday(patient.nextVisitDate)})`,`통증 기록(7일): ${weekPains.length}회 · 평균 ${painAvg!==null?painAvg+'/10':'기록 없음'}${painMin!==null?` (최저 ${painMin} ~ 최고 ${painMax})`:''}`,`상처 기록(7일): ${weekWounds.length}건 (사진 ${weekPhotos}장)`,`오늘 복약 / 재활: 복약 ${medDone}/${state.meds.length} · 재활 ${rehabStatusText}`,painNotes.length?'최근 통증 메모:\n'+painNotes.map(p=>`- ${dateInput(p.at)} (${p.value}/10): ${p.note}`).join('\n'):'',recentSymptoms.length?'최근 불편 증상 및 안전 경고:\n'+recentSymptoms.map(s=>`- ${s.at?dateInput(s.at):'기록'} [${s.type} ${s.severity}/10]${s.note?': '+s.note:''}`).join('\n'):''].filter(Boolean).join('\n');$('#detailBody').innerHTML=`<div class="card"><h2>주간 회복 리포트</h2><p class="muted">최근 7일(${esc(weekAgoStr)} ~ ${esc(todayStr)}) 동안 기록된 개인 회복 요약입니다.</p><div class="report-box"><div class="report-line"><span>수술 정보</span><b>${esc(patient.surgeryName||'수술 후 회복')}${patient.bodyPart?` · ${esc(patient.bodyPart)}`:''} (${days===null?'수술일 미설정':`D+${days}`})</b></div><div class="report-line"><span>현재 회복 단계</span><b>${esc(phaseInfo.stage)}</b></div><div class="report-line"><span>다음 외래 진료</span><b>${esc(patient.nextVisitDate||'미설정')} (${esc(formatVisitDday(patient.nextVisitDate))})</b></div><div class="report-line"><span>7일 통증 기록</span><b>${weekPains.length}회 · 평균 ${painAvg!==null?painAvg+'/10':'기록 없음'}</b></div><div class="report-line"><span>통증 점수 범위</span><b>${painMin!==null?`최저 ${painMin}/10 · 최고 ${painMax}/10`:'-'}</b></div><div class="report-line"><span>최근 통증 점수</span><b>${latestPain?`${latestPain.value}/10`:'기록 없음'}</b></div><div class="report-line"><span>7일 상처 기록</span><b>${weekWounds.length}건 · 사진 ${weekPhotos}장</b></div><div class="report-line"><span>오늘 복약 / 재활</span><b>복약 ${medDone}/${state.meds.length} · ${state.rehabHold?.active?`재활 보류 (NRS ${esc(String(state.rehabHold.score||7))}점 감지)`:`재활 ${rehabDone}/${state.rehab.length}`}</b></div><div class="report-line"><span>특이 증상 기록</span><b>총 ${(state.symptoms||[]).length}건${recentSymptoms[0]?` (최근: ${esc(recentSymptoms[0].type)} ${recentSymptoms[0].severity}/10)`:''}</b></div></div>${painNotes.length?`<div class="report-box"><b>최근 통증 메모</b>${painNotes.map(p=>`<div class="muted" style="margin-top:6px">• ${esc(dateInput(p.at))} (${p.value}/10): ${esc(p.note)}</div>`).join('')}</div>`:''}${recentSymptoms.length?`<div class="report-box"><b>최근 불편 증상 및 안전 경고 내역</b>${recentSymptoms.map(s=>`<div class="muted" style="margin-top:6px;${Number(s.severity)>=7?'color:#b91c1c;font-weight:700':''}">• ${s.at?esc(dateInput(s.at))+' · ':''}${esc(s.type)} (${esc(String(s.severity))}/10)${s.note?': '+esc(s.note):''}</div>`).join('')}</div>`:''}<p class="warn" style="margin-top:10px">본 리포트는 환자 본인이 기록한 자가 관리 참고 자료이며, 의사의 진단이나 처방을 대신하지 않습니다.</p><div class="actions no-print"><button type="button" id="copyWeeklyBtn" class="btn secondary">텍스트 복사</button><button type="button" id="printWeeklyBtn" class="btn primary">진료용 PDF 저장</button></div></div>`;$('#copyWeeklyBtn').onclick=async()=>{try{await copyTextSafe(plainReport);toast('주간 회복 리포트를 복사했습니다.')}catch(e){console.error(e);toast('리포트 복사에 실패했습니다.')}};$('#printWeeklyBtn').onclick=()=>window.print()}
-function summary(){const latest=state.pain.at(-1);const p=latest?`${latest.value}/10`:'기록 없음';const isHeld=Boolean(state.rehabHold?.active);const recentSyms=(state.symptoms||[]).slice(0,2);$('#detailBody').innerHTML=`<div class="card"><h2>진료 요약</h2><div class="grid"><div class="row">복약<br><b>${state.meds.filter(x=>x.done).length}/${state.meds.length}</b></div><div class="row">재활<br><b style="${isHeld?'color:#b91c1c':''}">${isHeld?`안전 보류 (NRS ${esc(String(state.rehabHold.score||7))}점)`:`${state.rehab.filter(x=>x.done).length}/${state.rehab.length}`}</b></div><div class="row">상처<br><b>${state.wounds.length}건</b></div><div class="row">통증<br><b>${p}</b></div></div><div class="row" style="margin-top:10px">다음 외래 진료<br><b>${esc(state.patient?.nextVisitDate||'미설정')} (${esc(formatVisitDday(state.patient?.nextVisitDate))})</b></div><div class="row" style="margin-top:10px">특이 증상 및 안전 상태 (${(state.symptoms||[]).length}건)<br><b>${isHeld?'🚨 Red Flag 급성 통증 재활 보류 작동 중':'✓ 안전 가드레일 정상 작동 중'}</b>${recentSyms.length?`<div class="muted" style="margin-top:4px">${recentSyms.map(s=>`• ${esc(s.type)} (${esc(String(s.severity))}/10)`).join('<br>')}</div>`:''}</div></div>`}
+function buildWeeklyReportText(){
+  const p=state.patient||{};
+  const dates=getTrendDates(7);
+  const startD=dates[0],endD=dates.at(-1);
+  const recentPains=state.pain.filter(x=>{const d=x.at?dateInput(new Date(x.at)):dateInput(new Date());return d>=startD&&d<=endD});
+  const avgP=recentPains.length?(recentPains.reduce((a,b)=>a+Number(b.value),0)/recentPains.length).toFixed(1):'기록 없음';
+  const maxP=recentPains.length?Math.max(...recentPains.map(x=>Number(x.value))):'-';
+  const minP=recentPains.length?Math.min(...recentPains.map(x=>Number(x.value))):'-';
+  const recentWounds=state.wounds.filter(w=>recordDateOf(w)>=startD&&recordDateOf(w)<=endD);
+  const recentSyms=(state.symptoms||[]).filter(s=>{const d=s.at?dateInput(new Date(s.at)):dateInput(new Date());return d>=startD&&d<=endD});
+  const medRate=state.meds.length?Math.round(state.meds.filter(m=>m.done).length/state.meds.length*100):0;
+  const rehabRate=state.rehab.length?Math.round(state.rehab.filter(r=>r.done).length/state.rehab.length*100):0;
+  return [
+    `[회복온 주간 회복 경과 요약 리포트]`,
+    `• 환자 성명: ${linkedPatientProfile?.name||p.name||'사용자'} (환자번호: ${p.patientNo||'P-001'})`,
+    `• 수술명 / 부위: ${p.surgeryName||'우측 슬관절 전치환술 (무릎 인공관절 수술)'} ${p.bodyPart?'('+p.bodyPart+')':''}`,
+    `• 수술일 / 경과일: ${p.surgeryDate||'-'} (${daysSince(p.surgeryDate)!==null?'수술 후 '+daysSince(p.surgeryDate)+'일째':'-'})`,
+    `• 다음 외래 예정일: ${p.nextVisitDate||'미정'} (${formatVisitDday(p.nextVisitDate)})`,
+    `• 대상 기간: ${startD} ~ ${endD} (최근 7일)`,
+    ``,
+    `1. 통증 점수(NRS 0~10) 요약`,
+    ` - 기록 횟수: ${recentPains.length}회 / 평균: ${avgP}${avgP!=='기록 없음'?'점':''} (최저 ${minP}점 ~ 최고 ${maxP}점)`,
+    ...recentPains.slice(-5).map(x=>`   · ${new Date(x.at).toLocaleDateString('ko-KR')} : ${x.value}/10점${x.note?' ('+x.note+')':''}`),
+    ``,
+    `2. 복약 및 재활 이행 현황`,
+    ` - 처방약 복용률: ${medRate}% (${state.meds.filter(m=>m.done).length}/${state.meds.length}회 완료)`,
+    ` - 재활 운동 달성률: ${rehabRate}% (${state.rehab.filter(r=>r.done).length}/${state.rehab.length}건 완료)`,
+    ``,
+    `3. 상처 관찰 기록 (${recentWounds.length}건)`,
+    ...(recentWounds.length?recentWounds.map(w=>` - ${recordDateOf(w)} (사진 ${w.images?.length||0}장): ${w.note||'특이 메모 없음'}`):[' - 최근 7일 내 등록된 상처 기록 없음']),
+    ``,
+    `4. 동반 증상 기록 (${recentSyms.length}건)`,
+    ...(recentSyms.length?recentSyms.map(s=>` - ${s.type} (강도 ${s.severity}/10): ${s.note||'메모 없음'}`):[' - 최근 7일 내 특이 증상 기록 없음']),
+    ``,
+    `※ 본 리포트는 환자의 자가 회복 기록을 정리한 참고 자료이며 의학적 진단을 대신하지 않습니다.`
+  ].join('\n');
+}
+function renderWeeklyReportDetail(container){
+  $('#detailTitle').textContent='주간 회복 리포트 (진료용)';
+  const p=state.patient||{};
+  const dates=getTrendDates(7);
+  const startD=dates[0],endD=dates.at(-1);
+  const recentPains=state.pain.filter(x=>{const d=x.at?dateInput(new Date(x.at)):dateInput(new Date());return d>=startD&&d<=endD});
+  const avgP=recentPains.length?(recentPains.reduce((a,b)=>a+Number(b.value),0)/recentPains.length).toFixed(1):'-';
+  const maxP=recentPains.length?Math.max(...recentPains.map(x=>Number(x.value))):'-';
+  const recentWounds=state.wounds.filter(w=>recordDateOf(w)>=startD&&recordDateOf(w)<=endD);
+  const medRate=state.meds.length?Math.round(state.meds.filter(m=>m.done).length/state.meds.length*100):0;
+  const rehabRate=state.rehab.length?Math.round(state.rehab.filter(r=>r.done).length/state.rehab.length*100):0;
 
-function applyViewportHeight(){document.documentElement.style.setProperty('--app-height',window.innerHeight+'px')}
-applyViewportHeight();
-window.addEventListener('resize',applyViewportHeight,{passive:true});
-window.visualViewport?.addEventListener('resize',applyViewportHeight,{passive:true});
-document.addEventListener('focusin',event=>{if(event.target.matches('input,select,textarea'))setTimeout(()=>event.target.scrollIntoView?.({block:'center',behavior:'smooth'}),180)});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeSignupModal();closeSurgeryRegisterModal();closeSurgeryEditModal();closeCaregiverModal();closeHistoryDetailModal();closeHistoryModal();closeAccountModal();closeForgotModal();$('#painCriteriaModal')?.classList.add('hidden')}});
+  container.innerHTML=`
+    <div class="card">
+      <div class="between"><div><small class="muted">외래 진료 제출 · 의료진 공유용</small><h2 style="margin-top:2px">주간 회복 경과 리포트</h2></div><span class="badge">${startD.slice(5)} ~ ${endD.slice(5)}</span></div>
+      <div class="report-box">
+        <div class="report-line"><span>환자 성명</span><b>${esc(linkedPatientProfile?.name||p.name||'사용자')} (${esc(p.patientNo||'P-001')})</b></div>
+        <div class="report-line"><span>수술명 · 부위</span><b>${esc(p.surgeryName||'우측 슬관절 전치환술 (무릎 인공관절 수술)')}${p.bodyPart?' ('+esc(p.bodyPart)+')':''}</b></div>
+        <div class="report-line"><span>수술 경과일</span><b>${esc(p.surgeryDate||'-')} (${daysSince(p.surgeryDate)!==null?'D+'+daysSince(p.surgeryDate):'-'})</b></div>
+        <div class="report-line"><span>다음 외래 진료</span><b>${esc(p.nextVisitDate||'미정')} (${esc(formatVisitDday(p.nextVisitDate))})</b></div>
+        <div class="report-line"><span>최근 7일 평균 통증</span><b>${avgP!=='-'?`${avgP}/10 (최고 ${maxP}점)`:'기록 없음'}</b></div>
+        <div class="report-line"><span>복약 / 재활 이행률</span><b>복약 ${medRate}% · 재활 ${rehabRate}%</b></div>
+        <div class="report-line"><span>상처 관찰 기록</span><b>${recentWounds.length}건 (사진 ${recentWounds.reduce((s,w)=>s+(w.images?.length||0),0)}장)</b></div>
+      </div>
+      <div class="actions no-print" style="margin-top:12px">
+        <button type="button" id="printWeeklyPdf" class="btn primary">PDF 인쇄 / 저장</button>
+        <button type="button" id="copyWeeklyText" class="btn secondary">진료 요약 복사</button>
+      </div>
+      <p class="muted no-print" style="margin-top:8px">‘PDF 인쇄 / 저장’을 누르면 브라우저 인쇄 창에서 <b>PDF로 저장</b>을 선택하여 병원에 제출할 수 있습니다.</p>
+    </div>
 
+    <div class="card">
+      <h2>상세 기록 내역 (최근 7일)</h2>
+      <div class="help-step">
+        <b>통증 및 증상 추이</b>
+        ${recentPains.length?recentPains.slice().reverse().map(x=>`<div class="muted" style="margin-top:4px">• ${new Date(x.at).toLocaleDateString('ko-KR')} : 통증 <b>${x.value}/10</b>${x.note?' — '+esc(x.note):''}</div>`).join(''):'<p class="muted">최근 7일 통증 기록이 없습니다.</p>'}
+      </div>
+      <div class="help-step">
+        <b>상처 관찰 메모</b>
+        ${recentWounds.length?recentWounds.map(w=>`<div class="muted" style="margin-top:4px">• ${esc(recordDateOf(w))} : ${esc(w.note||'사진 기록 첨부')}</div>`).join(''):'<p class="muted">최근 7일 상처 기록이 없습니다.</p>'}
+      </div>
+      <p class="warn" style="margin-top:10px">본 리포트는 환자 본인이 자가 입력한 회복 경과 요약으로 의학적 진단을 대신하지 않으며, 외래 진료 시 담당 의료진의 판단 보조 자료로 활용됩니다.</p>
+    </div>
+  `;
+  $('#printWeeklyPdf')?.addEventListener('click',()=>window.print());
+  $('#copyWeeklyText')?.addEventListener('click',async()=>{try{await copyTextSafe(buildWeeklyReportText());toast('진료용 주간 회복 리포트 요약을 복사했습니다.')}catch(err){console.error(err);toast('복사하지 못했습니다.')}});
+}
+
+function renderCalendar(){
+  const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
+  $('#monthLabel').textContent=`${y}년 ${m+1}월`;
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  const cells=['일','월','화','수','목','금','토'].map(d=>`<div class="muted" style="text-align:center;font-weight:700">${d}</div>`);
+  for(let i=0;i<first;i++)cells.push('<div></div>');
+  for(let day=1;day<=last;day++){
+    const d=new Date(y,m,day),count=woundsFor(d).length;
+    cells.push(`<button class="day ${sameDay(d,selectedDate)?'active':''}" data-day="${day}">${day}${count?`<small>${count}건</small>`:''}</button>`);
+  }
+  $('#calendarGrid').innerHTML=cells.join('');
+  $$('[data-day]').forEach(b=>b.onclick=()=>selectDate(new Date(y,m,Number(b.dataset.day))));
+}
+
+function selectDate(d){
+  selectedDate=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  calendarMonth=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
+  if(!editingId&&$('#woundDate'))$('#woundDate').value=dateInput(selectedDate);
+  if($('#selectedDateBadge'))$('#selectedDateBadge').textContent=selectedDate.toLocaleDateString('ko-KR');
+  renderCalendar();
+  renderDayRecords();
+}
+
+function renderDayRecords(){
+  const list=woundsFor(selectedDate),label=selectedDate.toLocaleDateString('ko-KR');
+  const guardian=isGuardianMode();
+  $('#dayTitle').textContent=`${label} 기록`;
+  $('#dayCount').textContent=list.length+'건';
+  $('#dayRecords').innerHTML=list.length?list.slice().reverse().map(r=>`
+    <div class="row">
+      <div class="between"><b>${esc(r.note||'메모 없는 상처 기록')}</b><span class="badge">${r.images.length}장</span></div>
+      ${r.images.length?`<div class="photos">${r.images.map(i=>i.src?`<div class="photo"><img src="${i.src}" alt="${esc(i.name)}"></div>`:`<div class="photo"><div class="muted" style="padding:18px;text-align:center">사진 로딩 중</div></div>`).join('')}</div>`:''}
+      ${!guardian?`<div class="actions"><button class="btn secondary" data-edit="${r.id}">수정</button><button class="btn danger" data-del="${r.id}">삭제</button></div>`:''}
+    </div>
+  `).join(''):'<div class="empty">이 날짜에는 아직 상처 기록이 없습니다.</div>';
+  if(!guardian){
+    $$('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
+    $$('[data-del]').forEach(b=>b.onclick=()=>deleteWound(b.dataset.del));
+  }
+}
+
+async function addFiles(files){
+  const status=$('#woundSaveStatus');if(!files.length)return;if(status)status.textContent='사진을 압축하는 중...';
+  for(const f of files){if(!f.type.startsWith('image/'))continue;try{pending.push({id:crypto.randomUUID(),name:f.name,size:Math.round(f.size/1024)+'KB',src:await compress(f)})}catch(e){console.error(e);toast('사진을 읽지 못했습니다.')}}
+  renderPreview();if(status)status.textContent=`사진 ${pending.length}장이 준비됐습니다.`;$('#woundFile').value='';
+}
+function renderPreview(){
+  $('#preview').innerHTML=pending.map((p,i)=>`<div class="photo">${p.src?`<img src="${p.src}" alt="${esc(p.name)}">`:`<div class="muted" style="padding:18px;text-align:center">저장된 사진</div>`}<div class="photofoot"><span>${esc(p.name)}</span><button class="btn danger" data-rm="${i}">삭제</button></div></div>`).join('');
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{pending.splice(Number(b.dataset.rm),1);renderPreview()});
+}
+function compress(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{const s=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};img.src=r.result};r.readAsDataURL(file)})}
+async function saveWound(){if(isGuardianMode())return;const saveBtn=$('#saveWound');if(saveBtn.disabled)return;const note=$('#woundNote').value.trim(),recordDate=$('#woundDate').value||dateInput(selectedDate),status=$('#woundSaveStatus');if(!pending.length&&!note){toast('사진 또는 메모를 입력하세요.');return}const wasEditing=editingId;flashButton(saveBtn,'loading','저장 중');if(status)status.textContent='클라우드에 저장 중...';try{await cloudSaveWound(wasEditing,recordDate,note,pending);lastFailedWoundSave=null;flashButton(saveBtn,'success','저장 완료');setTimeout(()=>{resetWoundForm();selectDate(new Date(recordDate+'T12:00:00'));toast(wasEditing?'상처 기록을 클라우드에 수정했습니다.':'상처 기록을 클라우드에 저장했습니다.')},450)}catch(error){console.error('saveWound',error);lastFailedWoundSave={id:wasEditing,recordDate,note,images:clone(pending)};recordBackup('wound-save-failed');setCloudStatus('error',cloudErrorText(error));flashButton(saveBtn,'error','다시 시도',1100);if(status)status.innerHTML=`클라우드 저장 실패: 작성한 사진과 메모는 화면에 유지됩니다. <button id="retryWoundSave" class="mini-btn" type="button">다시 저장</button>`;$('#retryWoundSave')?.addEventListener('click',saveWound);toast(error.message==='OFFLINE'?'오프라인 상태입니다. 연결 후 다시 저장해 주세요.':'클라우드 저장에 실패했습니다. 입력 내용은 유지됩니다.')}}
+function startEdit(id){if(isGuardianMode())return;const item=state.wounds.find(x=>String(x.id)===String(id));if(!item)return;editingId=item.id;$('#formTitle').textContent='상처 기록 수정';$('#woundDate').value=recordDateOf(item);$('#woundNote').value=item.note;pending=clone(item.images);$('#cancelEdit').classList.remove('hidden');$('#saveWound').style.gridColumn='auto';renderPreview();$('#woundNote').focus()}
+async function deleteWound(id){if(isGuardianMode())return;const item=state.wounds.find(x=>String(x.id)===String(id));if(!item)return;if(!confirm(`이 상처 기록(${item.note||'메모 없음'})을 삭제할까요?\n삭제 후에는 복구할 수 없습니다.`))return;const status=$('#woundSaveStatus');if(status)status.textContent='클라우드에서 삭제 중...';try{await cloudDeleteWound(item.id);if(String(editingId)===String(item.id))resetWoundForm();renderCalendar();renderDayRecords();toast('상처 기록을 삭제했습니다.');if(status)status.textContent=''}catch(error){console.error(error);toast('클라우드 삭제에 실패했습니다.')}}
+function resetWoundForm(){editingId=null;pending=[];$('#formTitle').textContent='선택 날짜 기록 추가';$('#woundDate').value=dateInput(selectedDate);$('#woundNote').value='';$('#woundFile').value='';$('#cancelEdit').classList.add('hidden');$('#saveWound').style.gridColumn='1/-1';const status=$('#woundSaveStatus');if(status)status.textContent='';renderPreview()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function updateViewportHeight(){const height=window.visualViewport?window.visualViewport.height:window.innerHeight;document.documentElement.style.setProperty('--app-height',Math.round(height)+'px')}
+
+function renderAppVersion(){const badge=$('#appVersion');if(badge){badge.textContent=`회복온 ${APP_VERSION}`;badge.title=`회복온 ${APP_VERSION} · ${APP_VERSION_LABEL}`}}
+function initApp(){renderAppVersion();updateViewportHeight();installButtonFeedback();renderPainEnhancements();window.addEventListener('resize',updateViewportHeight);window.visualViewport?.addEventListener('resize',updateViewportHeight);window.addEventListener('online',()=>{if(cloudSession)handleAuthenticatedSession(false)});window.addEventListener('offline',setOffline);window.addEventListener('error',()=>showRecovery('예기치 않은 화면 오류가 발생했습니다.'));window.addEventListener('unhandledrejection',event=>{console.error('unhandledrejection',event.reason);setCloudStatus('error','동기화 오류')});$('#retryApp').onclick=()=>{hideRecovery();initCloud()};$('#goHome').onclick=()=>{hideRecovery();showPage('today')};$('#cloudRetry').onclick=()=>$('#syncNow').click();$('#syncNow').onclick=async()=>{const button=$('#syncNow');if(!cloudSession){$('#authGate').classList.remove('hidden');return}flashButton(button,'loading','동기화 중');try{await handleAuthenticatedSession(false);flashButton(button,'success','동기화 완료');toast('클라우드와 동기화했습니다.')}catch(error){console.error(error);setCloudStatus('error',cloudErrorText(error));flashButton(button,'error','동기화 실패',1100);toast('동기화에 실패했습니다.')}};
 $$('[data-login-role]').forEach(btn=>btn.onclick=()=>setLoginRole(btn.dataset.loginRole));
 $('#authLogin').onclick=login;
-$('#authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('#authPassword').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#openSignupModal').onclick=openSignupModal;
 $('#signupModalClose').onclick=closeSignupModal;
 $('#signupCancel').onclick=closeSignupModal;
-$('#signupModal').addEventListener('click',event=>{if(event.target.id==='signupModal')closeSignupModal()});
-$$('[data-signup-role]').forEach(btn=>btn.onclick=()=>setSignupRole(btn.dataset.signupRole));
 $('#signupForm').onsubmit=submitSignupForm;
+$$('[data-signup-role]').forEach(btn=>btn.onclick=()=>setSignupRole(btn.dataset.signupRole));
+$('#openForgotModal').onclick=openForgotModal;
+$('#forgotModalClose').onclick=closeForgotModal;
+$('#forgotCancel').onclick=closeForgotModal;
+$('#forgotSendBtn').onclick=sendPasswordResetEmail;
+$('#forgotForm').onsubmit=submitForgotPassword;
 
 $('#pendingLogoutBtn').onclick=()=>logoutUser(true);
 $('#pendingRefreshBtn').onclick=async()=>{
   const btn=$('#pendingRefreshBtn');
   flashButton(btn,'loading','확인 중');
-  await handleAuthenticatedSession(true);
-  resetButton(btn,'승인 상태 확인');
+  await handleAuthenticatedSession(false);
+  const approved=guardianLinks.find(l=>l.status==='approved');
+  if(!approved){
+    flashButton(btn,'error','아직 대기 중',1100);
+    $('#pendingGateMsg').textContent='아직 환자 승인 대기 상태입니다. 환자가 앱에서 승인하면 바로 입장됩니다.';
+  }
 };
 $('#reRequestLinkBtn').onclick=async()=>{
+  if(!cloudSession)return;
   const code=$('#reRequestPatientCode').value.trim().toUpperCase();
-  const msg=$('#pendingGateMsg');
-  if(!/^[A-Z0-9]{8}$/.test(code)){msg.textContent='환자 고유 코드 8자리를 입력해 주세요.';return}
+  if(!/^[A-Z0-9]{8}$/.test(code)){$('#pendingGateMsg').textContent='8자리 환자 고유 코드를 입력해 주세요.';return}
   const btn=$('#reRequestLinkBtn');
   flashButton(btn,'loading','요청 중');
   try{
@@ -3030,84 +2987,16 @@ $('#reRequestLinkBtn').onclick=async()=>{
       status:'pending'
     });
     if(error)throw error;
-    await loadUserProfileAndLinks();
-    showPendingApprovalGate(guardianLinks[0],targetPatient.name);
-    toast('환자분께 연결 승인 요청을 다시 보냈습니다.');
+    flashButton(btn,'success','요청 완료');
+    await handleAuthenticatedSession(false);
+    toast('환자분께 연결 승인을 다시 요청했습니다.');
   }catch(err){
     console.error(err);
-    msg.textContent=err?.message||'재요청에 실패했습니다.';
-  }finally{
-    resetButton(btn,'연결 승인 재요청');
+    $('#pendingGateMsg').textContent=err?.message||'재요청에 실패했습니다.';
+    flashButton(btn,'error','실패',1100);
   }
 };
 
-$('#openForgotModal').onclick=()=>openForgotModal('');
-$('#forgotSendBtn').onclick=sendForgotCode;
-$('#forgotForm').onsubmit=submitForgotReset;
-$('#forgotCancel').onclick=closeForgotModal;
-$('#forgotModalClose').onclick=closeForgotModal;
-$('#forgotModal').addEventListener('click',event=>{if(event.target.id==='forgotModal')closeForgotModal()});
-
-$('#surgeryRegisterForm').onsubmit=submitSurgeryRegisterForm;
-$('#surgeryRegisterCancel').onclick=closeSurgeryRegisterModal;
-$('#surgeryRegisterClose').onclick=closeSurgeryRegisterModal;
-$('#regSurgeryType')?.addEventListener('change',e=>syncRegisterBodyPartOptions(e.target.value));
-$('#surgeryRegisterModal')?.addEventListener('click',event=>{if(event.target.id==='surgeryRegisterModal')closeSurgeryRegisterModal()});
-$('#surgeryEditForm').onsubmit=submitSurgeryEditForm;
-$('#surgeryEditCancel').onclick=closeSurgeryEditModal;
-$('#surgeryEditClose').onclick=closeSurgeryEditModal;
-$('#surgeryEditModal').addEventListener('click',event=>{if(event.target.id==='surgeryEditModal')closeSurgeryEditModal()});
-$$('[data-preset-surgery]').forEach(btn=>btn.onclick=()=>{$('#editSurgeryName').value=btn.dataset.presetSurgery;$('#editBodyPart').value=btn.dataset.presetPart||''});
-$('#caregiverModalClose').onclick=closeCaregiverModal;
-$('#caregiverModal').addEventListener('click',event=>{if(event.target.id==='caregiverModal')closeCaregiverModal()});
-['#shareProgressChk','#sharePainChk','#shareVisitChk','#sharePhaseChk'].forEach(sel=>$(sel)?.addEventListener('change',updateCaregiverPreview));
-$('#copyCaregiverBtn').onclick=async()=>{try{await copyTextSafe(buildCaregiverSummaryText());toast('보호자 전달용 요약 메시지를 복사했습니다.')}catch(e){console.error(e);toast('복사에 실패했습니다.')}};
-$('#nativeShareCaregiverBtn').onclick=async()=>{const text=buildCaregiverSummaryText();try{if(navigator.share){await navigator.share({title:'회복온 오늘의 회복 요약',text});toast('보호자에게 회복 요약을 공유했습니다.')}else{await copyTextSafe(text);toast('요약 메시지를 복사했습니다. 카카오톡·문자에 붙여넣어 전송하세요.')}}catch(e){if(e?.name!=='AbortError'){try{await copyTextSafe(text);toast('요약 메시지를 복사했습니다.')}catch(_){toast('공유에 실패했습니다.')}}}};
-
-window.addEventListener('online',()=>{setCloudStatus('busy','재연결 중');initCloud()});
-window.addEventListener('offline',setOffline);
-$('#cloudRetry').onclick=async()=>{if(lastFailedHistorySave){await retryHistorySave(lastFailedHistorySave);return}$('#syncNow').click()};
-$('#syncNow').onclick=async()=>{const button=$('#syncNow');if(button.disabled)return;setCloudStatus('busy','동기화 중');flashButton(button,'loading','동기화 중');try{await initCloud();if($('#store').classList.contains('online'))flashButton(button,'success','동기화 완료',1100);else flashButton(button,'error','다시 시도',1400)}catch(error){console.error('manual sync',error);setCloudStatus('error',cloudErrorText(error));flashButton(button,'error','다시 시도',1400)}};
-$('#retryApp').onclick=()=>{hideRecovery();render();if(cloudSession&&navigator.onLine)Promise.all([loadCloudWounds(),loadCloudHistory()]).then(()=>renderProfile()).catch(error=>{console.error(error);showRecovery('클라우드 데이터를 다시 불러오지 못했습니다.')})};
-$('#goHome').onclick=()=>{hideRecovery();$('#detail').classList.add('hidden');showPage('today')};
-$('#accountForm').onsubmit=submitAccountChange;
-$('#accountCancel').onclick=closeAccountModal;
-$('#accountModalClose').onclick=closeAccountModal;
-$('#accountModal').addEventListener('click',event=>{if(event.target.id==='accountModal')closeAccountModal()});
-$('#historyForm').onsubmit=submitHistoryForm;
-$('#historyCancel').onclick=closeHistoryModal;
-$('#historyModalClose').onclick=closeHistoryModal;
-$('#histStatus').onchange=syncHistoryEndVisibility;
-$('#histDate').onchange=()=>{if(!$('#histRehabStart').value||$('#histRehabStart').value<$('#histDate').value)$('#histRehabStart').value=$('#histDate').value};
-$('#historyModal').addEventListener('click',event=>{if(event.target.id==='historyModal')closeHistoryModal()});
-
-$('#historyDetailClose')?.addEventListener('click',closeHistoryDetailModal);
-$('#historyDetailModal')?.addEventListener('click',event=>{if(event.target.id==='historyDetailModal')closeHistoryDetailModal()});
-$('#histDetailEditBtn')?.addEventListener('click',()=>{const targetId=viewingHistoryDetailId;closeHistoryDetailModal();if(targetId)editHistory(targetId)});
-$('#histDetailDeleteBtn')?.addEventListener('click',async()=>{
-  const targetId=viewingHistoryDetailId;
-  if(!targetId||isGuardianMode())return;
-  if(!confirm('이전 수술 기록을 삭제할까요?'))return;
-  const btn=$('#histDetailDeleteBtn');
-  if(btn){btn.disabled=true;btn.textContent='삭제 중...'}
-  try{
-    await cloudDeleteHistory(targetId);
-    closeHistoryDetailModal();
-    renderProfile();
-    toast('이전 수술 기록을 삭제했습니다.');
-  }catch(error){
-    console.error('history delete',error);
-    toast('수술 기록 삭제에 실패했습니다.');
-  }finally{
-    if(btn){btn.disabled=false;btn.textContent='삭제'}
-  }
-});
-$('#openPainCriteriaBtn')?.addEventListener('click',()=>$('#painCriteriaModal')?.classList.remove('hidden'));
-$('#painCriteriaClose')?.addEventListener('click',()=>$('#painCriteriaModal')?.classList.add('hidden'));
-$('#painCriteriaConfirm')?.addEventListener('click',()=>$('#painCriteriaModal')?.classList.add('hidden'));
-$('#painCriteriaModal')?.addEventListener('click',event=>{if(event.target.id==='painCriteriaModal')$('#painCriteriaModal')?.classList.add('hidden')});
-const versionEl=$('#appVersion');
-if(versionEl)versionEl.textContent=`회복온 ${APP_VERSION}`;
-installButtonFeedback();
-initCloud().catch(error=>{console.error('startup',error);setCloudStatus('error',cloudErrorText(error))});
+$('#historyModalClose').onclick=closeHistoryModal;$('#historyCancel').onclick=closeHistoryModal;$('#historyForm').onsubmit=submitHistoryForm;$('#histStatus').onchange=syncHistoryEndField;$('#historyDetailClose').onclick=closeHistoryDetailModal;$('#histDetailEditBtn').onclick=()=>{const target=(state.surgeryHistory||[]).find(x=>String(x.id)===String(activeHistoryDetailId));closeHistoryDetailModal();if(target)editHistory(target)};$('#histDetailDeleteBtn').onclick=async()=>{const targetId=activeHistoryDetailId;closeHistoryDetailModal();if(targetId)await removeHistory(targetId)};$('#openPainCriteriaBtn').onclick=openPainCriteriaModal;$('#painCriteriaClose').onclick=closePainCriteriaModal;$('#painCriteriaConfirm').onclick=closePainCriteriaModal;$('#ackRedFlagBtn').onclick=()=>{if(isGuardianMode())return;const v=Math.max(7,Number($('#pain')?.value||7));commit(()=>{state.rehabHold={active:true,score:v,at:new Date().toISOString()}},'안전 가드레일 작동: 오늘의 재활 운동이 보류되었습니다. 통증이 지속되면 주치의와 상담하세요.')};$('#surgeryRegisterClose').onclick=closeSurgeryRegisterModal;$('#surgeryRegisterCancel').onclick=closeSurgeryRegisterModal;$('#surgeryRegisterForm').onsubmit=submitSurgeryRegisterForm;$('#regSurgeryType').onchange=e=>syncRegisterBodyPartOptions(e.target.value);$('#surgeryEditClose').onclick=closeSurgeryEditModal;$('#surgeryEditCancel').onclick=closeSurgeryEditModal;$('#surgeryEditForm').onsubmit=submitSurgeryEditForm;$$('[data-preset-surgery]').forEach(btn=>btn.onclick=()=>{$('#editSurgeryName').value=btn.dataset.presetSurgery;$('#editBodyPart').value=btn.dataset.presetPart||''});$('#caregiverModalClose').onclick=closeCaregiverModal;['#shareProgressChk','#sharePainChk','#shareVisitChk','#sharePhaseChk'].forEach(sel=>$(sel)?.addEventListener('change',updateCaregiverPreview));$('#copyCaregiverBtn').onclick=async()=>{try{await copyTextSafe(buildCaregiverSummaryText());toast('보호자 회복 요약을 복사했습니다.')}catch(err){console.error(err);toast('복사하지 못했습니다.')}};$('#nativeShareCaregiverBtn').onclick=async()=>{const text=buildCaregiverSummaryText();if(navigator.share){try{await navigator.share({title:'회복온 · 오늘의 회복 상태',text});closeCaregiverModal();return}catch(err){if(err?.name==='AbortError')return}}try{await copyTextSafe(text);toast('공유 창이 지원되지 않아 요약 텍스트를 복사했습니다.')}catch(_){toast('복사하지 못했습니다.')}};$('#accountModalClose').onclick=closeAccountModal;$('#accountCancel').onclick=closeAccountModal;$('#accountForm').onsubmit=submitAccountModal;document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#accountModal').classList.contains('hidden'))closeAccountModal();if(event.key==='Escape'&&!$('#historyDetailModal').classList.contains('hidden'))closeHistoryDetailModal();if(event.key==='Escape'&&!$('#painCriteriaModal').classList.contains('hidden'))closePainCriteriaModal();if(event.key==='Escape'&&!$('#historyModal').classList.contains('hidden'))closeHistoryModal();if(event.key==='Escape'&&!$('#surgeryRegisterModal').classList.contains('hidden'))closeSurgeryRegisterModal();if(event.key==='Escape'&&!$('#surgeryEditModal').classList.contains('hidden'))closeSurgeryEditModal();if(event.key==='Escape'&&!$('#caregiverModal').classList.contains('hidden'))closeCaregiverModal();if(event.key==='Escape'&&!$('#signupModal').classList.contains('hidden'))closeSignupModal();if(event.key==='Escape'&&!$('#forgotModal').classList.contains('hidden'))closeForgotModal()});setInterval(maybeTriggerReminders,30000);initCloud()}
+initApp();
 </script></body></html>
