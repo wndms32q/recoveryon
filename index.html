@@ -509,9 +509,9 @@ nav button.active svg{stroke:var(--primary);stroke-width:2.3;transform:translate
   </form>
 </section>
 
-<div class="app"><header><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="head"><div class="head-title-row"><b>회복온</b><span id="store" class="store">확인 중</span></div><small id="headerRecoveryInfo"></small></div><div class="header-actions"><button id="syncNow" class="icon-btn" aria-label="클라우드 다시 동기화" title="동기화"><span class="button-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span></button></div></header><main id="main"><div id="cloudStrip" class="cloud-strip hidden"><div><small id="lastSync" class="muted">클라우드 동기화 대기 중</small></div><button id="cloudRetry" class="mini-btn hidden" type="button">다시 시도</button></div><section id="today" class="page active"><div id="todayRecovery"></div><div id="patientChecklistCard" class="card"><div class="between"><h2>오늘의 체크리스트</h2><span class="badge" id="taskCount">0/4</span></div><div id="taskList"></div></div><div id="painCard" class="card pain-card"><div class="pain-header" style="align-items:center"><div style="display:flex;align-items:center;gap:7px"><h2>통증 자가 평가 (NRS)</h2><button type="button" id="openPainCriteriaBtn" class="info-pill-btn" aria-label="통증 척도 기준 보기">ⓘ 기준</button></div><div class="pain-score-badge"><b id="painValue">3</b><span>/ 10</span></div></div><div class="pain-status-banner"><span class="pain-status-dot"></span><div class="pain-status-text"><strong id="painLevelTitle">경미한 통증 (1~3점)</strong></div></div><div id="painScaleGrid" class="pain-scale-grid" role="group" aria-label="통증 점수 0~10 선택"></div><div class="pain-slider-wrap"><input id="pain" class="pain-range" type="range" min="0" max="10" step="1" value="3"><div class="pain-scale-labels"><span>0 통증 없음</span><span>5 중등도</span><span>10 극심함</span></div></div><button type="button" id="togglePainChipsBtn" class="accordion-toggle" aria-expanded="false"><span id="togglePainChipsLabel">+ 통증 양상·상황 선택</span><span class="chev" id="togglePainChipsChev">▾</span></button><div id="painChipsWrap" class="hidden"><div class="chip-section"><div class="chip-label"><span>통증 양상 <span class="muted">(복수 선택)</span></span></div><div id="painQualityChips" class="chip-group"></div></div><div class="chip-section" style="border-top:0;padding-top:8px;margin-top:4px"><div class="chip-label"><span>발생 상황 <span class="muted">(복수 선택)</span></span></div><div id="painTriggerChips" class="chip-group"></div></div></div><label class="pain-med-check"><input id="painMedRelieved" type="checkbox"><span>진통제 복용 후 통증이 완화되었어요</span></label><button type="button" id="togglePainMemo" class="pain-memo-toggle">+ 추가 메모 입력하기 (선택)</button><div id="painMemoBox" class="pain-memo-box hidden"><textarea id="painNote" maxlength="500" placeholder="예: 계단 내려갈 때 무릎 안쪽이 시큰거림, 냉찜질 후 호전됨"></textarea><div id="painNoteCount" class="muted char-count">0/500</div></div><button id="painSave" class="btn primary" style="width:100%;margin-top:12px">통증 평가 기록 저장</button><div id="clinicalRedFlagAlert" class="red-flag-alert" role="alert"><div class="red-flag-title">🚨 급성 통증 위험 신호(Red Flag) 감지 — 재활 일시 보류</div><div class="red-flag-desc">입력하신 <strong>NRS 통증 점수가 7점 이상(중증 통증)</strong>으로 확인되었습니다.<br>본 앱은 의학적 진단이나 처방을 대신하지 않습니다. 안전을 위해 <strong>오늘의 재활 운동 진행을 즉시 중단</strong>하고, 기록된 통증·상처 리포트를 지참하여 담당 주치의와 상담하세요.</div><button type="button" id="ackRedFlagBtn" class="red-flag-btn">주의사항 확인 및 오늘 운동 보류하기</button></div></div><div id="appVersion" class="app-version app-version-footer" aria-label="앱 버전">회복온 v3.2.1</div></section><section id="meds" class="page"><div class="card"><div class="between" style="margin-bottom:6px"><h1 id="medsPageTitle" style="margin:0">오늘의 약 복용</h1><span id="medsPageBadge" class="badge hidden"></span></div><div id="medList"></div></div></section><section id="rehab" class="page"><div class="section-tabs" role="tablist" aria-label="재활 화면 전환"><button type="button" class="section-tab active" data-rehab-tab="plan" aria-selected="true">오늘의 재활</button><button type="button" class="section-tab" data-rehab-tab="evidence" aria-selected="false">의학·통계 근거</button></div><div id="rehabPlanPane"><div class="hero"><small id="rehabHeroSub">오늘의 재활 일정</small><h1 id="rehabHeroTitle">오늘의 재활</h1><div class="between"><span>진행 달성률</span><b id="rehabPct"></b></div></div><div id="rehabList"></div></div><div id="rehabEvidencePane" class="hidden"><div class="card"><h2>재활 프로토콜 의학·통계 근거</h2><div class="help-step"><b>1. 대한정형외과학회(KOA) · 미국정형외과학회(AAOS) TKR 재활 지침</b><p class="muted">① <b>발목 펌핑·Q-setting</b>: 심부정맥혈전증(DVT) 예방 및 수술 직후 대퇴사두근 억제(AMI) 극복<br>② <b>관절 가동범위(ROM) 운동</b>: 관절낭 유착·강직 예방 및 보행·계단 기능 각도(굴곡 90~120°·완전 신전 0°) 확보<br>③ <b>SLR·보조기 체중 부하 보행</b>: 인공관절 지지 근력 강화 및 조기 보행 자립</p></div><div class="help-step"><b>2. 다빈도 수술 수요 및 퇴원 후 재활 통계 (건보공단 · 심평원)</b><p class="muted">국민건강보험공단 『주요수술통계연보』에 따르면 슬관절 치환술은 연간 약 8~9만 건 시행되는 대표 다빈도 수술이며, 건강보험심사평가원 『진료비통계지표』상 평균 재원일수 단축으로 퇴원 후 가정 내 단계별 재활 관리가 핵심입니다.</p></div><div class="help-step"><b>3. 급성 통증(NRS 7점 이상) 자동 보류 안전 기준 (IASP)</b><p class="muted">국제통증연구학회(IASP) NRS 척도상 7점 이상 중증 통증 발생 시 과부하에 의한 관절 손상을 막기 위해 당일 재활을 자동 보류하고 주치의 상담을 권고합니다.</p></div><p class="warn">본 재활 일정과 근거는 자가 관리를 돕는 참고 정보이며, 구체적 각도와 부하 시점은 <strong>담당 주치의 처방</strong>을 최우선으로 따릅니다.</p></div></div></section><section id="records" class="page"><div class="card"><div class="between" style="margin-bottom:12px"><h1 id="recordsPageTitle" style="margin:0">회복 기록</h1><span id="recordsPageBadge" class="badge hidden"></span></div><div class="grid"><button class="menu" data-detail="wound"><span>상처 기록 달력</span><small id="woundCount">0건</small></button><button class="menu" data-detail="timeline"><span>상처 사진 타임라인</span><small id="timelineCount">사진 0장</small></button><button class="menu" data-detail="trend"><span>회복 추이 분석</span><small id="trendSummaryBadge">최근 7·30일</small></button><button class="menu" data-detail="weekly"><span>주간 회복 리포트</span><small>진료용 PDF</small></button><button class="menu" id="openCaregiverFromRecords"><span>보호자 요약 공유</span><small>항목 선택 공유</small></button><button class="menu" data-detail="pain"><span>통증 평가 이력</span><small id="painHistoryBadge">0건</small></button><button class="menu" data-detail="summary"><span>진료 요약 카드</span><small>핵심 요약</small></button><button class="menu" data-detail="symptom"><span>증상 기록</span><small id="symptomCountBadge">0건</small></button></div></div></section><section id="profile" class="page"><div id="profileContent"></div></section><textarea id="rehabNote" class="hidden" aria-hidden="true"></textarea></main><nav><button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>오늘</span></button><button data-page="meds"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg><span>복약</span></button><button data-page="rehab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg><span>재활</span></button><button data-page="records"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>기록</span></button><button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg><span>내 정보</span></button></nav><button id="toast" class="toast hidden"></button><section id="detail" class="detail hidden"><div class="detailhead"><button id="back" class="btn secondary" style="min-height:36px;padding:6px 11px">← 뒤로</button><b id="detailTitle">상세</b></div><div id="detailBody" class="detailbody"></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<div class="app"><header><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="head"><div class="head-title-row"><b>회복온</b><span id="store" class="store">확인 중</span></div><small id="headerRecoveryInfo"></small></div><div class="header-actions"><button id="syncNow" class="icon-btn" aria-label="클라우드 다시 동기화" title="동기화"><span class="button-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span></button></div></header><main id="main"><div id="cloudStrip" class="cloud-strip hidden"><div><small id="lastSync" class="muted">클라우드 동기화 대기 중</small></div><button id="cloudRetry" class="mini-btn hidden" type="button">다시 시도</button></div><section id="today" class="page active"><div id="todayRecovery"></div><div id="patientChecklistCard" class="card"><div class="between"><h2>오늘의 체크리스트</h2><span class="badge" id="taskCount">0/4</span></div><div id="taskList"></div></div><div id="painCard" class="card pain-card"><div class="pain-header" style="align-items:center"><div style="display:flex;align-items:center;gap:7px"><h2>통증 자가 평가 (NRS)</h2><button type="button" id="openPainCriteriaBtn" class="info-pill-btn" aria-label="통증 척도 기준 보기">ⓘ 기준</button></div><div class="pain-score-badge"><b id="painValue">3</b><span>/ 10</span></div></div><div class="pain-status-banner"><span class="pain-status-dot"></span><div class="pain-status-text"><strong id="painLevelTitle">경미한 통증 (1~3점)</strong></div></div><div id="painScaleGrid" class="pain-scale-grid" role="group" aria-label="통증 점수 0~10 선택"></div><div class="pain-slider-wrap"><input id="pain" class="pain-range" type="range" min="0" max="10" step="1" value="3"><div class="pain-scale-labels"><span>0 통증 없음</span><span>5 중등도</span><span>10 극심함</span></div></div><button type="button" id="togglePainChipsBtn" class="accordion-toggle" aria-expanded="false"><span id="togglePainChipsLabel">+ 통증 양상·상황 선택</span><span class="chev" id="togglePainChipsChev">▾</span></button><div id="painChipsWrap" class="hidden"><div class="chip-section"><div class="chip-label"><span>통증 양상 <span class="muted">(복수 선택)</span></span></div><div id="painQualityChips" class="chip-group"></div></div><div class="chip-section" style="border-top:0;padding-top:8px;margin-top:4px"><div class="chip-label"><span>발생 상황 <span class="muted">(복수 선택)</span></span></div><div id="painTriggerChips" class="chip-group"></div></div></div><label class="pain-med-check"><input id="painMedRelieved" type="checkbox"><span>진통제 복용 후 통증이 완화되었어요</span></label><button type="button" id="togglePainMemo" class="pain-memo-toggle">+ 추가 메모 입력하기 (선택)</button><div id="painMemoBox" class="pain-memo-box hidden"><textarea id="painNote" maxlength="500" placeholder="예: 계단 내려갈 때 무릎 안쪽이 시큰거림, 냉찜질 후 호전됨"></textarea><div id="painNoteCount" class="muted char-count">0/500</div></div><button id="painSave" class="btn primary" style="width:100%;margin-top:12px">통증 평가 기록 저장</button><div id="clinicalRedFlagAlert" class="red-flag-alert" role="alert"><div class="red-flag-title">🚨 급성 통증 위험 신호(Red Flag) 감지 — 재활 일시 보류</div><div class="red-flag-desc">입력하신 <strong>NRS 통증 점수가 7점 이상(중증 통증)</strong>으로 확인되었습니다.<br>본 앱은 의학적 진단이나 처방을 대신하지 않습니다. 안전을 위해 <strong>오늘의 재활 운동 진행을 즉시 중단</strong>하고, 기록된 통증·상처 리포트를 지참하여 담당 주치의와 상담하세요.</div><button type="button" id="ackRedFlagBtn" class="red-flag-btn">주의사항 확인 및 오늘 운동 보류하기</button></div></div><div id="appVersion" class="app-version app-version-footer" aria-label="앱 버전">회복온 v3.2.2</div></section><section id="meds" class="page"><div class="card"><div class="between" style="margin-bottom:6px"><h1 id="medsPageTitle" style="margin:0">오늘의 약 복용</h1><span id="medsPageBadge" class="badge hidden"></span></div><div id="medList"></div></div></section><section id="rehab" class="page"><div class="section-tabs" role="tablist" aria-label="재활 화면 전환"><button type="button" class="section-tab active" data-rehab-tab="plan" aria-selected="true">오늘의 재활</button><button type="button" class="section-tab" data-rehab-tab="evidence" aria-selected="false">의학·통계 근거</button></div><div id="rehabPlanPane"><div class="hero"><small id="rehabHeroSub">오늘의 재활 일정</small><h1 id="rehabHeroTitle">오늘의 재활</h1><div class="between"><span>진행 달성률</span><b id="rehabPct"></b></div></div><div id="rehabList"></div></div><div id="rehabEvidencePane" class="hidden"><div class="card"><h2>재활 프로토콜 의학·통계 근거</h2><div class="help-step"><b>1. 대한정형외과학회(KOA) · 미국정형외과학회(AAOS) TKR 재활 지침</b><p class="muted">① <b>발목 펌핑·Q-setting</b>: 심부정맥혈전증(DVT) 예방 및 수술 직후 대퇴사두근 억제(AMI) 극복<br>② <b>관절 가동범위(ROM) 운동</b>: 관절낭 유착·강직 예방 및 보행·계단 기능 각도(굴곡 90~120°·완전 신전 0°) 확보<br>③ <b>SLR·보조기 체중 부하 보행</b>: 인공관절 지지 근력 강화 및 조기 보행 자립</p></div><div class="help-step"><b>2. 다빈도 수술 수요 및 퇴원 후 재활 통계 (건보공단 · 심평원)</b><p class="muted">국민건강보험공단 『주요수술통계연보』에 따르면 슬관절 치환술은 연간 약 8~9만 건 시행되는 대표 다빈도 수술이며, 건강보험심사평가원 『진료비통계지표』상 평균 재원일수 단축으로 퇴원 후 가정 내 단계별 재활 관리가 핵심입니다.</p></div><div class="help-step"><b>3. 급성 통증(NRS 7점 이상) 자동 보류 안전 기준 (IASP)</b><p class="muted">국제통증연구학회(IASP) NRS 척도상 7점 이상 중증 통증 발생 시 과부하에 의한 관절 손상을 막기 위해 당일 재활을 자동 보류하고 주치의 상담을 권고합니다.</p></div><p class="warn">본 재활 일정과 근거는 자가 관리를 돕는 참고 정보이며, 구체적 각도와 부하 시점은 <strong>담당 주치의 처방</strong>을 최우선으로 따릅니다.</p></div></div></section><section id="records" class="page"><div class="card"><div class="between" style="margin-bottom:12px"><h1 id="recordsPageTitle" style="margin:0">회복 기록</h1><span id="recordsPageBadge" class="badge hidden"></span></div><div class="grid"><button class="menu" data-detail="wound"><span>상처 기록 달력</span><small id="woundCount">0건</small></button><button class="menu" data-detail="timeline"><span>상처 사진 타임라인</span><small id="timelineCount">사진 0장</small></button><button class="menu" data-detail="trend"><span>회복 추이 분석</span><small id="trendSummaryBadge">최근 7·30일</small></button><button class="menu" data-detail="weekly"><span>주간 회복 리포트</span><small>진료용 PDF</small></button><button class="menu" id="openCaregiverFromRecords"><span>보호자 요약 공유</span><small>항목 선택 공유</small></button><button class="menu" data-detail="pain"><span>통증 평가 이력</span><small id="painHistoryBadge">0건</small></button><button class="menu" data-detail="summary"><span>진료 요약 카드</span><small>핵심 요약</small></button><button class="menu" data-detail="symptom"><span>증상 기록</span><small id="symptomCountBadge">0건</small></button></div></div></section><section id="profile" class="page"><div id="profileContent"></div></section><textarea id="rehabNote" class="hidden" aria-hidden="true"></textarea></main><nav><button class="active" data-page="today"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>오늘</span></button><button data-page="meds"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.5 9.5 5 5"/></svg><span>복약</span></button><button data-page="rehab"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg><span>재활</span></button><button data-page="records"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>기록</span></button><button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg><span>내 정보</span></button></nav><button id="toast" class="toast hidden"></button><section id="detail" class="detail hidden"><div class="detailhead"><button id="back" class="btn secondary" style="min-height:36px;padding:6px 11px">← 뒤로</button><b id="detailTitle">상세</b></div><div id="detailBody" class="detailbody"></div></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 'use strict';
-const APP_VERSION='v3.2.1';
+const APP_VERSION='v3.2.2';
 const APP_VERSION_LABEL='보호자 전용 돌봄·관찰 대시보드 · 실시간 응원 및 공유 체크리스트';
 const KEY='recoveryon-calendar-v3';
 const CLOUD_CACHE_KEY='recoveryon-cloud-record-cache-v1';
@@ -532,17 +532,24 @@ let careNotesRealtimeChannel=null;
 function stopCollaborationChannels(){
   if(cheerRealtimeChannel){try{supabaseClient.removeChannel(cheerRealtimeChannel)}catch(_){}cheerRealtimeChannel=null}
   if(careNotesRealtimeChannel){try{supabaseClient.removeChannel(careNotesRealtimeChannel)}catch(_){}careNotesRealtimeChannel=null}
+  if(patientCheerPollTimer){clearInterval(patientCheerPollTimer);patientCheerPollTimer=null}
 }
 async function loadGuardianCheers(){
   const ownerId=activeDataOwnerId();
   if(!cloudSession||!ownerId)return;
+  let tableRows=[];
   try{
-    const {data,error}=await withTimeout(supabaseClient.from('guardian_cheers').select('*').eq('patient_id',ownerId).order('created_at',{ascending:false}).limit(10),8000);
+    const {data,error}=await withTimeout(supabaseClient.from('guardian_cheers').select('*').eq('patient_id',ownerId).order('created_at',{ascending:false}).limit(15),8000);
     if(error)throw error;
-    guardianCheers=data||[];
+    tableRows=data||[];
   }catch(err){
     if(String(err?.code)!=='42P01'&&String(err?.code)!=='PGRST205')console.warn('loadGuardianCheers:',err);
   }
+  const stateRows=Array.isArray(state.cheers)?state.cheers:[];
+  const merged=[...tableRows,...stateRows];
+  const map=new Map();
+  merged.forEach(c=>{if(c&&c.id&&!map.has(String(c.id)))map.set(String(c.id),c)});
+  guardianCheers=[...map.values()].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,15);
 }
 async function loadCareNotes(){
   const ownerId=activeDataOwnerId();
@@ -555,6 +562,20 @@ async function loadCareNotes(){
     if(String(err?.code)!=='42P01'&&String(err?.code)!=='PGRST205')console.warn('loadCareNotes:',err);
   }
 }
+let patientCheerPollTimer=null;
+function checkAndNotifyNewCheer(prevTopId){
+  const top=guardianCheers[0];
+  if(!isGuardianMode()&&top?.id&&String(top.id)!==String(prevTopId)){
+    const seenKey='recoveryon-seen-cheer-'+top.id;
+    if(!localStorage.getItem(seenKey)){
+      localStorage.setItem(seenKey,'1');
+      toast(`💌 ${top.guardian_name||'보호자'}님의 응원 메시지가 도착했습니다!`);
+      if('Notification'in window&&Notification.permission==='granted'){
+        try{new Notification('회복온 · 보호자 응원 도착',{body:`${top.guardian_name||'보호자'}: ${top.message}`})}catch(_){}
+      }
+    }
+  }
+}
 function subscribeCollaborationChannels(patientId){
   stopCollaborationChannels();
   if(!patientId||!cloudSession)return;
@@ -563,8 +584,15 @@ function subscribeCollaborationChannels(patientId){
       const prevTopId=guardianCheers[0]?.id||null;
       await loadGuardianCheers();
       renderTodayRecovery();
-      if(!isGuardianMode()&&guardianCheers[0]?.id&&guardianCheers[0].id!==prevTopId){
-        toast(`💌 ${guardianCheers[0].guardian_name||'보호자'}님의 응원 메시지가 도착했습니다!`);
+      checkAndNotifyNewCheer(prevTopId);
+    })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'profiles',filter:`id=eq.${patientId}`},async payload=>{
+      if(!isGuardianMode()&&payload?.new?.recovery_state?.cheers){
+        const prevTopId=guardianCheers[0]?.id||null;
+        state.cheers=payload.new.recovery_state.cheers;
+        await loadGuardianCheers();
+        renderTodayRecovery();
+        checkAndNotifyNewCheer(prevTopId);
       }
     })
     .subscribe();
@@ -574,6 +602,22 @@ function subscribeCollaborationChannels(patientId){
       renderTodayRecovery();
     })
     .subscribe();
+  if(patientCheerPollTimer){clearInterval(patientCheerPollTimer);patientCheerPollTimer=null}
+  if(!isGuardianMode()){
+    patientCheerPollTimer=setInterval(async()=>{
+      if(!cloudSession||!navigator.onLine||document.hidden)return;
+      const prevTopId=guardianCheers[0]?.id||null;
+      try{
+        const {data:pProf}=await supabaseClient.from('profiles').select('recovery_state').eq('id',patientId).maybeSingle();
+        if(pProf?.recovery_state?.cheers)state.cheers=pProf.recovery_state.cheers;
+        await Promise.all([loadGuardianCheers(),loadCareNotes()]);
+        if((guardianCheers[0]?.id||null)!==prevTopId){
+          renderTodayRecovery();
+          checkAndNotifyNewCheer(prevTopId);
+        }
+      }catch(_){}
+    },10000);
+  }
 }
 async function sendGuardianCheer(rawMessage){
   if(!cloudSession||!isGuardianMode())return false;
@@ -581,21 +625,44 @@ async function sendGuardianCheer(rawMessage){
   const message=String(rawMessage||'').trim();
   if(!patientId){toast('연결된 환자 정보를 확인할 수 없습니다.');return false}
   if(!message){toast('응원 메시지를 입력하거나 선택해 주세요.');return false}
-  const {error}=await withTimeout(supabaseClient.from('guardian_cheers').insert({
+  const cheerObj={
+    id:crypto.randomUUID(),
     patient_id:patientId,
     guardian_id:cloudSession.user.id,
     guardian_name:userProfile?.name||'보호자',
-    message
-  }),10000);
-  if(error){
-    console.error('sendGuardianCheer',error);
-    if(String(error.code)==='42P01'||String(error.code)==='PGRST205'){
-      toast('Supabase에 guardian_cheers 테이블을 먼저 생성해 주세요.');
-    }else{
-      toast('응원 메시지 전송에 실패했습니다.');
-    }
-    return false;
+    message,
+    created_at:new Date().toISOString()
+  };
+  let insertedToTable=false;
+  let tableErr=null;
+  try{
+    const {error}=await withTimeout(supabaseClient.from('guardian_cheers').insert(cheerObj),8000);
+    if(error)throw error;
+    insertedToTable=true;
+  }catch(err){
+    tableErr=err;
+    console.warn('guardian_cheers insert fallback:',err);
   }
+  if(!insertedToTable){
+    try{
+      const {data:pProf,error:fetchErr}=await withTimeout(supabaseClient.from('profiles').select('recovery_state').eq('id',patientId).single(),8000);
+      if(fetchErr)throw fetchErr;
+      const nextState=normalizeState(pProf?.recovery_state||state);
+      nextState.cheers=[cheerObj,...(Array.isArray(nextState.cheers)?nextState.cheers:[])].slice(0,15);
+      const {error:updErr}=await withTimeout(supabaseClient.from('profiles').update({
+        recovery_state:compact(nextState),
+        updated_at:new Date().toISOString()
+      }).eq('id',patientId),8000);
+      if(updErr)throw updErr;
+      state=nextState;
+    }catch(fbErr){
+      console.error('sendGuardianCheer all failed:',tableErr,fbErr);
+      const code=tableErr?.code||fbErr?.code||'';
+      toast(`응원 전송 실패${code?' ('+code+')':''}: Supabase 권한 또는 네트워크를 확인해 주세요.`);
+      return false;
+    }
+  }
+  guardianCheers=[cheerObj,...guardianCheers.filter(c=>c.id!==cheerObj.id)].slice(0,15);
   await loadGuardianCheers();
   renderTodayRecovery();
   toast('환자분께 응원 한마디를 전송했습니다.');
@@ -603,8 +670,15 @@ async function sendGuardianCheer(rawMessage){
 }
 async function deleteGuardianCheer(id){
   if(!cloudSession||!id)return;
-  const {error}=await withTimeout(supabaseClient.from('guardian_cheers').delete().eq('id',id),8000);
-  if(error){toast('응원 메시지 삭제에 실패했습니다.');return}
+  const patientId=activeDataOwnerId();
+  await supabaseClient.from('guardian_cheers').delete().eq('id',id).catch(()=>{});
+  if(patientId&&Array.isArray(state.cheers)&&state.cheers.some(c=>String(c.id)===String(id))){
+    const nextState=normalizeState(state);
+    nextState.cheers=nextState.cheers.filter(c=>String(c.id)!==String(id));
+    await supabaseClient.from('profiles').update({recovery_state:compact(nextState),updated_at:new Date().toISOString()}).eq('id',patientId).catch(()=>{});
+    state=nextState;
+  }
+  guardianCheers=guardianCheers.filter(c=>String(c.id)!==String(id));
   await loadGuardianCheers();
   renderTodayRecovery();
   toast('응원 메시지를 삭제했습니다.');
@@ -920,7 +994,7 @@ function saveCloudCache(records){try{localStorage.setItem(cloudCacheKey(),JSON.s
 function loadCloudCache(){const value=safeParse(localStorage.getItem(cloudCacheKey()),null);return Array.isArray(value?.records)?value.records:[]}
 function isCloudRecord(record){return typeof record?.id==='string'&&record.id.includes('-')}
 function mergeWoundRecords(primary,secondary){const map=new Map();for(const record of [...(primary||[]),...(secondary||[])]){if(!record)continue;const key=record.id||`${record.recordDate||record.savedDate}|${record.createdAt||record.savedAt||record.note}`;if(!map.has(key))map.set(key,record)}return [...map.values()].sort((a,b)=>new Date(b.createdAt||b.savedDate||0)-new Date(a.createdAt||a.savedDate||0))}
-function normalizeState(v){v=clone(v||initial);v.patient=v.patient&&typeof v.patient==='object'?v.patient:{name:'연주은',patientNo:'P-001',surgeryName:'우측 슬관절 전치환술 (무릎 인공관절 수술)',bodyPart:'오른쪽 무릎',surgeryDate:dateInput(new Date(Date.now()-7*86400000)),nextVisitDate:dateInput(new Date(Date.now()+7*86400000)),nextVisitNote:'정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰'};v.patient.patientNo=v.patient.patientNo||'P-001';if(!v.patient.surgeryName||v.patient.surgeryName==='무릎 수술'){v.patient.surgeryName='우측 슬관절 전치환술 (무릎 인공관절 수술)';v.patient.bodyPart='오른쪽 무릎';}v.patient.bodyPart=v.patient.bodyPart||'오른쪽 무릎';v.patient.surgeryDate=v.patient.surgeryDate||dateInput(new Date(Date.now()-7*86400000));if(v.patient.nextVisitDate===undefined)v.patient.nextVisitDate=dateInput(new Date(Date.now()+7*86400000));if(v.patient.nextVisitNote===undefined)v.patient.nextVisitNote='정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰';v.tasks=Array.isArray(v.tasks)&&v.tasks.length?v.tasks:clone(initial.tasks);v.meds=Array.isArray(v.meds)&&v.meds.length?v.meds:clone(initial.meds);const legacyRehabTitles=['발목 펌프 운동','보행 연습','회복 상태 기록'];const prevMeniscusTitles=['대퇴사두근 힘주기 (Q-setting)','누워서 다리 들어 올리기 (SLR)','부분 체중 부하 평지 보행 훈련'];const rawRehab=Array.isArray(v.rehab)&&v.rehab.length?v.rehab:clone(initial.rehab);const isLegacyRehab=rawRehab.length===3&&(rawRehab.every((r,idx)=>r&&r.title===legacyRehabTitles[idx])||rawRehab.every((r,idx)=>r&&r.title===prevMeniscusTitles[idx]));v.rehab=isLegacyRehab?clone(initial.rehab):rawRehab;v.pain=(Array.isArray(v.pain)?v.pain:clone(initial.pain)).filter(p=>p&&typeof p==='object'&&Number.isFinite(Number(p.value))&&Number(p.value)>=0&&Number(p.value)<=10).map(p=>({...p,value:Math.round(Number(p.value)*10)/10,note:typeof p.note==='string'?p.note:'',at:p.at&&!Number.isNaN(new Date(p.at).getTime())?p.at:new Date().toISOString()}));v.symptoms=Array.isArray(v.symptoms)?v.symptoms:[];v.feedback=Array.isArray(v.feedback)?v.feedback.map(item=>item&&item.message==='등록한 기록을 확인했습니다.'?{...item,message:'회복 기록을 꾸준히 남겨보세요.'}:item):[];v.surgeryHistory=Array.isArray(v.surgeryHistory)?v.surgeryHistory:[];v.rehabHold=v.rehabHold&&typeof v.rehabHold==='object'&&v.rehabHold.active?v.rehabHold:null;v.notificationSettings={medications:true,rehab:true,wound:false,pain:false,...(v.notificationSettings||{})};v.meds=v.meds.map((m,i)=>({...m,time:m.time||['08:00','13:00','20:00'][i]||'08:00',notify:m.notify!==false}));v.wounds=(Array.isArray(v.wounds)?v.wounds:[]).filter(r=>r&&r.savedDate&&!Number.isNaN(new Date(r.savedDate).getTime())).map(r=>({...r,recordDate:r.recordDate||dateInput(new Date(r.savedDate)),images:(Array.isArray(r.images)?r.images:[]).map(i=>({...i}))}));return v}
+function normalizeState(v){v=clone(v||initial);v.patient=v.patient&&typeof v.patient==='object'?v.patient:{name:'연주은',patientNo:'P-001',surgeryName:'우측 슬관절 전치환술 (무릎 인공관절 수술)',bodyPart:'오른쪽 무릎',surgeryDate:dateInput(new Date(Date.now()-7*86400000)),nextVisitDate:dateInput(new Date(Date.now()+7*86400000)),nextVisitNote:'정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰'};v.patient.patientNo=v.patient.patientNo||'P-001';if(!v.patient.surgeryName||v.patient.surgeryName==='무릎 수술'){v.patient.surgeryName='우측 슬관절 전치환술 (무릎 인공관절 수술)';v.patient.bodyPart='오른쪽 무릎';}v.patient.bodyPart=v.patient.bodyPart||'오른쪽 무릎';v.patient.surgeryDate=v.patient.surgeryDate||dateInput(new Date(Date.now()-7*86400000));if(v.patient.nextVisitDate===undefined)v.patient.nextVisitDate=dateInput(new Date(Date.now()+7*86400000));if(v.patient.nextVisitNote===undefined)v.patient.nextVisitNote='정형외과 외래 · 실밥 확인 및 X-ray 경과 관찰';v.tasks=Array.isArray(v.tasks)&&v.tasks.length?v.tasks:clone(initial.tasks);v.meds=Array.isArray(v.meds)&&v.meds.length?v.meds:clone(initial.meds);const legacyRehabTitles=['발목 펌프 운동','보행 연습','회복 상태 기록'];const prevMeniscusTitles=['대퇴사두근 힘주기 (Q-setting)','누워서 다리 들어 올리기 (SLR)','부분 체중 부하 평지 보행 훈련'];const rawRehab=Array.isArray(v.rehab)&&v.rehab.length?v.rehab:clone(initial.rehab);const isLegacyRehab=rawRehab.length===3&&(rawRehab.every((r,idx)=>r&&r.title===legacyRehabTitles[idx])||rawRehab.every((r,idx)=>r&&r.title===prevMeniscusTitles[idx]));v.rehab=isLegacyRehab?clone(initial.rehab):rawRehab;v.pain=(Array.isArray(v.pain)?v.pain:clone(initial.pain)).filter(p=>p&&typeof p==='object'&&Number.isFinite(Number(p.value))&&Number(p.value)>=0&&Number(p.value)<=10).map(p=>({...p,value:Math.round(Number(p.value)*10)/10,note:typeof p.note==='string'?p.note:'',at:p.at&&!Number.isNaN(new Date(p.at).getTime())?p.at:new Date().toISOString()}));v.symptoms=Array.isArray(v.symptoms)?v.symptoms:[];v.feedback=Array.isArray(v.feedback)?v.feedback.map(item=>item&&item.message==='등록한 기록을 확인했습니다.'?{...item,message:'회복 기록을 꾸준히 남겨보세요.'}:item):[];v.surgeryHistory=Array.isArray(v.surgeryHistory)?v.surgeryHistory:[];v.cheers=Array.isArray(v.cheers)?v.cheers:[];v.rehabHold=v.rehabHold&&typeof v.rehabHold==='object'&&v.rehabHold.active?v.rehabHold:null;v.notificationSettings={medications:true,rehab:true,wound:false,pain:false,...(v.notificationSettings||{})};v.meds=v.meds.map((m,i)=>({...m,time:m.time||['08:00','13:00','20:00'][i]||'08:00',notify:m.notify!==false}));v.wounds=(Array.isArray(v.wounds)?v.wounds:[]).filter(r=>r&&r.savedDate&&!Number.isNaN(new Date(r.savedDate).getTime())).map(r=>({...r,recordDate:r.recordDate||dateInput(new Date(r.savedDate)),images:(Array.isArray(r.images)?r.images:[]).map(i=>({...i}))}));return v}
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.version===1)return normalizeState(v)}catch(e){console.error(e)}return normalizeState(initial)}
 function save(){if(isGuardianMode())return true;recordBackup('before-local-save');try{localStorage.setItem(KEY,JSON.stringify(compact(state)));syncPatientSnapshotToCloud();return true}catch(e){console.error(e);setCloudStatus('error','기기 저장 오류');return false}}
 function compact(v){const c=clone(v);c.wounds.forEach(r=>r.images.forEach(i=>i.src=i.src&&i.src.length<500000?i.src:''));return c}
@@ -1155,6 +1229,7 @@ async function handleAuthenticatedSession(fromManualLogin=false){
     }
     render();
     renderProfile();
+    if(!isGuardianMode())checkAndNotifyNewCheer(null);
     if(fromManualLogin){
       toast(isGuardianMode()?`${linkedPatientProfile?.name||'환자'} 님의 보호자 모드로 로그인했습니다.`:'로그인되었습니다.');
     }
@@ -1657,8 +1732,6 @@ function renderTodayRecovery(){
       </div>
     `).join(''):'<div class="muted" style="margin-top:8px;font-size:12px">아직 보낸 응원 메시지가 없습니다. 위 버튼을 눌러 첫 응원을 보내보세요!</div>';
 
-    const rows=state.rehab.map(x=>`<div class="settings-row"><div><strong>${esc(x.title)}</strong><small>${esc(x.time)}</small></div><span class="status-pill ${isTodayRehabHeld?'pending':(x.done?'done':'active')}">${isTodayRehabHeld?'안전 보류':(x.done?'✓ 완료':'예정')}</span></div>`).join('');
-
     box.innerHTML=`
       <div class="guardian-mode-banner">
         <span>👨‍👩‍👧 보호자 돌봄·관찰 대시보드 · ${esc(displayPatientName)} 님</span>
@@ -1727,17 +1800,7 @@ function renderTodayRecovery(){
         `).join('')}
       </div>
 
-      <div class="today-rehab-card rehab-accordion-card">
-        <div class="between" style="gap:6px">
-          <button type="button" id="toggleTodayRehabBtn" class="rehab-accordion-toggle" aria-expanded="${Boolean(window.__todayRehabOpen)}" style="flex:1;min-width:0">
-            <span class="rehab-accordion-title">환자 오늘의 재활 내역 (${rehabDone}/${state.rehab.length} 완료) <span class="chev" style="font-size:12px;color:var(--muted)">${window.__todayRehabOpen?'▴':'▾'}</span></span>
-          </button>
-          <span class="status-pill ${isTodayRehabHeld?'pending':'active'}">${isTodayRehabHeld?'Red Flag 보류':'관찰 중'}</span>
-        </div>
-        <div id="todayRehabWrap" class="accordion-body ${window.__todayRehabOpen?'':'hidden'}">
-          ${rows}
-        </div>
-      </div>
+
       <div class="app-version app-version-footer" aria-label="앱 버전">회복온 ${APP_VERSION} · 보호자 열람 모드</div>
     `;
 
@@ -1829,13 +1892,29 @@ function renderTodayRecovery(){
   `:'';
 
   const latestCheer=guardianCheers[0]||null;
+  const isCheerNew=latestCheer&&!localStorage.getItem('recoveryon-read-cheer-'+latestCheer.id);
+  const olderCheers=guardianCheers.slice(1,5);
   const cheerBannerHtml=latestCheer?`
     <div class="cheer-card-patient" role="region" aria-label="보호자 응원 메시지">
       <div class="cheer-head">
-        <span>💌 보호자(${esc(latestCheer.guardian_name||'보호자')})님의 응원 한마디</span>
-        <span style="font-weight:600;opacity:.8">${new Date(latestCheer.created_at).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}</span>
+        <span style="display:flex;align-items:center;gap:6px">💌 보호자(${esc(latestCheer.guardian_name||'보호자')})님의 응원 한마디 ${isCheerNew?'<span class="badge" style="background:#0f766e;color:#fff;font-size:10px;padding:2px 7px">NEW</span>':''}</span>
+        <span style="font-weight:600;opacity:.8">${new Date(latestCheer.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span>
       </div>
       <div class="cheer-body">“${esc(latestCheer.message)}”</div>
+      <div class="between" style="margin-top:9px;padding-top:8px;border-top:1px solid rgba(15,118,110,.14)">
+        ${isCheerNew?`<button type="button" id="ackCheerReadBtn" class="mini-btn" style="background:#0f766e;color:#fff;min-height:26px;padding:3px 10px">감사 확인</button>`:'<span style="font-size:11.5px;color:#0f766e;font-weight:700">✓ 확인 완료</span>'}
+        ${olderCheers.length?`<button type="button" id="toggleOlderCheersBtn" class="link-btn" style="min-height:26px;font-size:12px;padding:0 4px">${window.__olderCheersOpen?'이전 응원 접기 ▴':`이전 응원 ${olderCheers.length}개 더보기 ▾`}</button>`:''}
+      </div>
+      ${(olderCheers.length&&window.__olderCheersOpen)?`
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+          ${olderCheers.map(c=>`
+            <div style="background:rgba(255,255,255,.72);border:1px solid #ccebe6;border-radius:11px;padding:8px 10px;font-size:12.5px">
+              <div style="font-weight:700;color:#134e4a">“${esc(c.message)}”</div>
+              <div style="font-size:11px;color:#64748b;margin-top:2px">${esc(c.guardian_name||'보호자')} · ${new Date(c.created_at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+            </div>
+          `).join('')}
+        </div>
+      `:''}
     </div>
   `:'';
 
@@ -1896,6 +1975,15 @@ function renderTodayRecovery(){
     </div>
   `;
 
+  $('#ackCheerReadBtn')?.addEventListener('click',()=>{
+    if(latestCheer?.id)localStorage.setItem('recoveryon-read-cheer-'+latestCheer.id,'1');
+    renderTodayRecovery();
+    toast('응원 메시지를 확인했습니다.');
+  });
+  $('#toggleOlderCheersBtn')?.addEventListener('click',()=>{
+    window.__olderCheersOpen=!window.__olderCheersOpen;
+    renderTodayRecovery();
+  });
   $$('[data-approve-link]').forEach(b=>b.onclick=()=>approveGuardianLink(b.dataset.approveLink));
   $$('[data-reject-link]').forEach(b=>b.onclick=()=>rejectGuardianLink(b.dataset.rejectLink));
   bindSharedCareChecklistEvents();
@@ -2060,14 +2148,16 @@ function renderProfile(){
       <div class="settings-row slim"><span class="row-title">마지막 동기화</span><div class="row-right"><span class="row-val">${esc(lastSyncShort)}</span><button id="profileSync" class="btn secondary">동기화</button></div></div>
       <div class="settings-row slim"><span class="row-title">저장 데이터</span><div class="row-right"><span class="row-val">상처 ${state.wounds.length} · 통증 ${state.pain.length}</span><button id="exportBackup" class="btn secondary">백업</button></div></div>
     </div>
+    ${!isGuardianMode()?`
     <div class="card">
       <div class="section-title"><h2>알림 설정</h2><button id="requestNotify" class="btn secondary" style="min-height:32px;padding:5px 10px;font-size:12px">권한 요청</button></div>
       <div class="settings-row slim"><span class="row-title">복약 알림</span><div class="row-right"><button class="switch ${state.notificationSettings.medications?'on':''}" data-notify="medications" aria-pressed="${state.notificationSettings.medications}"></button></div></div>
-      ${state.meds.map(m=>`<div class="settings-row slim"><span class="row-title">${esc(m.name)}</span><div class="row-right"><input class="time-input" type="time" value="${m.time}" data-med-time="${m.id}" ${isGuardianMode()?'disabled':''}><button class="switch ${m.notify?'on':''}" data-med-notify="${m.id}" aria-pressed="${m.notify}"></button></div></div>`).join('')}
+      ${state.meds.map(m=>`<div class="settings-row slim"><span class="row-title">${esc(m.name)}</span><div class="row-right"><input class="time-input" type="time" value="${m.time}" data-med-time="${m.id}"><button class="switch ${m.notify?'on':''}" data-med-notify="${m.id}" aria-pressed="${m.notify}"></button></div></div>`).join('')}
       <div class="settings-row slim"><span class="row-title">재활 알림</span><div class="row-right"><button class="switch ${state.notificationSettings.rehab?'on':''}" data-notify="rehab" aria-pressed="${state.notificationSettings.rehab}"></button></div></div>
       <div class="settings-row slim"><span class="row-title">상처 기록 알림</span><div class="row-right"><button class="switch ${state.notificationSettings.wound?'on':''}" data-notify="wound" aria-pressed="${state.notificationSettings.wound}"></button></div></div>
       <div class="settings-row slim"><span class="row-title">통증 기록 알림</span><div class="row-right"><button class="switch ${state.notificationSettings.pain?'on':''}" data-notify="pain" aria-pressed="${state.notificationSettings.pain}"></button></div></div>
     </div>
+    `:''}
     <div class="card">
       <div class="section-title"><h2>앱 정보</h2></div>
       <button type="button" class="settings-row slim info-menu" data-app-info="about"><span class="row-title">회복온 소개</span><span aria-hidden="true">›</span></button>
@@ -2104,6 +2194,15 @@ function bindProfile(){
     try{await copyTextSafe(code);toast(`환자 고유 코드(${code})가 복사되었습니다.`)}catch(_){toast('코드 복사에 실패했습니다.')}
   });
   $('#regenPatientCodeBtn')?.addEventListener('click',regeneratePatientCode);
+  $('#ackCheerReadBtn')?.addEventListener('click',()=>{
+    if(latestCheer?.id)localStorage.setItem('recoveryon-read-cheer-'+latestCheer.id,'1');
+    renderTodayRecovery();
+    toast('응원 메시지를 확인했습니다.');
+  });
+  $('#toggleOlderCheersBtn')?.addEventListener('click',()=>{
+    window.__olderCheersOpen=!window.__olderCheersOpen;
+    renderTodayRecovery();
+  });
   $$('[data-approve-link]').forEach(b=>b.onclick=()=>approveGuardianLink(b.dataset.approveLink));
   $$('[data-reject-link]').forEach(b=>b.onclick=()=>rejectGuardianLink(b.dataset.rejectLink));
   $$('[data-remove-link]').forEach(b=>b.onclick=()=>removeGuardianLink(b.dataset.removeLink));
